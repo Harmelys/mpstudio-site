@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prestations et tarifs – MP Studio</title>
+<meta name="description" content="Tarifs à Margny-lès-Compiègne : extensions de cils, sourcils (henna brow, browlift), micropigmentation (candylips, shading ombré) et blanchiment dentaire.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="prestations">
+
+<section class="pagehead"><div class="wrap">
+  <span class="kicker">Prestations</span>
+  <h1 style="margin-top:12px">Prestations et tarifs</h1>
+  <p class="soft">Chaque pose commence par l'analyse de votre regard, pour choisir la courbure, la longueur et l'effet qui vous ressemblent.</p>
+</div></section>
+
+<style>
+.tarif{max-width:860px;margin:0 auto;background:var(--card);border:1px solid var(--line);padding:clamp(22px,5vw,48px)}
+.tarif .th,.tarif .row{display:grid;grid-template-columns:minmax(0,1fr) 92px 112px 140px;gap:12px;align-items:center}
+.tarif .th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.tarif .th span:nth-child(n+2),.tarif .row b{text-align:right}
+.tarif .row{padding:18px 0;border-bottom:1px solid var(--line)}
+.tarif h3{font-size:25px}
+.tarif small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.tarif b{font:500 26px/1 "Cormorant Garamond",serif}
+.tarif .btn{justify-self:end}
+.cat{max-width:860px;margin:0 auto 18px;font-size:34px}
+.soin{margin-top:56px}
+.tarif.s2 .th,.tarif.s2 .row{grid-template-columns:minmax(0,1fr) 92px 140px}
+@media(max-width:640px){.tarif.s2 .row{grid-template-columns:1fr auto}.tarif.s2 .btn{grid-column:1/-1}}
+.notes{max-width:860px;margin:26px auto 0;display:grid;gap:10px;font-size:14px}
+@media(max-width:640px){.tarif .th{display:none}.tarif .row{grid-template-columns:1fr 1fr;row-gap:10px}.tarif .row>div:first-child{grid-column:1/-1}.tarif .row b{text-align:left}.tarif .row b::before{content:attr(data-l);display:block;font:400 12px/1.6 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}.tarif .btn{grid-column:1/-1;justify-self:stretch}}
+</style>
+<section><div class="wrap">
+  <h2 class="cat">Extensions de cils</h2>
+  <div class="tarif">
+    <div class="th"><span>Prestation</span><span>Pose</span><span>Remplissage</span><span></span></div>
+    <div id="rows"></div>
+  </div>
+  <div class="notes soft">
+    <p>Les effets tendance (wispy et liner effect) sont disponibles en volume russe uniquement, sans supplément.</p>
+    <p>Les remplissages se font au plus tard 3 semaines après la pose ou le dernier remplissage.</p>
+    <p><b>Créneaux en soirée (à partir de 18h30) et le dimanche :</b> +15 € pour une pose complète, +10 € pour un remplissage.</p>
+  </div>
+  <div id="soins"></div>
+</div></section>
+
+<script src="config.js"></script>
+<script src="layout.js"></script>
+<script>
+{
+document.getElementById('rows').innerHTML = MP.prestations.map(([n,s,d,p,r,id]) =>
+ `<div class="row"><div><h3>${n}</h3><small>${s}${d?' · jusqu’à '+d:''}</small></div><b data-l="Pose">${p} €</b><b data-l="Remplissage">${r} €</b><a class="btn small" href="rendez-vous.html#${id}">Réserver</a></div>`).join('');
+document.getElementById('soins').innerHTML = (MP.soins||[]).map(c =>
+ `<div class="soin"><h2 class="cat">${c.cat}</h2><div class="tarif s2"><div class="th"><span>Prestation</span><span>Tarif</span><span></span></div>` +
+ c.items.map(([n,p,id,d]) => `<div class="row"><div><h3>${n}</h3>${d?`<small>${d}</small>`:''}</div><b>${p} €</b><a class="btn small" href="rendez-vous.html#${id}">Réserver</a></div>`).join('') + `</div></div>`).join('');
+}
+</script>
+</body>
+</html>

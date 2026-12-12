@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formations extension de cils – MP Studio</title>
+<meta name="description" content="Formation extension de cils débutante, individuelle, en présentiel à Margny-lès-Compiègne ou en ligne : programme, tarifs, dates des sessions et inscription.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="formations">
+
+<section class="pagehead"><div class="wrap">
+  <span class="kicker">Formations</span>
+  <h1 style="margin-top:12px">Apprendre l'extension de cils</h1>
+  <p class="soft">Une formation débutante individuelle : une seule élève à la fois, pour apprendre la méthode que j'utilise chaque jour avec mes clientes. En présentiel à Margny-lès-Compiègne ou en ligne.</p>
+</div></section>
+
+<style>
+.offres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
+.offre{background:var(--card);border:1px solid var(--line);padding:30px 28px;display:flex;flex-direction:column;gap:16px}
+.offre .tag{font-size:13px;color:var(--soft)}
+.prix{display:flex;gap:28px;flex-wrap:wrap}
+.prix div{display:grid}
+.prix b{font:500 38px/1 "Cormorant Garamond",serif}
+.prix span{font-size:13px;color:var(--soft)}
+.offre ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.offre .btn{margin-top:auto;align-self:start}
+</style>
+<section><div class="wrap">
+  <div class="offres">
+    <article class="offre">
+      <span class="tag">Débutante · 2 jours · individuelle</span>
+      <h2>En présentiel</h2>
+      <div class="prix"><div><b>790 €</b><span>sans kit</span></div><div><b>990 €</b><span>avec kit</span></div></div>
+      <ul><li>À Margny-lès-Compiègne, avec moi</li><li>Théorie et pratique</li><li>Évaluation finale sur 2 modèles</li><li>Livret de formation</li></ul>
+      <a class="btn" href="#inscription" data-f="presentiel">Voir les dates et s'inscrire</a>
+    </article>
+    <article class="offre">
+      <span class="tag">Débutante · 100 % en ligne</span>
+      <h2>En ligne</h2>
+      <div class="prix"><div><b>490 €</b><span>sans kit</span></div><div><b>690 €</b><span>avec kit</span></div></div>
+      <p style="font-size:14px">Paiement en 1, 2 ou 3 fois sans frais.</p>
+      <ul><li>Des vidéos à regarder en ligne ou à télécharger</li><li>Le programme de la formation débutante, à votre rythme</li><li>Livret de formation</li></ul>
+      <a class="btn" href="#inscription" data-f="enligne">S'inscrire</a>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.prog div{background:var(--bg);padding:22px 18px}
+.prog i{font:normal 400 15px/1 Montserrat,sans-serif;color:var(--soft)}
+.prog b{display:block;font:400 24px/1.15 "Cormorant Garamond",serif;margin:8px 0 4px}
+.prog span{font-size:14px;color:var(--soft)}
+</style>
+<section class="band"><div class="wrap">
+  <div class="head"><h2>Le programme</h2><p class="soft">Le même programme en présentiel et en ligne, pour poser des bases solides.</p></div>
+  <div class="prog" id="prog"></div>
+</div></section>
+
+<style>
+.ins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:start}
+@media(max-width:860px){.ins{grid-template-columns:1fr}}
+.seg{display:flex;border:1px solid var(--ink);width:max-content;max-width:100%}
+.seg button{font:400 13px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:0 18px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dates{display:grid;gap:8px}
+.dates button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:14px 16px;min-height:56px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:300 15px/1.3 Montserrat,sans-serif;cursor:pointer}
+.dates button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
+.dates button:disabled{opacity:.5;cursor:not-allowed}
+.dates small{color:var(--soft);font-size:12px}
+.etapes{counter-reset:e;display:grid;gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.etapes li{counter-increment:e;display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:15px}
+.etapes li::before{content:counter(e);display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--ink);font:500 16px/1 "Cormorant Garamond",serif}
+</style>
+<section id="inscription"><div class="wrap ins">
+  <div>
+    <h2>Inscription</h2>
+    <ol class="etapes">
+      <li>Choisissez votre formation, votre formule et votre date.</li>
+      <li>Remplissez vos coordonnées.</li>
+      <li id="e3">Réglez l'acompte en ligne pour bloquer votre place.</li>
+      <li>Vous recevez la confirmation et toutes les informations pratiques.</li>
+    </ol>
+  </div>
+  <form id="f">
+    <div class="seg" role="group" aria-label="Formation"><button type="button" data-v="presentiel" aria-pressed="true">Présentiel</button><button type="button" data-v="enligne" aria-pressed="false">En ligne</button></div>
+    <label>Formule<select id="kit"></select></label>
+    <label id="foisBox">Paiement<select id="fois"></select></label>
+    <div id="dateBox"><p style="font-size:14px;margin-bottom:6px">Date de la session</p><div class="dates" id="dates"></div></div>
+    <div class="two"><label>Prénom<input id="prenom" required autocomplete="given-name"></label><label>Nom<input id="nom" required autocomplete="family-name"></label></div>
+    <div class="two"><label>E-mail<input id="mail" type="email" required autocomplete="email"></label><label>Téléphone<input id="tel" type="tel" required autocomplete="tel"></label></div>
+    <label>Un mot sur votre projet (facultatif)<textarea id="msg" placeholder="Débutante complète, reconversion, déjà esthéticienne…"></textarea></label>
+    <button class="btn" type="submit" id="go">Envoyer mon inscription</button>
+    <p class="soft" id="info" style="font-size:13px"></p>
+    <div id="done" class="ok" hidden></div>
+  </form>
+</div></section>
+
+<script src="config.js"></script>
+<script src="layout.js"></script>
+<script>
+{
+const F = MP.formations;
+const prog = [["Analyse du visage","et mapping"],["Isolation","la base d'une pose qui tient"],["Cil à cil","la technique classique"],["Mixte","cil à cil et volume"],["Volume russe","bouquets faits main"],["Évaluation","sur 2 modèles"]];
+document.getElementById('prog').innerHTML = prog.map(([a,b],i) => `<div><i>Étape ${i+1}</i><b>${a}</b><span>${b}</span></div>`).join('');
+let f = 'presentiel', date = null;
+const acp = p => Math.round(p * MP.acompte) / 100;
+const eur = x => (Math.round(x*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €';
+const payLink = () => f==='enligne' ? (F.enligne.paiement[$('kit').value]||{})[$('fois').value] : F.presentiel.paiement[$('kit').value];
+const $ = id => document.getElementById(id);
+const fmt = d => new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function render() {
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v===f));
+  const k = $('kit').value || 'sans kit';
+  const on = f==='enligne';
+  $('kit').innerHTML = Object.entries(F[f].prix).map(([n,p]) => `<option value="${n}"${n===k?' selected':''}>${n[0].toUpperCase()+n.slice(1)} · ${p} €${on?'':' (acompte '+acp(p)+' €)'}</option>`).join('');
+  $('foisBox').hidden = !on;
+  const fv = $('fois').value || '1', pk = F[f].prix[$('kit').value];
+  if (on) $('fois').innerHTML = F.enligne.fois.map(n => `<option value="${n}"${String(n)===fv?' selected':''}>${n===1?'En 1 fois · '+pk+' €':'En '+n+' fois sans frais · '+n+' × '+eur(pk/n)}</option>`).join('');
+  const ss = f==='presentiel' ? (F.presentiel.sessions||[]) : null;
+  $('dateBox').hidden = !ss;
+  if (ss) {
+    $('dates').innerHTML = ss.length ? ss.map((s,i) => `<button type="button" data-i="${i}" aria-pressed="${date===i}" ${s.places>0?'':'disabled'}><span>${fmt(s.date)} <small>· 2 jours, samedi et dimanche</small></span><small>${s.places>0?s.places+' place'+(s.places>1?'s':''):'Complet'}</small></button>`).join('')
+      : `<p class="soft" style="font-size:14px">Les prochaines dates arrivent très bientôt. Envoyez votre inscription : je vous propose les dates en priorité.</p>`;
+  }
+  const p = F[f].prix[$('kit').value], a = acp(p), link = payLink();
+  $('e3').textContent = on ? `Réglez votre formation en ligne, en 1, 2 ou 3 fois sans frais. Vous recevez vos accès aux vidéos par e-mail.` : `Réglez l'acompte de ${MP.acompte} % (${a} €) en ligne pour bloquer votre place.`;
+  $('go').textContent = link ? (on ? 'Valider et payer' : `Valider et payer l'acompte (${a} €)`) : 'Envoyer mon inscription';
+  $('info').textContent = '';
+}
+document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { f = b.dataset.v; date = null; render(); } });
+$('kit').addEventListener('change', render);
+$('fois').addEventListener('change', render);
+$('dates').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { date = +b.dataset.i; render(); } });
+document.querySelectorAll('[data-f]').forEach(a => a.addEventListener('click', () => { f = a.dataset.f; date = null; render(); }));
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const ss = F.presentiel.sessions||[];
+  if (f==='presentiel' && ss.length && date===null) { $('info').textContent = 'Choisissez une date de session.'; return; }
+  const d = {
+    _subject: `Inscription ${F[f].nom}`, Formation: F[f].nom, Formule: $('kit').value, Paiement: f==='enligne' ? $('fois').selectedOptions[0].textContent : 'Acompte ' + acp(F[f].prix[$('kit').value]) + ' €',
+    Session: f==='presentiel' ? (date!==null ? fmt(ss[date].date) : 'à proposer') : '—',
+    Prénom: $('prenom').value, Nom: $('nom').value, Email: $('mail').value, Téléphone: $('tel').value, Message: $('msg').value
+  };
+  $('go').disabled = true; $('go').textContent = 'Envoi…';
+  let ok = false;
+  try { const r = await fetch(`https://formsubmit.co/ajax/${MP.email}`, {method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {}
+  const pay = payLink();
+  if (ok && pay) { location.href = pay + '?prefilled_email=' + encodeURIComponent(d.Email); return; }
+  const done = $('done'); done.hidden = false;
+  if (ok) { done.textContent = `Merci ${d.Prénom}, votre inscription est bien envoyée. Je vous réponds très vite par e-mail avec la confirmation et les informations pratiques.`; $('go').hidden = true; }
+  else {
+    const wa = MPwa(`Bonjour Margaux, je souhaite m'inscrire : ${d.Formation} (${d.Formule}), session : ${d.Session}. ${d.Prénom} ${d.Nom}, ${d.Email}, ${d.Téléphone}. ${d.Message}`);
+    done.innerHTML = 'L’envoi n’a pas fonctionné. <a href="'+wa+'">Envoyez votre inscription par WhatsApp</a> en un clic.';
+    $('go').disabled = false; render();
+  }
+});
+render();
+}
+</script>
+</body>
+</html>

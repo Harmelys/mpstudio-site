@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact – MP Studio</title>
+<meta name="description" content="Contacter MP Studio (Margaux Payen), extensions de cils et formations à Margny-lès-Compiègne : formulaire, WhatsApp et Instagram.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="contact">
+
+<section class="pagehead"><div class="wrap">
+  <span class="kicker">Contact</span>
+  <h1 style="margin-top:12px">Une question ?</h1>
+  <p class="soft">Écrivez-moi par le formulaire, sur WhatsApp ou sur Instagram : je vous réponds rapidement.</p>
+</div></section>
+
+<style>
+.cg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:860px){.cg{grid-template-columns:1fr}}
+.side{display:grid;gap:14px}
+.side a.card{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 24px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.side a.card:hover{border-color:var(--ink)}
+.side .card span{font-size:14px;color:var(--soft)}
+.side .addr{padding:22px 24px;border:1px solid var(--line)}
+</style>
+<section><div class="wrap cg">
+  <form id="f">
+    <div class="two"><label>Prénom et nom<input id="nom" required autocomplete="name"></label><label>E-mail<input id="mail" type="email" required autocomplete="email"></label></div>
+    <div class="two"><label>Téléphone (facultatif)<input id="tel" type="tel" autocomplete="tel"></label>
+      <label>Sujet<select id="sujet"><option>Prestation / rendez-vous</option><option>Formation</option><option>Autre</option></select></label></div>
+    <label>Message<textarea id="msg" required></textarea></label>
+    <button class="btn" type="submit" id="go">Envoyer</button>
+    <div id="done" class="ok" hidden></div>
+  </form>
+  <div class="side">
+    <a class="card" data-wa="Bonjour Margaux, " href="#"><div><h3>WhatsApp</h3><span>07 82 11 68 35</span></div><span>→</span></a>
+    <a class="card" data-ig href="#"><div><h3>Instagram</h3><span>@cils_impact60</span></div><span>→</span></a>
+    <div class="addr"><h3>Adresse</h3><p class="soft" id="adr"></p></div>
+  </div>
+</div></section>
+
+<script src="config.js"></script>
+<script src="layout.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+$('adr').innerHTML = MP.adresse.join('<br>');
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = {_subject:`Contact site : ${$('sujet').value}`, Nom:$('nom').value, Email:$('mail').value, Téléphone:$('tel').value, Sujet:$('sujet').value, Message:$('msg').value};
+  $('go').disabled = true; $('go').textContent = 'Envoi…';
+  let ok = false;
+  try { const r = await fetch(`https://formsubmit.co/ajax/${MP.email}`, {method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {}
+  const done = $('done'); done.hidden = false;
+  if (ok) { done.textContent = 'Merci, votre message est bien envoyé. Je vous réponds très vite.'; $('go').hidden = true; }
+  else { done.innerHTML = 'L’envoi n’a pas fonctionné. <a href="'+MPwa('Bonjour Margaux, '+d.Message)+'">Envoyez votre message par WhatsApp</a>.'; $('go').disabled = false; $('go').textContent = 'Envoyer'; }
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prendre rendez-vous – MP Studio</title>
+<meta name="description" content="Demandez votre rendez-vous à Margny-lès-Compiègne : extensions de cils, sourcils, micropigmentation, blanchiment dentaire. Réponse sous quelques heures.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="rdv">
+
+<section class="pagehead"><div class="wrap">
+  <span class="kicker">Rendez-vous</span>
+  <h1 style="margin-top:12px">Prendre rendez-vous</h1>
+  <p class="soft">1. Choisissez votre prestation. 2. Indiquez vos disponibilités. Je vous recontacte sous quelques heures pour fixer votre rendez-vous.</p>
+  <p style="margin-top:14px;font-size:14px;letter-spacing:.04em"><b>Rendez-vous disponibles à partir du 15 février.</b></p>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.step h2{font-size:30px;margin-bottom:16px}
+.type{display:flex;gap:26px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+.type button{font:400 12px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:0 0 12px;min-height:34px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;color:var(--soft);cursor:pointer}
+.type button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:24px}
+.cats button{text-align:left;padding:16px 16px 14px;min-height:80px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.cats button span{font:500 21px/1.1 "Cormorant Garamond",serif}
+.cats button small{font:300 12px/1.3 Montserrat,sans-serif;color:var(--soft)}
+.cats button[aria-pressed=true]{background:var(--card);border-color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+@media(max-width:480px){.cats button{padding:12px;min-height:70px}.cats button span{font-size:18px;hyphens:auto;overflow-wrap:anywhere}}
+.list{display:grid;gap:8px}
+.list button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;width:100%;padding:14px 16px;min-height:56px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:300 15px/1.3 Montserrat,sans-serif;cursor:pointer}
+.list button b{font:500 22px/1 "Cormorant Garamond",serif;white-space:nowrap}
+.list button small{display:block;color:var(--soft);font-size:12px;margin-top:3px}
+.list button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
+.cal{background:var(--card);border:1px solid var(--line);min-height:420px;padding:24px}
+.calhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.calhead b{font:500 24px/1.2 "Cormorant Garamond",serif}.calhead span{font:500 22px/1 "Cormorant Garamond",serif}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-size:14px;padding:0;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;gap:0;cursor:pointer}.chip input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.chip span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);font-size:13px;background:var(--card)}
+.chip input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.err{color:#9b2c2c;font-size:13px;margin:0}.ok{font-size:14px;margin:0}.ok a{color:var(--ink)}
+.cal iframe{width:100%;height:640px;border:0}
+.cal .empty{display:grid;place-items:center;text-align:center;min-height:360px;color:var(--soft)}
+</style>
+<section><div class="wrap steps">
+  <div class="step">
+    <h2>1. Votre prestation</h2>
+    <div class="cats" role="group" aria-label="Catégorie" id="cats"></div>
+    <div class="type" role="group" aria-label="Type de rendez-vous" id="typeBox"><button id="tPose" aria-pressed="true">Pose complète</button><button id="tRemp" aria-pressed="false">Remplissage</button></div>
+    <div class="list" id="list"></div>
+    <p class="soft" id="rempNote" style="font-size:13px;margin-top:14px">Remplissage : au plus tard 3 semaines après la pose ou le dernier remplissage.</p>
+  </div>
+  <div class="step">
+    <h2>2. Vos disponibilités</h2>
+    <div class="cal" id="cal"><div class="empty">Choisissez d'abord votre prestation.</div></div>
+  </div>
+</div></section>
+
+<script src="config.js"></script>
+<script src="layout.js"></script>
+<script>
+{
+const P = MP.prestations, S = MP.soins || [], cal = document.getElementById('cal'), list = document.getElementById('list');
+const cats = ['Extensions de cils', ...S.map(c => c.cat)];
+let cat = 0, remp = false, sel = null;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catsEl = document.getElementById('cats'), typeBox = document.getElementById('typeBox'), rempNote = document.getElementById('rempNote');
+function items() {
+  if (cat === 0) return P.map(([n,s,d,p,r,id]) => ({n: remp ? 'Remplissage ' + n.toLowerCase() : n, s: s + (d && !remp ? ' · jusqu’à ' + d : ''), p: remp ? r : p, slug: (remp ? 'remplissage-' : '') + id, id}));
+  return S[cat-1].items.map(([n,p,id,d]) => ({n, s: d || '', p, slug: id, id}));
+}
+function draw() {
+  catsEl.innerHTML = cats.map((c,i) => { const l = i === 0 ? P.map(x => x[3]) : S[i-1].items.map(x => x[1]); return `<button data-c="${i}" aria-pressed="${cat===i}"><span>${c}</span><small>${l.length} prestation${l.length>1?'s':''} · dès ${Math.min(...l)} €</small></button>`; }).join('');
+  typeBox.style.display = rempNote.style.display = cat === 0 ? '' : 'none';
+  list.innerHTML = items().map((x,i) => `<button data-i="${i}" aria-pressed="${sel===i}"><span>${x.n}<small>${x.s}</small></span><b>${x.p} €</b></button>`).join('');
+}
+const JOURS = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'], MOM = ['Matin','Midi','Après-midi','Soir (dès 18h30)'];
+const chips = (name, arr) => arr.map(v => `<label class="chip"><input type="checkbox" name="${name}" value="${v}"><span>${v}</span></label>`).join('');
+function pick(i) {
+  sel = i; draw();
+  const x = items()[i];
+  cal.innerHTML = `<form id="f" novalidate>
+    <p class="calhead"><b>${esc(x.n)}</b><span>${x.p} €</span></p>
+    <fieldset><legend>Jours possibles</legend><div class="chips">${chips('j', JOURS)}</div></fieldset>
+    <fieldset><legend>Moments possibles</legend><div class="chips">${chips('m', MOM)}</div></fieldset>
+    <label>Précisions (facultatif)<textarea id="pr" rows="2" placeholder="Ex. : mardi après 17h, ou à partir du 20 février"></textarea></label>
+    <div class="two"><label>Prénom et nom<input id="nm" required autocomplete="name"></label>
+    <label>Téléphone<input id="tel" type="tel" required autocomplete="tel" placeholder="06 12 34 56 78"></label></div>
+    <label>Email (facultatif)<input id="em" type="email" autocomplete="email"></label>
+    <p class="err" id="err" hidden></p>
+    <button class="btn" id="go" type="submit">Envoyer ma demande</button>
+    <p class="soft" style="font-size:13px;margin:0">Je vous recontacte sous quelques heures pour vous proposer un créneau.</p>
+    <p class="ok" id="done" hidden></p></form>`;
+  const f = document.getElementById('f'), $ = id => document.getElementById(id);
+  const vals = n => [...f.querySelectorAll(`input[name=${n}]:checked`)].map(c => c.value);
+  f.addEventListener('input', () => { $('err').hidden = true; });
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const j = vals('j'), m = vals('m'), nm = $('nm').value.trim(), tel = $('tel').value.trim();
+    let msg = '';
+    if (!j.length && !$('pr').value.trim()) msg = 'Cochez au moins un jour ou précisez vos disponibilités.';
+    else if (!nm) msg = 'Indiquez votre prénom et votre nom.';
+    else if (tel.replace(/\D/g,'').length < 10) msg = 'Indiquez un numéro de téléphone valide.';
+    if (msg) { $('err').textContent = msg; $('err').hidden = false; return; }
+    const d = {_subject: `Demande de RDV : ${x.n}`, _template: 'table', Prestation: `${x.n} (${x.p} €)`, Jours: j.join(', ') || '—', Moments: m.join(', ') || '—', Précisions: $('pr').value.trim() || '—', Nom: nm, Téléphone: tel, Email: $('em').value.trim() || '—'};
+    if ($('em').value.trim()) d._replyto = $('em').value.trim();
+    $('go').disabled = true; $('go').textContent = 'Envoi…';
+    let ok = false;
+    try { const r = await fetch(`https://formsubmit.co/ajax/${MP.email}`, {method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {}
+    const done = $('done'); done.hidden = false;
+    const wa = MPwa(`Bonjour Margaux, je suis ${nm}. Je souhaite prendre rendez-vous pour : ${x.n} (${x.p} €). Mes disponibilités : ${d.Jours}${m.length ? ', ' + d.Moments.toLowerCase() : ''}${d.Précisions !== '—' ? '. ' + d.Précisions : ''}. Mon numéro : ${tel}.`);
+    if (ok) { done.innerHTML = 'Merci, votre demande est bien envoyée. Je vous recontacte très vite pour confirmer votre rendez-vous.'; $('go').hidden = true; }
+    else { done.innerHTML = `L’envoi n’a pas fonctionné. <a href="${wa}">Envoyez votre demande par WhatsApp</a>, elle est déjà rédigée.`; $('go').disabled = false; $('go').textContent = 'Envoyer ma demande'; }
+  });
+  if (innerWidth < 860) cal.scrollIntoView({behavior:'smooth', block:'start'});
+}
+const reset = () => { sel = null; cal.innerHTML = '<div class="empty">Choisissez d\'abord votre prestation.</div>'; draw(); };
+list.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); });
+catsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cat = +b.dataset.c; remp = false; tPose.setAttribute('aria-pressed', true); tRemp.setAttribute('aria-pressed', false); reset(); } });
+const setType = v => { remp = v; tPose.setAttribute('aria-pressed', !v); tRemp.setAttribute('aria-pressed', v); if (sel===null) draw(); else pick(sel); };
+const tPose = document.getElementById('tPose'), tRemp = document.getElementById('tRemp');
+tPose.addEventListener('click', () => setType(false)); tRemp.addEventListener('click', () => setType(true));
+draw();
+const h = location.hash.slice(1);
+let k = P.findIndex(x => x[5] === h);
+if (k >= 0) pick(k);
+else S.forEach((c,ci) => { const j = c.items.findIndex(x => x[2] === h); if (j >= 0) { cat = ci + 1; pick(j); } });
+}
+</script>
+</body>
+</html>
