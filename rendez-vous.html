@@ -89,8 +89,8 @@ function pick(i) {
   const x = items()[i];
   cal.innerHTML = `<form id="f" novalidate>
     <p class="calhead"><b>${esc(x.n)}</b><span>${x.p} €</span></p>
-    ${cat === 0 && !remp ? `<fieldset class="depose"><legend>Avez-vous actuellement des extensions posées par une autre prestataire ?</legend>
-      <div class="chips"><label class="chip"><input type="radio" name="dep" value="Oui, dépose nécessaire"><span>Oui, une dépose sera nécessaire</span></label><label class="chip"><input type="radio" name="dep" value="Non"><span>Non</span></label></div>
+    ${cat === 0 && !remp ? `<fieldset class="depose"><legend>Avez-vous actuellement des extensions de cils ?</legend>
+      <div class="chips"><label class="chip"><input type="radio" name="dep" value="Oui, posées par Margaux"><span>Oui, posées par moi (Margaux)</span></label><label class="chip"><input type="radio" name="dep" value="Oui, posées par une autre prestataire"><span>Oui, par une autre prestataire</span></label><label class="chip"><input type="radio" name="dep" value="Non"><span>Non</span></label></div>
       <p class="soft" style="font-size:12px;margin:0">Merci de le préciser : une dépose demande du temps en plus avant la pose.</p></fieldset>` : ''}
     <fieldset><legend>Jours possibles</legend><div class="chips">${chips('j', JOURS)}</div></fieldset>
     <fieldset><legend>Moments possibles</legend><div class="chips">${chips('m', MOM)}</div></fieldset>
@@ -110,18 +110,18 @@ function pick(i) {
     const j = vals('j'), m = vals('m'), nm = $('nm').value.trim(), tel = $('tel').value.trim();
     let msg = '';
     const depEl = f.querySelector('input[name=dep]:checked'), needDep = !!f.querySelector('input[name=dep]');
-    if (needDep && !depEl) msg = 'Indiquez si vous avez des extensions posées par une autre prestataire.';
+    if (needDep && !depEl) msg = 'Indiquez si vous avez actuellement des extensions de cils.';
     else if (!j.length && !$('pr').value.trim()) msg = 'Cochez au moins un jour ou précisez vos disponibilités.';
     else if (!nm) msg = 'Indiquez votre prénom et votre nom.';
     else if (tel.replace(/\D/g,'').length < 10) msg = 'Indiquez un numéro de téléphone valide.';
     if (msg) { $('err').textContent = msg; $('err').hidden = false; return; }
-    const d = {_subject: `Demande de RDV : ${x.n}`, _template: 'table', Prestation: `${x.n} (${x.p} €)`, ...(needDep ? {'Extensions d’une autre prestataire': depEl.value} : {}), Jours: j.join(', ') || '—', Moments: m.join(', ') || '—', Précisions: $('pr').value.trim() || '—', Nom: nm, Téléphone: tel, Email: $('em').value.trim() || '—'};
+    const d = {_subject: `Demande de RDV : ${x.n}`, _template: 'table', Prestation: `${x.n} (${x.p} €)`, ...(needDep ? {'Extensions actuelles': depEl.value + (depEl.value === 'Non' ? '' : ' (dépose à prévoir)')} : {}), Jours: j.join(', ') || '—', Moments: m.join(', ') || '—', Précisions: $('pr').value.trim() || '—', Nom: nm, Téléphone: tel, Email: $('em').value.trim() || '—'};
     if ($('em').value.trim()) d._replyto = $('em').value.trim();
     $('go').disabled = true; $('go').textContent = 'Envoi…';
     let ok = false;
     try { const r = await fetch(`https://formsubmit.co/ajax/${MP.email}`, {method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {}
     const done = $('done'); done.hidden = false;
-    const wa = MPwa(`Bonjour Margaux, je suis ${nm}. Je souhaite prendre rendez-vous pour : ${x.n} (${x.p} €).${needDep ? (depEl.value === 'Non' ? ' Je n’ai pas d’extensions d’une autre prestataire.' : ' J’ai des extensions posées par une autre prestataire, une dépose sera nécessaire.') : ''} Mes disponibilités : ${d.Jours}${m.length ? ', ' + d.Moments.toLowerCase() : ''}${d.Précisions !== '—' ? '. ' + d.Précisions : ''}. Mon numéro : ${tel}.`);
+    const wa = MPwa(`Bonjour Margaux, je suis ${nm}. Je souhaite prendre rendez-vous pour : ${x.n} (${x.p} €).${needDep ? (depEl.value === 'Non' ? ' Je n’ai pas d’extensions actuellement.' : ' J’ai actuellement des extensions ' + (depEl.value.includes('Margaux') ? 'posées par vous' : 'posées par une autre prestataire') + ', une dépose sera nécessaire.') : ''} Mes disponibilités : ${d.Jours}${m.length ? ', ' + d.Moments.toLowerCase() : ''}${d.Précisions !== '—' ? '. ' + d.Précisions : ''}. Mon numéro : ${tel}.`);
     if (ok) { done.innerHTML = 'Merci, votre demande est bien envoyée. Je vous recontacte très vite pour confirmer votre rendez-vous.'; $('go').hidden = true; }
     else { done.innerHTML = `L’envoi n’a pas fonctionné. <a href="${wa}">Envoyez votre demande par WhatsApp</a>, elle est déjà rédigée.`; $('go').disabled = false; $('go').textContent = 'Envoyer ma demande'; }
   });
