@@ -6,7 +6,7 @@
 <title>Contact – MP Studio</title>
 <meta name="description" content="Contacter MP Studio (Margaux Payen), extensions de cils et formations à Margny-lès-Compiègne : formulaire, WhatsApp et Instagram.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body data-page="contact">
 
@@ -41,8 +41,8 @@
   </div>
 </div></section>
 
-<script src="config.js?v=7"></script>
-<script src="layout.js?v=7"></script>
+<script src="config.js?v=8"></script>
+<script src="layout.js?v=8"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -55,7 +55,7 @@ $('f').addEventListener('submit', async e => {
   if (MP.formMode !== 'whatsapp') { try { const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); const r = await fetch(MP.formEndpoint, {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); const j = await r.json().catch(() => ({})); ok = r.ok && j.ok !== false; } catch (_) {} }
   const done = $('done'); done.hidden = false;
   if (MP.formMode === 'whatsapp') { const w = MPwa(`Bonjour Margaux, je suis ${d.Nom}. ${d.Message} (Sujet : ${d.Sujet}. Tél : ${d.Téléphone}, e-mail : ${d.Email})`); done.innerHTML = 'Votre message est prêt. WhatsApp s’ouvre : appuyez sur <b>Envoyer</b>. Rien ne s’ouvre ? <a href="'+w+'">Ouvrir WhatsApp</a>.'; $('go').disabled = false; $('go').textContent = 'Envoyer'; location.href = w; return; }
-  if (ok) { done.textContent = 'Merci, votre message est bien envoyé. Je vous réponds très vite.'; $('go').hidden = true; }
+  if (ok) { done.textContent = 'Merci, votre message est bien envoyé. Je vous réponds très vite.'; $('go').disabled = true; $('go').textContent = 'Message envoyé ✓'; $('go').classList.add('sent'); done.scrollIntoView({behavior:'smooth', block:'center'}); }
   else { done.innerHTML = 'L’envoi n’a pas fonctionné. <a href="'+MPwa('Bonjour Margaux, '+d.Message)+'">Envoyez votre message par WhatsApp</a>.'; $('go').disabled = false; $('go').textContent = 'Envoyer'; }
 });
 }
