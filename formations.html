@@ -146,7 +146,7 @@ $('f').addEventListener('submit', async e => {
   };
   $('go').disabled = true; $('go').textContent = 'Envoi…';
   let ok = false;
-  try { const ac = new AbortController(); setTimeout(() => ac.abort(), 8000); const r = await fetch(`https://formsubmit.co/ajax/${MP.email}`, {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {}
+  try { const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); const r = await fetch(`https://formsubmit.co/ajax/${MP.formKey || MP.email}`, {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {}
   const pay = payLink();
   if (ok && pay) { location.href = pay + '?prefilled_email=' + encodeURIComponent(d.Email); return; }
   const done = $('done'); done.hidden = false;

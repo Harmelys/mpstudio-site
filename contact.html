@@ -52,7 +52,7 @@ $('f').addEventListener('submit', async e => {
   const d = {_subject:`Contact site : ${$('sujet').value}`, Nom:$('nom').value, Email:$('mail').value, Téléphone:$('tel').value, Sujet:$('sujet').value, Message:$('msg').value};
   $('go').disabled = true; $('go').textContent = 'Envoi…';
   let ok = false;
-  try { const ac = new AbortController(); setTimeout(() => ac.abort(), 8000); const r = await fetch(`https://formsubmit.co/ajax/${MP.email}`, {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {}
+  try { const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); const r = await fetch(`https://formsubmit.co/ajax/${MP.formKey || MP.email}`, {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {}
   const done = $('done'); done.hidden = false;
   if (ok) { done.textContent = 'Merci, votre message est bien envoyé. Je vous réponds très vite.'; $('go').hidden = true; }
   else { done.innerHTML = 'L’envoi n’a pas fonctionné. <a href="'+MPwa('Bonjour Margaux, '+d.Message)+'">Envoyez votre message par WhatsApp</a>.'; $('go').disabled = false; $('go').textContent = 'Envoyer'; }
