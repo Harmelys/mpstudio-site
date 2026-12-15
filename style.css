@@ -1,5 +1,4 @@
-:root{color-scheme:dark;--bg:light-dark(#f4efea,#1c1917);--sand:light-dark(#ddd3cb,#2b2522);--ink:light-dark(#1b1817,#f2ece6);--soft:light-dark(#6d625b,#b9ada4);--card:light-dark(#fffdfb,#25201d);--line:light-dark(#d4c8bf,#3d3530)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#1c1917;--sand:#2b2522;--ink:#f2ece6;--soft:#b9ada4;--card:#25201d;--line:#3d3530}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 Montserrat,system-ui,sans-serif;overflow-x:clip}
