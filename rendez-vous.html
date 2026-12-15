@@ -117,11 +117,12 @@ function pick(i) {
     if (msg) { $('err').textContent = msg; $('err').hidden = false; return; }
     const d = {_subject: `Demande de RDV : ${x.n}`, _template: 'table', Prestation: `${x.n} (${x.p} €)`, ...(needDep ? {'Extensions actuelles': depEl.value + (depEl.value === 'Non' ? '' : ' (dépose à prévoir)')} : {}), Jours: j.join(', ') || '—', Moments: m.join(', ') || '—', Précisions: $('pr').value.trim() || '—', Nom: nm, Téléphone: tel, Email: $('em').value.trim() || '—'};
     if ($('em').value.trim()) d._replyto = $('em').value.trim();
-    $('go').disabled = true; $('go').textContent = 'Envoi…';
+    $('go').disabled = true; $('go').textContent = MP.formMode === 'whatsapp' ? 'Ouverture de WhatsApp…' : 'Envoi…';
     let ok = false;
-    try { const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); const r = await fetch(`https://formsubmit.co/ajax/${MP.formKey || MP.email}`, {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {}
+    if (MP.formMode !== 'whatsapp') { try { const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); const r = await fetch(`https://formsubmit.co/ajax/${MP.formKey || MP.email}`, {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {} }
     const done = $('done'); done.hidden = false;
     const wa = MPwa(`Bonjour Margaux, je suis ${nm}. Je souhaite prendre rendez-vous pour : ${x.n} (${x.p} €).${needDep ? (depEl.value === 'Non' ? ' Je n’ai pas d’extensions actuellement.' : ' J’ai actuellement des extensions ' + (depEl.value.includes('Margaux') ? 'posées par vous' : 'posées par une autre prestataire') + ', une dépose sera nécessaire.') : ''} Mes disponibilités : ${d.Jours}${m.length ? ', ' + d.Moments.toLowerCase() : ''}${d.Précisions !== '—' ? '. ' + d.Précisions : ''}. Mon numéro : ${tel}.`);
+    if (MP.formMode === 'whatsapp') { done.innerHTML = `Votre demande est prête. WhatsApp s’ouvre : appuyez sur <b>Envoyer</b> pour me la transmettre. Rien ne s’ouvre ? <a href="${wa}">Ouvrir WhatsApp</a>.<br>Je vous recontacte sous quelques heures pour confirmer votre rendez-vous.`; $('go').disabled = false; $('go').textContent = 'Envoyer ma demande'; location.href = wa; return; }
     if (ok) { done.innerHTML = 'Merci, votre demande est bien envoyée. Je vous recontacte très vite pour confirmer votre rendez-vous.'; $('go').hidden = true; }
     else { done.innerHTML = `L’envoi n’a pas fonctionné. <a href="${wa}">Envoyez votre demande par WhatsApp</a>, elle est déjà rédigée.`; $('go').disabled = false; $('go').textContent = 'Envoyer ma demande'; }
   });

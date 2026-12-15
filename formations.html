@@ -144,9 +144,10 @@ $('f').addEventListener('submit', async e => {
     Session: f==='presentiel' ? (date!==null ? fmt(ss[date].date) : 'à proposer') : '—',
     Prénom: $('prenom').value, Nom: $('nom').value, Email: $('mail').value, Téléphone: $('tel').value, Message: $('msg').value
   };
-  $('go').disabled = true; $('go').textContent = 'Envoi…';
+  $('go').disabled = true; $('go').textContent = MP.formMode === 'whatsapp' ? 'Ouverture de WhatsApp…' : 'Envoi…';
   let ok = false;
-  try { const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); const r = await fetch(`https://formsubmit.co/ajax/${MP.formKey || MP.email}`, {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {}
+  if (MP.formMode !== 'whatsapp') { try { const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); const r = await fetch(`https://formsubmit.co/ajax/${MP.formKey || MP.email}`, {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {} }
+  if (MP.formMode === 'whatsapp') { const w = MPwa(`Bonjour Margaux, je souhaite m'inscrire : ${d.Formation} (${d.Formule}), session : ${d.Session}. ${d.Prénom} ${d.Nom}, ${d.Email}, ${d.Téléphone}. ${d.Message}`); const dn = $('done'); dn.hidden = false; dn.innerHTML = 'Votre inscription est prête. WhatsApp s’ouvre : appuyez sur <b>Envoyer</b>. Rien ne s’ouvre ? <a href="'+w+'">Ouvrir WhatsApp</a>.'; $('go').disabled = false; render(); location.href = w; return; }
   const pay = payLink();
   if (ok && pay) { location.href = pay + '?prefilled_email=' + encodeURIComponent(d.Email); return; }
   const done = $('done'); done.hidden = false;

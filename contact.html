@@ -50,10 +50,11 @@ $('adr').innerHTML = MP.adresse.join('<br>');
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
   const d = {_subject:`Contact site : ${$('sujet').value}`, Nom:$('nom').value, Email:$('mail').value, Téléphone:$('tel').value, Sujet:$('sujet').value, Message:$('msg').value};
-  $('go').disabled = true; $('go').textContent = 'Envoi…';
+  $('go').disabled = true; $('go').textContent = MP.formMode === 'whatsapp' ? 'Ouverture de WhatsApp…' : 'Envoi…';
   let ok = false;
-  try { const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); const r = await fetch(`https://formsubmit.co/ajax/${MP.formKey || MP.email}`, {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {}
+  if (MP.formMode !== 'whatsapp') { try { const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); const r = await fetch(`https://formsubmit.co/ajax/${MP.formKey || MP.email}`, {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {} }
   const done = $('done'); done.hidden = false;
+  if (MP.formMode === 'whatsapp') { const w = MPwa(`Bonjour Margaux, je suis ${d.Nom}. ${d.Message} (Sujet : ${d.Sujet}. Tél : ${d.Téléphone}, e-mail : ${d.Email})`); done.innerHTML = 'Votre message est prêt. WhatsApp s’ouvre : appuyez sur <b>Envoyer</b>. Rien ne s’ouvre ? <a href="'+w+'">Ouvrir WhatsApp</a>.'; $('go').disabled = false; $('go').textContent = 'Envoyer'; location.href = w; return; }
   if (ok) { done.textContent = 'Merci, votre message est bien envoyé. Je vous réponds très vite.'; $('go').hidden = true; }
   else { done.innerHTML = 'L’envoi n’a pas fonctionné. <a href="'+MPwa('Bonjour Margaux, '+d.Message)+'">Envoyez votre message par WhatsApp</a>.'; $('go').disabled = false; $('go').textContent = 'Envoyer'; }
 });
