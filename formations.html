@@ -79,9 +79,9 @@
     <h2>Inscription</h2>
     <ol class="etapes">
       <li>Choisissez votre formation, votre formule et votre date.</li>
-      <li>Remplissez vos coordonnées.</li>
-      <li id="e3">Réglez l'acompte en ligne pour bloquer votre place.</li>
-      <li>Vous recevez la confirmation et toutes les informations pratiques.</li>
+      <li>Remplissez vos coordonnées et envoyez votre demande d'inscription.</li>
+      <li id="e3">Je vous recontacte pour confirmer votre place et vous expliquer le règlement.</li>
+      <li>Vous recevez toutes les informations pratiques.</li>
     </ol>
   </div>
   <form id="f">
@@ -92,7 +92,7 @@
     <div class="two"><label>Prénom<input id="prenom" required autocomplete="given-name"></label><label>Nom<input id="nom" required autocomplete="family-name"></label></div>
     <div class="two"><label>E-mail<input id="mail" type="email" required autocomplete="email"></label><label>Téléphone<input id="tel" type="tel" required autocomplete="tel"></label></div>
     <label>Un mot sur votre projet (facultatif)<textarea id="msg" placeholder="Débutante complète, reconversion, déjà esthéticienne…"></textarea></label>
-    <button class="btn" type="submit" id="go">Envoyer mon inscription</button>
+    <button class="btn" type="submit" id="go">Envoyer ma demande d'inscription</button>
     <p class="soft" id="info" style="font-size:13px"></p>
     <div id="done" class="ok" hidden></div>
   </form>
@@ -126,8 +126,8 @@ function render() {
       : `<p class="soft" style="font-size:14px">Les prochaines dates arrivent très bientôt. Envoyez votre inscription : je vous propose les dates en priorité.</p>`;
   }
   const p = F[f].prix[$('kit').value], a = acp(p), link = payLink();
-  $('e3').textContent = on ? `Réglez votre formation en ligne, en 1, 2 ou 3 fois sans frais. Vous recevez vos accès aux vidéos par e-mail.` : `Réglez l'acompte de ${MP.acompte} % (${a} €) en ligne pour bloquer votre place.`;
-  $('go').textContent = link ? (on ? 'Valider et payer' : `Valider et payer l'acompte (${a} €)`) : 'Envoyer mon inscription';
+  $('e3').textContent = on ? `Je vous recontacte pour confirmer votre inscription et le règlement (en 1, 2 ou 3 fois sans frais).` : `Je vous recontacte pour confirmer votre place et l'acompte de ${MP.acompte} % (${a} €).`;
+  $('go').textContent = "Envoyer ma demande d'inscription";
   $('info').textContent = '';
 }
 document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { f = b.dataset.v; date = null; render(); } });
@@ -149,9 +149,8 @@ $('f').addEventListener('submit', async e => {
   if (MP.formMode !== 'whatsapp') { try { const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); const r = await fetch(`https://formsubmit.co/ajax/${MP.formKey || MP.email}`, {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {} }
   if (MP.formMode === 'whatsapp') { const w = MPwa(`Bonjour Margaux, je souhaite m'inscrire : ${d.Formation} (${d.Formule}), session : ${d.Session}. ${d.Prénom} ${d.Nom}, ${d.Email}, ${d.Téléphone}. ${d.Message}`); const dn = $('done'); dn.hidden = false; dn.innerHTML = 'Votre inscription est prête. WhatsApp s’ouvre : appuyez sur <b>Envoyer</b>. Rien ne s’ouvre ? <a href="'+w+'">Ouvrir WhatsApp</a>.'; $('go').disabled = false; render(); location.href = w; return; }
   const pay = payLink();
-  if (ok && pay) { location.href = pay + '?prefilled_email=' + encodeURIComponent(d.Email); return; }
   const done = $('done'); done.hidden = false;
-  if (ok) { done.textContent = `Merci ${d.Prénom}, votre inscription est bien envoyée. Je vous réponds très vite par e-mail avec la confirmation et les informations pratiques.`; $('go').hidden = true; }
+  if (ok) { done.textContent = `Merci ${d.Prénom}, votre demande d'inscription est bien envoyée. Je vous recontacte très vite pour confirmer votre place et vous donner toutes les informations pratiques.`; $('go').hidden = true; }
   else {
     const wa = MPwa(`Bonjour Margaux, je souhaite m'inscrire : ${d.Formation} (${d.Formule}), session : ${d.Session}. ${d.Prénom} ${d.Nom}, ${d.Email}, ${d.Téléphone}. ${d.Message}`);
     done.innerHTML = 'L’envoi n’a pas fonctionné. <a href="'+wa+'">Envoyez votre inscription par WhatsApp</a> en un clic.';
