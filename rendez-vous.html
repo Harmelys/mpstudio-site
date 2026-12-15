@@ -6,7 +6,7 @@
 <title>Prendre rendez-vous – MP Studio</title>
 <meta name="description" content="Demandez votre rendez-vous à Margny-lès-Compiègne : extensions de cils, sourcils, micropigmentation, blanchiment dentaire. Réponse sous quelques heures.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body data-page="rdv">
 
@@ -64,8 +64,8 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-size:14px;
   </div>
 </div></section>
 
-<script src="config.js?v=8"></script>
-<script src="layout.js?v=8"></script>
+<script src="config.js?v=9"></script>
+<script src="layout.js?v=9"></script>
 <script>
 {
 const P = MP.prestations, S = MP.soins || [], cal = document.getElementById('cal'), list = document.getElementById('list');
@@ -118,13 +118,14 @@ function pick(i) {
     const d = {_subject: `Demande de RDV : ${x.n}`, Prestation: `${x.n} (${x.p} €)`, ...(needDep ? {'Extensions actuelles': depEl.value + (depEl.value === 'Non' ? '' : ' (dépose à prévoir)')} : {}), Jours: j.join(', ') || '—', Moments: m.join(', ') || '—', Précisions: $('pr').value.trim() || '—', Nom: nm, Téléphone: tel, ...($('em').value.trim() ? {email: $('em').value.trim()} : {})};
     
     $('go').disabled = true; $('go').textContent = MP.formMode === 'whatsapp' ? 'Ouverture de WhatsApp…' : 'Envoi…';
+  if (MP.formMode !== 'whatsapp') { const done = $('done'); done.hidden = false; done.innerHTML = 'Merci, votre demande est bien envoyée. Je vous recontacte très vite pour confirmer votre rendez-vous.'; $('go').disabled = true; $('go').textContent = 'Demande envoyée ✓'; $('go').classList.add('sent'); done.scrollIntoView({behavior:'smooth', block:'center'}); }
     let ok = false;
-    if (MP.formMode !== 'whatsapp') { try { const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); const r = await fetch(MP.formEndpoint, {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); const j = await r.json().catch(() => ({})); ok = r.ok && j.ok !== false; } catch (_) {} }
+    if (MP.formMode !== 'whatsapp') { try { const ac = new AbortController(); setTimeout(() => ac.abort(), 20000); const r = await fetch(MP.formEndpoint, {method:'POST', keepalive: true, signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); const j = await r.json().catch(() => ({})); ok = r.ok && j.ok !== false; } catch (_) {} }
     const done = $('done'); done.hidden = false;
     const wa = MPwa(`Bonjour Margaux, je suis ${nm}. Je souhaite prendre rendez-vous pour : ${x.n} (${x.p} €).${needDep ? (depEl.value === 'Non' ? ' Je n’ai pas d’extensions actuellement.' : ' J’ai actuellement des extensions ' + (depEl.value.includes('Margaux') ? 'posées par vous' : 'posées par une autre prestataire') + ', une dépose sera nécessaire.') : ''} Mes disponibilités : ${d.Jours}${m.length ? ', ' + d.Moments.toLowerCase() : ''}${d.Précisions !== '—' ? '. ' + d.Précisions : ''}. Mon numéro : ${tel}.`);
     if (MP.formMode === 'whatsapp') { done.innerHTML = `Votre demande est prête. WhatsApp s’ouvre : appuyez sur <b>Envoyer</b> pour me la transmettre. Rien ne s’ouvre ? <a href="${wa}">Ouvrir WhatsApp</a>.<br>Je vous recontacte sous quelques heures pour confirmer votre rendez-vous.`; $('go').disabled = false; $('go').textContent = 'Envoyer ma demande'; location.href = wa; return; }
-    if (ok) { done.innerHTML = 'Merci, votre demande est bien envoyée. Je vous recontacte très vite pour confirmer votre rendez-vous.'; $('go').disabled = true; $('go').textContent = 'Demande envoyée ✓'; $('go').classList.add('sent'); done.scrollIntoView({behavior:'smooth', block:'center'}); }
-    else { done.innerHTML = `L’envoi n’a pas fonctionné. <a href="${wa}">Envoyez votre demande par WhatsApp</a>, elle est déjà rédigée.`; $('go').disabled = false; $('go').textContent = 'Envoyer ma demande'; }
+    if (ok) { }
+    else { $('go').classList.remove('sent'); done.innerHTML = `L’envoi n’a pas fonctionné. <a href="${wa}">Envoyez votre demande par WhatsApp</a>, elle est déjà rédigée.`; $('go').disabled = false; $('go').textContent = 'Envoyer ma demande'; }
   });
   if (innerWidth < 860) cal.scrollIntoView({behavior:'smooth', block:'start'});
 }
