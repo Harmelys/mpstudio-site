@@ -2,7 +2,7 @@
 window.MP = {
   instagram: "cils_impact60",
   whatsapp: "33782116835",          // numéro au format international, sans le 0 ni espaces
-  email: "cilimpactcontact@gmail.com",
+  email: "bonjour@mpstudiobeaute.fr",
   adresse: ["302 avenue Simone Veil", "60280 Margny-lès-Compiègne"],
 
   // Agenda en ligne Cal.com : nom d'utilisateur une fois le compte créé (ex. "margaux-payen").
