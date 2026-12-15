@@ -5,7 +5,7 @@ window.MP = {
   email: "bonjour@mpstudiobeaute.fr",
   formKey: "dcebc0a5af0317e76973cbc9ba024d64",
   // "whatsapp" : les formulaires ouvrent WhatsApp avec le message prêt (pas d'envoi par mail)
-  formMode: "whatsapp",
+  formMode: "email",
   adresse: ["302 avenue Simone Veil", "60280 Margny-lès-Compiègne"],
 
   // Agenda en ligne Cal.com : nom d'utilisateur une fois le compte créé (ex. "margaux-payen").
