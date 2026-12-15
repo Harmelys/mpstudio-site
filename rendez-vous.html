@@ -119,7 +119,7 @@ function pick(i) {
     if ($('em').value.trim()) d._replyto = $('em').value.trim();
     $('go').disabled = true; $('go').textContent = 'Envoi…';
     let ok = false;
-    try { const r = await fetch(`https://formsubmit.co/ajax/${MP.email}`, {method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {}
+    try { const ac = new AbortController(); setTimeout(() => ac.abort(), 8000); const r = await fetch(`https://formsubmit.co/ajax/${MP.email}`, {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {}
     const done = $('done'); done.hidden = false;
     const wa = MPwa(`Bonjour Margaux, je suis ${nm}. Je souhaite prendre rendez-vous pour : ${x.n} (${x.p} €).${needDep ? (depEl.value === 'Non' ? ' Je n’ai pas d’extensions actuellement.' : ' J’ai actuellement des extensions ' + (depEl.value.includes('Margaux') ? 'posées par vous' : 'posées par une autre prestataire') + ', une dépose sera nécessaire.') : ''} Mes disponibilités : ${d.Jours}${m.length ? ', ' + d.Moments.toLowerCase() : ''}${d.Précisions !== '—' ? '. ' + d.Précisions : ''}. Mon numéro : ${tel}.`);
     if (ok) { done.innerHTML = 'Merci, votre demande est bien envoyée. Je vous recontacte très vite pour confirmer votre rendez-vous.'; $('go').hidden = true; }
