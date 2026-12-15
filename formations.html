@@ -6,7 +6,7 @@
 <title>Formations extension de cils – MP Studio</title>
 <meta name="description" content="Formation extension de cils débutante, individuelle, en présentiel à Margny-lès-Compiègne ou en ligne : programme, tarifs, dates des sessions et inscription.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body data-page="formations">
 
@@ -98,8 +98,8 @@
   </form>
 </div></section>
 
-<script src="config.js?v=4"></script>
-<script src="layout.js?v=4"></script>
+<script src="config.js?v=6"></script>
+<script src="layout.js?v=6"></script>
 <script>
 {
 const F = MP.formations;
@@ -144,9 +144,10 @@ $('f').addEventListener('submit', async e => {
     Session: f==='presentiel' ? (date!==null ? fmt(ss[date].date) : 'à proposer') : '—',
     Prénom: $('prenom').value, Nom: $('nom').value, Email: $('mail').value, Téléphone: $('tel').value, Message: $('msg').value
   };
+  if (d.Email) d._replyto = d.Email;
   $('go').disabled = true; $('go').textContent = MP.formMode === 'whatsapp' ? 'Ouverture de WhatsApp…' : 'Envoi…';
   let ok = false;
-  if (MP.formMode !== 'whatsapp') { try { const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); const r = await fetch(`https://formsubmit.co/ajax/${MP.formKey || MP.email}`, {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); ok = r.ok; } catch (_) {} }
+  if (MP.formMode !== 'whatsapp') { try { const ac = new AbortController(); setTimeout(() => ac.abort(), 15000); const r = await fetch(MP.formEndpoint, {method:'POST', signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); const j = await r.json().catch(() => ({})); ok = r.ok && j.ok !== false; } catch (_) {} }
   if (MP.formMode === 'whatsapp') { const w = MPwa(`Bonjour Margaux, je souhaite m'inscrire : ${d.Formation} (${d.Formule}), session : ${d.Session}. ${d.Prénom} ${d.Nom}, ${d.Email}, ${d.Téléphone}. ${d.Message}`); const dn = $('done'); dn.hidden = false; dn.innerHTML = 'Votre inscription est prête. WhatsApp s’ouvre : appuyez sur <b>Envoyer</b>. Rien ne s’ouvre ? <a href="'+w+'">Ouvrir WhatsApp</a>.'; $('go').disabled = false; render(); location.href = w; return; }
   const pay = payLink();
   const done = $('done'); done.hidden = false;

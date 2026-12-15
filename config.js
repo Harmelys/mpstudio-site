@@ -3,7 +3,7 @@ window.MP = {
   instagram: "cils_impact60",
   whatsapp: "33782116835",          // numéro au format international, sans le 0 ni espaces
   email: "bonjour@mpstudiobeaute.fr",
-  formKey: "dcebc0a5af0317e76973cbc9ba024d64",
+  formEndpoint: "https://formspree.io/f/moewwowr",
   // "whatsapp" : les formulaires ouvrent WhatsApp avec le message prêt (pas d'envoi par mail)
   formMode: "email",
   adresse: ["302 avenue Simone Veil", "60280 Margny-lès-Compiègne"],
