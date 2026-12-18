@@ -6,7 +6,7 @@
 <title>E-books extension de cils – MP Studio</title>
 <meta name="description" content="Les e-books de Margaux Payen (MP Studio) pour les prothésistes ciliaires : guide du mapping, premières clientes, fidélisation et création de micro-entreprise. Offre de lancement.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body data-page="ebooks">
 
@@ -69,10 +69,37 @@
 .faq summary::after{content:"+";color:var(--soft)}
 .faq details[open] summary::after{content:"–"}
 .faq details p{margin-top:10px;font-size:15px}
+.bk{padding:84px 0}
+.bkin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.bkin.flip .fan{order:2}
+@media(max-width:820px){.bk{padding:56px 0}.bkin{grid-template-columns:1fr;gap:30px}.bkin.flip .fan{order:0}}
+.bk h2{font-size:clamp(32px,4vw,46px);margin-top:10px}
+.prom{font-size:17px;margin:12px 0 22px;max-width:30em}
+.fan{position:relative;height:420px;border:0;background:none;padding:0;cursor:zoom-in;display:block;width:100%}
+.fan img{position:absolute;width:48%;top:50%;left:50%;box-shadow:0 14px 34px rgb(0 0 0/.35);transition:transform .35s}
+.fan img:nth-child(1){transform:translate(-18%,-50%) rotate(8deg)}
+.fan img:nth-child(2){transform:translate(-50%,-52%) rotate(3deg)}
+.fan img:nth-child(3){transform:translate(-82%,-50%) rotate(-4deg)}
+.fan:hover img:nth-child(1){transform:translate(-8%,-50%) rotate(11deg)}
+.fan:hover img:nth-child(3){transform:translate(-92%,-50%) rotate(-7deg)}
+.fan .badge{left:auto;right:6%;top:6%;z-index:2}
+.look{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font:400 12px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;border:1px solid currentColor;background:var(--sand);white-space:nowrap;color:inherit;z-index:3}
+.dark .look{background:var(--ink)}
+@media(max-width:520px){.fan{height:330px}.fan img{width:56%}}
+.chk{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px;font-size:15.5px}
+.chk li{position:relative;padding-left:28px}
+.chk li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg)}
+.dark .meta span{border-color:color-mix(in srgb,var(--bg) 25%,transparent);color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.dark .price s{color:color-mix(in srgb,var(--bg) 55%,transparent)}
+.dark .maj{background:color-mix(in srgb,var(--bg) 6%,transparent);border-color:var(--bg)}
+.dark .badge{background:var(--bg);color:var(--ink)}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);right:auto}
+.lb .prev{left:14px}.lb .nxt{left:auto;right:14px}
+.lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;letter-spacing:.1em}
 .lb{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.86);display:none;place-items:center;padding:20px}
 .lb.on{display:grid}
 .lb img{max-width:min(92vw,640px);max-height:88vh;box-shadow:0 10px 40px rgb(0 0 0/.5)}
-.lb button{position:absolute;top:14px;right:14px;width:46px;height:46px;background:none;border:1px solid #fff5;color:#fff;font-size:22px;cursor:pointer}
+.lb button{position:absolute;top:14px;right:14px;z-index:1;width:46px;height:46px;background:none;border:1px solid #fff5;color:#fff;font-size:22px;cursor:pointer}
 </style>
 
 <section class="pagehead"><div class="wrap">
@@ -92,84 +119,64 @@
   </div>
 </div></section>
 
-<section class="band"><div class="wrap" id="books">
+<section class="bk dark" id="mapping"><div class="wrap bkin">
+  <button class="fan" data-gal="img/ebooks/mapping-1.jpg|img/ebooks/mapping-2.jpg|img/ebooks/mapping-3.jpg" aria-label="Voir les pages de l'e-book Le guide du mapping">
+    <img src="img/ebooks/mapping-2.jpg" alt="" loading="lazy"><img src="img/ebooks/mapping-1.jpg" alt="" loading="lazy"><img src="img/ebooks/mapping-cover.jpg" alt="Couverture : Le guide du mapping" loading="lazy"><span class="badge">Le plus complet</span>
+    <span class="look">Feuilleter un extrait</span>
+  </button>
+  <div>
+    <span class="kicker">E-book technique</span>
+    <h2>Le guide du mapping</h2>
+    <p class="soft prom">Reconnaître chaque forme d'œil en quelques secondes et construire le mapping parfait, zone par zone.</p>
+    <ul class="chk"><li>Les 6 formes d'œil en vraies photos, avec le patch annoté de chacune</li><li>Ma méthode en 4 questions pour ne plus jamais hésiter</li><li>Longueurs, courbures et épaisseurs pour chaque cas</li><li>7 effets expliqués, et un focus sur les courbures L et M</li></ul>
+    <div class="meta"><span>34 pages</span><span>Photos réelles</span><span>Exercices corrigés</span><span>PDF</span></div>
+    <div class="buy"><div class="price"><s>39,90 €</s><b>29,90 €</b></div><a class="btn" href="#commande" data-pick="mapping">Je le veux</a></div>
+  </div>
+</div></section>
 
-  <article class="book" id="mapping">
-    <div class="cover"><span class="badge">Le plus complet</span><img src="img/ebooks/mapping-cover.jpg" alt="Couverture de l'e-book Le guide du mapping" loading="lazy"></div>
-    <div>
-      <h2>Le guide du mapping</h2>
-      <p class="soft sub">Reconnaître chaque forme d'œil et construire le mapping parfait, zone par zone.</p>
-      <div class="meta"><span>34 pages</span><span>PDF</span><span>Photos réelles et schémas</span><span>Exercices corrigés</span></div>
-      <ul>
-        <li>Les 6 formes d'œil en photo (amande, rond, tombant, capuchonné, bridé, relevé), avec le patch annoté de chacune</li>
-        <li>Une méthode en 4 questions pour reconnaître une forme d'œil en quelques secondes</li>
-        <li>Les longueurs zone par zone, les courbures et les épaisseurs pour chaque cas</li>
-        <li>7 effets expliqués : naturel, kitten, écureuil, œil de chat, poupée, open eye, wispy</li>
-        <li>Un focus complet sur les courbures L et M : quand les choisir et comment les poser</li>
-        <li>Les erreurs fréquentes et des fiches d'entraînement à remplir</li>
-      </ul>
-      <div class="peek"><button data-src="img/ebooks/mapping-1.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/mapping-1.jpg" alt="Aperçu : fiche visuelle des yeux en amande" loading="lazy"></button><button data-src="img/ebooks/mapping-2.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/mapping-2.jpg" alt="Aperçu : fiche explicative des yeux en amande" loading="lazy"></button><button data-src="img/ebooks/mapping-3.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/mapping-3.jpg" alt="Aperçu : reconnaître la forme de l'œil" loading="lazy"></button><small>Aperçu des pages</small></div>
-      <div class="buy"><div class="price"><s>39,90 €</s><b>29,90 €</b></div><a class="btn" href="#commande" data-pick="mapping">Je le veux</a></div>
-    </div>
-  </article>
+<section class="bk band" id="clientes"><div class="wrap bkin flip">
+  <button class="fan" data-gal="img/ebooks/clientes-1.jpg|img/ebooks/clientes-2.jpg|img/ebooks/clientes-3.jpg" aria-label="Voir les pages de l'e-book De zéro à mes premières clientes">
+    <img src="img/ebooks/clientes-2.jpg" alt="" loading="lazy"><img src="img/ebooks/clientes-1.jpg" alt="" loading="lazy"><img src="img/ebooks/clientes-cover.jpg" alt="Couverture : De zéro à mes premières clientes" loading="lazy">
+    <span class="look">Feuilleter un extrait</span>
+  </button>
+  <div>
+    <span class="kicker">E-book lancement</span>
+    <h2>De zéro à mes premières clientes</h2>
+    <p class="soft prom">Tout ce que j'aurais aimé savoir pour lancer mon activité de cils, étape par étape.</p>
+    <ul class="chk"><li>Le matériel qu'il faut vraiment, et mon budget de départ détaillé</li><li>Fixer ses tarifs et réussir son offre de lancement</li><li>Trouver ses 10 premières clientes</li><li>Ma checklist de lancement complète</li></ul>
+    <div class="meta"><span>14 pages</span><span>Mon vécu</span><span>Checklist</span><span>PDF</span></div>
+    <div class="buy"><div class="price"><s>29,90 €</s><b>19,90 €</b></div><a class="btn" href="#commande" data-pick="clientes">Je le veux</a></div>
+  </div>
+</div></section>
 
-  <article class="book" id="clientes">
-    <div class="cover"><img src="img/ebooks/clientes-cover.jpg" alt="Couverture de l'e-book De zéro à mes premières clientes" loading="lazy"></div>
-    <div>
-      <h2>De zéro à mes premières clientes</h2>
-      <p class="soft sub">Lancer son activité de cils à domicile, étape par étape.</p>
-      <div class="meta"><span>14 pages</span><span>PDF</span><span>Mon vécu et mes chiffres</span></div>
-      <ul>
-        <li>Mon parcours : de 2 h 30 pour ma première pose à 1 h 10 aujourd'hui</li>
-        <li>Le matériel qu'il faut vraiment, mes marques et mon budget de départ détaillé</li>
-        <li>L'hygiène, la fiche cliente et quand refuser une pose</li>
-        <li>Fixer ses tarifs, faire une offre de lancement et augmenter ses prix</li>
-        <li>Organiser ses rendez-vous et trouver ses 10 premières clientes</li>
-        <li>Ma checklist de lancement complète</li>
-      </ul>
-      <div class="peek"><button data-src="img/ebooks/clientes-1.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/clientes-1.jpg" alt="Aperçu : mon budget de départ" loading="lazy"></button><button data-src="img/ebooks/clientes-2.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/clientes-2.jpg" alt="Aperçu : checklist de lancement" loading="lazy"></button><button data-src="img/ebooks/clientes-3.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/clientes-3.jpg" alt="Aperçu : fixer ses tarifs" loading="lazy"></button><small>Aperçu des pages</small></div>
-      <div class="buy"><div class="price"><s>29,90 €</s><b>19,90 €</b></div><a class="btn" href="#commande" data-pick="clientes">Je le veux</a></div>
-    </div>
-  </article>
+<section class="bk dark" id="fidelite"><div class="wrap bkin">
+  <button class="fan" data-gal="img/ebooks/fidelite-1.jpg|img/ebooks/fidelite-2.jpg|img/ebooks/fidelite-3.jpg" aria-label="Voir les pages de l'e-book Des clientes qui reviennent">
+    <img src="img/ebooks/fidelite-2.jpg" alt="" loading="lazy"><img src="img/ebooks/fidelite-1.jpg" alt="" loading="lazy"><img src="img/ebooks/fidelite-cover.jpg" alt="Couverture : Des clientes qui reviennent" loading="lazy">
+    <span class="look">Feuilleter un extrait</span>
+  </button>
+  <div>
+    <span class="kicker">E-book fidélisation</span>
+    <h2>Des clientes qui reviennent</h2>
+    <p class="soft prom">Mes astuces pour que chaque cliente revienne, et vous recommande.</p>
+    <ul class="chk"><li>Les réflexes d'une pose irréprochable, sans gêne ni irritation</li><li>Gérer une cliente mécontente sans la perdre, réponses toutes prêtes</li><li>Retards et annulations : poser ses règles avec douceur</li><li>6 modèles de cartes de fidélité et de parrainage</li></ul>
+    <div class="meta"><span>17 pages</span><span>Modèles de messages</span><span>6 cartes de fidélité</span><span>PDF</span></div>
+    <div class="buy"><div class="price"><s>24,90 €</s><b>19,90 €</b></div><a class="btn" href="#commande" data-pick="fidelite">Je le veux</a></div>
+  </div>
+</div></section>
 
-  <article class="book" id="fidelite">
-    <div class="cover"><img src="img/ebooks/fidelite-cover.jpg" alt="Couverture de l'e-book Des clientes qui reviennent" loading="lazy"></div>
-    <div>
-      <h2>Des clientes qui reviennent</h2>
-      <p class="soft sub">Mes astuces et conseils pour fidéliser vos clientes en extension de cils.</p>
-      <div class="meta"><span>17 pages</span><span>PDF</span><span>Modèles de messages</span><span>6 cartes de fidélité</span></div>
-      <ul>
-        <li>Une pose irréprochable : les réflexes pour une tenue parfaite et zéro gêne</li>
-        <li>L'accueil, la consultation et le confort pendant la pose</li>
-        <li>Les patchs et les irritations : réagir tout de suite</li>
-        <li>Gérer une cliente mécontente sans la perdre, avec des réponses toutes prêtes</li>
-        <li>Retards, annulations, négociations : appliquer ses règles avec douceur</li>
-        <li>6 modèles de cartes de fidélité et de parrainage, comparés</li>
-      </ul>
-      <div class="peek"><button data-src="img/ebooks/fidelite-1.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/fidelite-1.jpg" alt="Aperçu : les cartes de fidélité" loading="lazy"></button><button data-src="img/ebooks/fidelite-2.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/fidelite-2.jpg" alt="Aperçu : gérer une cliente mécontente" loading="lazy"></button><button data-src="img/ebooks/fidelite-3.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/fidelite-3.jpg" alt="Aperçu : une pose irréprochable" loading="lazy"></button><small>Aperçu des pages</small></div>
-      <div class="buy"><div class="price"><s>24,90 €</s><b>19,90 €</b></div><a class="btn" href="#commande" data-pick="fidelite">Je le veux</a></div>
-    </div>
-  </article>
-
-  <article class="book" id="micro">
-    <div class="cover"><span class="badge">Mis à jour 2026</span><img src="img/ebooks/micro-cover.jpg" alt="Couverture de l'e-book Créer sa micro-entreprise de A à Z" loading="lazy"></div>
-    <div>
-      <h2>Créer sa micro-entreprise de A à Z</h2>
-      <p class="soft sub">Le guide clic par clic pour vous déclarer, faire vos démarches et choisir votre RC Pro.</p>
-      <div class="meta"><span>18 pages</span><span>PDF</span><span>Spécial prothésistes ciliaires</span><span>Sources officielles</span></div>
-      <ul>
-        <li>Le dossier sur le guichet unique expliqué bouton par bouton, de la connexion à la signature</li>
-        <li>SIRET, Urssaf, ACRE, impôts, CFE, compte pro : chaque démarche dans l'ordre</li>
-        <li>La RC Pro expliquée simplement : ce qu'elle couvre, son prix, les 6 questions à poser à l'assureur</li>
-        <li>Les chiffres officiels 2026, les factures, le livre des recettes et la facturation électronique</li>
-        <li>Le calendrier de votre première année et une checklist de 14 étapes</li>
-      </ul>
-      <p class="maj"><b>Mis à jour selon les réformes de l'État.</b> Les règles changent souvent (taux, ACRE, facturation électronique…). Ce guide est mis à jour à chaque réforme, et la nouvelle version vous est envoyée gratuitement.</p>
-      <div class="peek"><button data-src="img/ebooks/micro-1.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/micro-1.jpg" alt="Aperçu : le guichet unique clic par clic" loading="lazy"></button><button data-src="img/ebooks/micro-2.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/micro-2.jpg" alt="Aperçu : la RC Pro expliquée simplement" loading="lazy"></button><button data-src="img/ebooks/micro-3.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/micro-3.jpg" alt="Aperçu : les chiffres 2026" loading="lazy"></button><small>Aperçu des pages</small></div>
-      <div class="buy"><div class="price"><s>24,90 €</s><b>19,90 €</b></div><a class="btn" href="#commande" data-pick="micro">Je le veux</a></div>
-    </div>
-  </article>
-
+<section class="bk band" id="micro"><div class="wrap bkin flip">
+  <button class="fan" data-gal="img/ebooks/micro-1.jpg|img/ebooks/micro-2.jpg|img/ebooks/micro-3.jpg" aria-label="Voir les pages de l'e-book Créer sa micro-entreprise de A à Z">
+    <img src="img/ebooks/micro-2.jpg" alt="" loading="lazy"><img src="img/ebooks/micro-1.jpg" alt="" loading="lazy"><img src="img/ebooks/micro-cover.jpg" alt="Couverture : Créer sa micro-entreprise de A à Z" loading="lazy"><span class="badge">Mis à jour 2026</span>
+    <span class="look">Feuilleter un extrait</span>
+  </button>
+  <div>
+    <span class="kicker">E-book administratif</span>
+    <h2>Créer sa micro-entreprise de A à Z</h2>
+    <p class="soft prom">Se déclarer, faire ses démarches et choisir sa RC Pro, expliqué clic par clic.</p>
+    <ul class="chk"><li>Le guichet unique bouton par bouton, jusqu'à la signature</li><li>SIRET, Urssaf, ACRE, impôts, CFE : chaque démarche dans l'ordre</li><li>La RC Pro expliquée simplement, avec les questions à poser</li><li>Les chiffres 2026 et une checklist en 14 étapes</li></ul>
+    <p class="maj"><b>Mis à jour selon les réformes de l'État.</b> À chaque changement de règles, la nouvelle version vous est envoyée gratuitement.</p><div class="meta"><span>18 pages</span><span>Clic par clic</span><span>Sources officielles</span><span>PDF</span></div>
+    <div class="buy"><div class="price"><s>24,90 €</s><b>19,90 €</b></div><a class="btn" href="#commande" data-pick="micro">Je le veux</a></div>
+  </div>
 </div></section>
 
 <section class="dark"><div class="wrap pack">
@@ -225,10 +232,10 @@
   <details><summary>Une autre question ?</summary><p class="soft">Écrivez-moi depuis la page <a href="contact.html">Contact</a> ou sur Instagram, je vous réponds rapidement.</p></details>
 </div></section>
 
-<div class="lb" id="lb"><button aria-label="Fermer">×</button><img alt="Aperçu agrandi"></div>
+<div class="lb" id="lb"><button class="x" aria-label="Fermer">×</button><button class="nav prev" aria-label="Page précédente">‹</button><img alt="Aperçu agrandi"><button class="nav nxt" aria-label="Page suivante">›</button><span class="cnt"></span></div>
 
-<script src="config.js?v=10"></script>
-<script src="layout.js?v=10"></script>
+<script src="config.js?v=11"></script>
+<script src="layout.js?v=11"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -243,9 +250,11 @@ function sync(changed){
 }
 boxes.forEach(b => b.addEventListener('change', () => sync(b)));
 document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => { const b = boxes.find(x => x.value === a.dataset.pick); if (b && !b.checked) { b.checked = true; sync(b); } }));
-const lb = $('lb'), lbi = lb.querySelector('img');
-document.querySelectorAll('.peek button').forEach(b => b.addEventListener('click', () => { lbi.src = b.dataset.src; lb.classList.add('on'); }));
-lb.addEventListener('click', () => lb.classList.remove('on'));
+const lb = $('lb'), lbi = lb.querySelector('img'), cnt = lb.querySelector('.cnt'); let G = [], gi = 0;
+const show = () => { lbi.src = G[gi]; cnt.textContent = (gi+1) + ' / ' + G.length; };
+document.querySelectorAll('.fan').forEach(b => b.addEventListener('click', () => { G = [b.dataset.gal.split('|')[0].replace(/-1\.jpg$/,'-cover.jpg'), ...b.dataset.gal.split('|')]; gi = 0; show(); lb.classList.add('on'); }));
+lb.addEventListener('click', e => { if (e.target.closest('.prev')) { gi = (gi+G.length-1)%G.length; show(); } else if (e.target.closest('.nxt')) { gi = (gi+1)%G.length; show(); } else lb.classList.remove('on'); });
+document.addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key==='Escape') lb.classList.remove('on'); if (e.key==='ArrowRight') { gi=(gi+1)%G.length; show(); } if (e.key==='ArrowLeft') { gi=(gi+G.length-1)%G.length; show(); } });
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
   const s = sel();
