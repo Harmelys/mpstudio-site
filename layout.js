@@ -2,7 +2,7 @@
 {
 const M = window.MP;
 const page = document.body.dataset.page;
-const links = [["index.html","Accueil","accueil"],["prestations.html","Prestations","prestations"],["rendez-vous.html","Rendez-vous","rdv"],["formations.html","Formations","formations"],["contact.html","Contact","contact"]];
+const links = [["index.html","Accueil","accueil"],["prestations.html","Prestations","prestations"],["rendez-vous.html","Rendez-vous","rdv"],["formations.html","Formations","formations"],["ebooks.html","E-books","ebooks"],["contact.html","Contact","contact"]];
 const nav = links.map(([h,t,k]) => `<a href="${h}"${k===page?' aria-current="page"':''}>${t}</a>`).join('');
 const ig = `https://ig.me/m/${M.instagram}`;
 const wa = (msg) => `https://wa.me/${M.whatsapp}${msg?'?text='+encodeURIComponent(msg):''}`;

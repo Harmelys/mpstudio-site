@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-books extension de cils – MP Studio</title>
+<meta name="description" content="Les e-books de Margaux Payen (MP Studio) pour les prothésistes ciliaires : guide du mapping, premières clientes, fidélisation et création de micro-entreprise. Offre de lancement.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=10">
+</head>
+<body data-page="ebooks">
+
+<style>
+.promo{display:inline-flex;gap:10px;align-items:center;margin-top:22px;padding:10px 16px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.promo b{font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.why div{padding:24px;border:1px solid var(--line);background:var(--card)}
+.why h3{font-size:23px;margin-bottom:8px}
+.why p{font-size:14.5px}
+.book{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;align-items:start;padding:44px 0;border-top:1px solid var(--line)}
+.book:first-child{border-top:0;padding-top:0}
+@media(max-width:820px){.book{grid-template-columns:1fr;gap:22px}}
+.cover{position:relative}
+.cover img{width:100%;display:block;box-shadow:0 14px 34px rgb(0 0 0/.35)}
+.badge{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--bg);font:500 11px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:8px 10px}
+.book h2{font-size:clamp(30px,3.6vw,40px)}
+.book .sub{margin:8px 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.meta span{font-size:12.5px;letter-spacing:.04em;border:1px solid var(--line);padding:5px 10px;color:var(--soft)}
+.book ul{margin:0 0 20px;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.maj{border-left:2px solid var(--ink);padding:12px 16px;background:var(--card);font-size:14.5px;margin:0 0 20px}
+.maj b{font-weight:500}
+.peek{display:flex;gap:10px;margin:0 0 22px}
+.peek button{padding:0;border:1px solid var(--line);background:none;cursor:zoom-in;width:86px}
+.peek img{width:100%;display:block}
+.peek small{display:block;font-size:12px;color:var(--soft);align-self:center}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.price{display:flex;align-items:baseline;gap:12px}
+.price s{color:var(--soft);font-size:18px}
+.price b{font:400 40px/1 "Cormorant Garamond",serif}
+.pack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:820px){.pack{grid-template-columns:1fr}}
+.stack{position:relative;height:330px}
+.stack img{position:absolute;width:44%;box-shadow:0 12px 28px rgb(0 0 0/.35)}
+.stack img:nth-child(1){left:0;top:30px;transform:rotate(-6deg)}
+.stack img:nth-child(2){left:18%;top:10px;transform:rotate(-2deg)}
+.stack img:nth-child(3){left:36%;top:10px;transform:rotate(2deg)}
+.stack img:nth-child(4){left:54%;top:30px;transform:rotate(6deg)}
+.pack ul{margin:16px 0 20px;padding-left:20px;display:grid;gap:6px}
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+@media(max-width:860px){.order{grid-template-columns:1fr}}
+.choice{display:grid;gap:10px}
+.choice label{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.choice label:has(input:checked){border-color:var(--ink)}
+.choice input{width:20px;height:20px;min-height:0;accent-color:#f2ece6;flex:none}
+.choice span{flex:1}
+.choice em{font-style:normal;white-space:nowrap}
+.choice em s{color:var(--soft);margin-right:6px;font-size:13px}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);font-size:15px}
+.total b{font:400 34px/1 "Cormorant Garamond",serif}
+.legal{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--soft)}
+.legal input{width:18px;height:18px;min-height:0;margin-top:2px;flex:none;accent-color:#f2ece6}
+.steps{display:grid;gap:14px;counter-reset:s;margin-top:18px}
+.steps p{position:relative;padding-left:44px;font-size:15px}
+.steps p::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border:1px solid var(--line);display:grid;place-items:center;font-size:13px}
+.faq details{border-top:1px solid var(--line);padding:18px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--soft)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:10px;font-size:15px}
+.lb{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.86);display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lb img{max-width:min(92vw,640px);max-height:88vh;box-shadow:0 10px 40px rgb(0 0 0/.5)}
+.lb button{position:absolute;top:14px;right:14px;width:46px;height:46px;background:none;border:1px solid #fff5;color:#fff;font-size:22px;cursor:pointer}
+</style>
+
+<section class="pagehead"><div class="wrap">
+  <span class="kicker">E-books · Extension de cils</span>
+  <h1 style="margin-top:12px">Mes guides pour réussir dans les cils</h1>
+  <p class="soft">Tout ce que j'ai appris en près de 5 ans de poses, réuni dans 4 guides pratiques : la technique du mapping, le lancement de votre activité, la fidélisation de vos clientes et la création de votre micro-entreprise, pas à pas.</p>
+  <div class="promo"><b>Offre de lancement</b><span class="soft">jusqu'à −30 % sur chaque e-book, et le pack des 4 à 59 €</span></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><h2>Pourquoi ces guides sont différents</h2></div>
+  <div class="why">
+    <div><h3>Écrits par une pro en activité</h3><p class="soft">Pas une théorie recopiée : la méthode que j'applique chaque semaine à mes clientes, avec mes conseils, mes erreurs et mes astuces.</p></div>
+    <div><h3>Concrets, pas à pas</h3><p class="soft">Des étapes numérotées, des tableaux, des checklists, des modèles de messages prêts à envoyer et des exercices corrigés.</p></div>
+    <div><h3>Très visuels</h3><p class="soft">Photos réelles de chaque forme d'œil, patchs annotés, schémas de courbures, cartes de fidélité : on comprend en un coup d'œil.</p></div>
+    <div><h3>Toujours à jour</h3><p class="soft">Le guide de la micro-entreprise suit les réformes de l'État. À chaque changement, vous recevez la nouvelle version gratuitement.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap" id="books">
+
+  <article class="book" id="mapping">
+    <div class="cover"><span class="badge">Le plus complet</span><img src="img/ebooks/mapping-cover.jpg" alt="Couverture de l'e-book Le guide du mapping" loading="lazy"></div>
+    <div>
+      <h2>Le guide du mapping</h2>
+      <p class="soft sub">Reconnaître chaque forme d'œil et construire le mapping parfait, zone par zone.</p>
+      <div class="meta"><span>34 pages</span><span>PDF</span><span>Photos réelles et schémas</span><span>Exercices corrigés</span></div>
+      <ul>
+        <li>Les 6 formes d'œil en photo (amande, rond, tombant, capuchonné, bridé, relevé), avec le patch annoté de chacune</li>
+        <li>Une méthode en 4 questions pour reconnaître une forme d'œil en quelques secondes</li>
+        <li>Les longueurs zone par zone, les courbures et les épaisseurs pour chaque cas</li>
+        <li>7 effets expliqués : naturel, kitten, écureuil, œil de chat, poupée, open eye, wispy</li>
+        <li>Un focus complet sur les courbures L et M : quand les choisir et comment les poser</li>
+        <li>Les erreurs fréquentes et des fiches d'entraînement à remplir</li>
+      </ul>
+      <div class="peek"><button data-src="img/ebooks/mapping-1.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/mapping-1.jpg" alt="Aperçu : fiche visuelle des yeux en amande" loading="lazy"></button><button data-src="img/ebooks/mapping-2.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/mapping-2.jpg" alt="Aperçu : fiche explicative des yeux en amande" loading="lazy"></button><button data-src="img/ebooks/mapping-3.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/mapping-3.jpg" alt="Aperçu : reconnaître la forme de l'œil" loading="lazy"></button><small>Aperçu des pages</small></div>
+      <div class="buy"><div class="price"><s>39,90 €</s><b>29,90 €</b></div><a class="btn" href="#commande" data-pick="mapping">Je le veux</a></div>
+    </div>
+  </article>
+
+  <article class="book" id="clientes">
+    <div class="cover"><img src="img/ebooks/clientes-cover.jpg" alt="Couverture de l'e-book De zéro à mes premières clientes" loading="lazy"></div>
+    <div>
+      <h2>De zéro à mes premières clientes</h2>
+      <p class="soft sub">Lancer son activité de cils à domicile, étape par étape.</p>
+      <div class="meta"><span>14 pages</span><span>PDF</span><span>Mon vécu et mes chiffres</span></div>
+      <ul>
+        <li>Mon parcours : de 2 h 30 pour ma première pose à 1 h 10 aujourd'hui</li>
+        <li>Le matériel qu'il faut vraiment, mes marques et mon budget de départ détaillé</li>
+        <li>L'hygiène, la fiche cliente et quand refuser une pose</li>
+        <li>Fixer ses tarifs, faire une offre de lancement et augmenter ses prix</li>
+        <li>Organiser ses rendez-vous et trouver ses 10 premières clientes</li>
+        <li>Ma checklist de lancement complète</li>
+      </ul>
+      <div class="peek"><button data-src="img/ebooks/clientes-1.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/clientes-1.jpg" alt="Aperçu : mon budget de départ" loading="lazy"></button><button data-src="img/ebooks/clientes-2.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/clientes-2.jpg" alt="Aperçu : checklist de lancement" loading="lazy"></button><button data-src="img/ebooks/clientes-3.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/clientes-3.jpg" alt="Aperçu : fixer ses tarifs" loading="lazy"></button><small>Aperçu des pages</small></div>
+      <div class="buy"><div class="price"><s>29,90 €</s><b>19,90 €</b></div><a class="btn" href="#commande" data-pick="clientes">Je le veux</a></div>
+    </div>
+  </article>
+
+  <article class="book" id="fidelite">
+    <div class="cover"><img src="img/ebooks/fidelite-cover.jpg" alt="Couverture de l'e-book Des clientes qui reviennent" loading="lazy"></div>
+    <div>
+      <h2>Des clientes qui reviennent</h2>
+      <p class="soft sub">Mes astuces et conseils pour fidéliser vos clientes en extension de cils.</p>
+      <div class="meta"><span>17 pages</span><span>PDF</span><span>Modèles de messages</span><span>6 cartes de fidélité</span></div>
+      <ul>
+        <li>Une pose irréprochable : les réflexes pour une tenue parfaite et zéro gêne</li>
+        <li>L'accueil, la consultation et le confort pendant la pose</li>
+        <li>Les patchs et les irritations : réagir tout de suite</li>
+        <li>Gérer une cliente mécontente sans la perdre, avec des réponses toutes prêtes</li>
+        <li>Retards, annulations, négociations : appliquer ses règles avec douceur</li>
+        <li>6 modèles de cartes de fidélité et de parrainage, comparés</li>
+      </ul>
+      <div class="peek"><button data-src="img/ebooks/fidelite-1.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/fidelite-1.jpg" alt="Aperçu : les cartes de fidélité" loading="lazy"></button><button data-src="img/ebooks/fidelite-2.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/fidelite-2.jpg" alt="Aperçu : gérer une cliente mécontente" loading="lazy"></button><button data-src="img/ebooks/fidelite-3.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/fidelite-3.jpg" alt="Aperçu : une pose irréprochable" loading="lazy"></button><small>Aperçu des pages</small></div>
+      <div class="buy"><div class="price"><s>24,90 €</s><b>19,90 €</b></div><a class="btn" href="#commande" data-pick="fidelite">Je le veux</a></div>
+    </div>
+  </article>
+
+  <article class="book" id="micro">
+    <div class="cover"><span class="badge">Mis à jour 2026</span><img src="img/ebooks/micro-cover.jpg" alt="Couverture de l'e-book Créer sa micro-entreprise de A à Z" loading="lazy"></div>
+    <div>
+      <h2>Créer sa micro-entreprise de A à Z</h2>
+      <p class="soft sub">Le guide clic par clic pour vous déclarer, faire vos démarches et choisir votre RC Pro.</p>
+      <div class="meta"><span>18 pages</span><span>PDF</span><span>Spécial prothésistes ciliaires</span><span>Sources officielles</span></div>
+      <ul>
+        <li>Le dossier sur le guichet unique expliqué bouton par bouton, de la connexion à la signature</li>
+        <li>SIRET, Urssaf, ACRE, impôts, CFE, compte pro : chaque démarche dans l'ordre</li>
+        <li>La RC Pro expliquée simplement : ce qu'elle couvre, son prix, les 6 questions à poser à l'assureur</li>
+        <li>Les chiffres officiels 2026, les factures, le livre des recettes et la facturation électronique</li>
+        <li>Le calendrier de votre première année et une checklist de 14 étapes</li>
+      </ul>
+      <p class="maj"><b>Mis à jour selon les réformes de l'État.</b> Les règles changent souvent (taux, ACRE, facturation électronique…). Ce guide est mis à jour à chaque réforme, et la nouvelle version vous est envoyée gratuitement.</p>
+      <div class="peek"><button data-src="img/ebooks/micro-1.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/micro-1.jpg" alt="Aperçu : le guichet unique clic par clic" loading="lazy"></button><button data-src="img/ebooks/micro-2.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/micro-2.jpg" alt="Aperçu : la RC Pro expliquée simplement" loading="lazy"></button><button data-src="img/ebooks/micro-3.jpg" aria-label="Voir un aperçu"><img src="img/ebooks/micro-3.jpg" alt="Aperçu : les chiffres 2026" loading="lazy"></button><small>Aperçu des pages</small></div>
+      <div class="buy"><div class="price"><s>24,90 €</s><b>19,90 €</b></div><a class="btn" href="#commande" data-pick="micro">Je le veux</a></div>
+    </div>
+  </article>
+
+</div></section>
+
+<section class="dark"><div class="wrap pack">
+  <div class="stack"><img src="img/ebooks/mapping-cover.jpg" alt=""><img src="img/ebooks/clientes-cover.jpg" alt=""><img src="img/ebooks/fidelite-cover.jpg" alt=""><img src="img/ebooks/micro-cover.jpg" alt=""></div>
+  <div>
+    <span class="kicker">Le pack complet</span>
+    <h2 style="margin-top:10px">Les 4 e-books</h2>
+    <ul class="soft">
+      <li>Le guide du mapping</li>
+      <li>De zéro à mes premières clientes</li>
+      <li>Des clientes qui reviennent</li>
+      <li>Créer sa micro-entreprise de A à Z, avec ses mises à jour</li>
+    </ul>
+    <p class="soft" style="margin-bottom:18px">83 pages pour lancer, développer et faire durer votre activité.</p>
+    <div class="buy"><div class="price"><s style="color:inherit;opacity:.6">119,60 €</s><b>59 €</b></div><a class="btn" href="#commande" data-pick="pack">Je prends le pack</a></div>
+  </div>
+</div></section>
+
+<section id="commande"><div class="wrap order">
+  <div>
+    <span class="kicker">Commander</span>
+    <h2 style="margin-top:12px">Recevoir mes e-books</h2>
+    <p class="soft" style="margin-top:14px">Choisissez vos e-books, indiquez votre e-mail, et je vous envoie le lien de paiement. Dès le paiement reçu, vos PDF arrivent dans votre boîte mail.</p>
+    <div class="steps">
+      <p>Vous choisissez vos e-books et envoyez votre commande.</p>
+      <p>Vous recevez le lien de paiement par e-mail, sous quelques heures.</p>
+      <p>Une fois le paiement reçu, je vous envoie vos e-books en PDF.</p>
+    </div>
+  </div>
+  <form id="f">
+    <div class="choice" id="choice">
+      <label><input type="checkbox" value="pack"><span>Le pack des 4 e-books</span><em><s>119,60 €</s>59 €</em></label>
+      <label><input type="checkbox" value="mapping"><span>Le guide du mapping</span><em><s>39,90 €</s>29,90 €</em></label>
+      <label><input type="checkbox" value="clientes"><span>De zéro à mes premières clientes</span><em><s>29,90 €</s>19,90 €</em></label>
+      <label><input type="checkbox" value="fidelite"><span>Des clientes qui reviennent</span><em><s>24,90 €</s>19,90 €</em></label>
+      <label><input type="checkbox" value="micro"><span>Créer sa micro-entreprise de A à Z</span><em><s>24,90 €</s>19,90 €</em></label>
+    </div>
+    <div class="total"><span>Total</span><b id="tot">0 €</b></div>
+    <div class="two"><label>Prénom et nom<input id="nom" required autocomplete="name"></label><label>E-mail (pour recevoir vos e-books)<input id="mail" type="email" required autocomplete="email"></label></div>
+    <label class="legal"><input type="checkbox" id="cgv" required><span>J'ai compris que les e-books sont des contenus numériques envoyés dès le paiement, et que je renonce au droit de rétractation une fois le fichier reçu. Les e-books sont réservés à un usage personnel et ne peuvent pas être partagés ni revendus.</span></label>
+    <button class="btn" type="submit" id="go">Envoyer ma commande</button>
+    <div id="done" class="ok" hidden></div>
+  </form>
+</div></section>
+
+<section class="band"><div class="wrap faq" style="max-width:820px">
+  <div class="head"><h2>Questions fréquentes</h2></div>
+  <details><summary>Sous quel format sont les e-books ?</summary><p class="soft">En PDF. Ils se lisent sur téléphone, tablette ou ordinateur, et peuvent s'imprimer pour les garder près de votre poste de travail.</p></details>
+  <details><summary>Comment je les reçois ?</summary><p class="soft">Par e-mail, dès que le paiement est reçu. Pensez à vérifier vos spams si vous ne voyez rien arriver.</p></details>
+  <details><summary>À qui s'adressent-ils ?</summary><p class="soft">Aux prothésistes ciliaires débutantes ou en formation, et à celles qui veulent progresser. Le guide du mapping sert aussi aux poseuses déjà installées.</p></details>
+  <details><summary>Le guide de la micro-entreprise est-il à jour ?</summary><p class="soft">Oui : il est à jour des règles de 2026 et il est mis à jour à chaque réforme de l'État. Si vous l'avez acheté, la nouvelle version vous est envoyée gratuitement.</p></details>
+  <details><summary>Les e-books remplacent-ils une formation ?</summary><p class="soft">Non : ils complètent une formation. Pour apprendre les gestes avec un suivi, découvrez <a href="formations.html">mes formations</a>.</p></details>
+  <details><summary>Une autre question ?</summary><p class="soft">Écrivez-moi depuis la page <a href="contact.html">Contact</a> ou sur Instagram, je vous réponds rapidement.</p></details>
+</div></section>
+
+<div class="lb" id="lb"><button aria-label="Fermer">×</button><img alt="Aperçu agrandi"></div>
+
+<script src="config.js?v=10"></script>
+<script src="layout.js?v=10"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const P = {pack:[59,'Le pack des 4 e-books'], mapping:[29.9,'Le guide du mapping'], clientes:[19.9,'De zéro à mes premières clientes'], fidelite:[19.9,'Des clientes qui reviennent'], micro:[19.9,'Créer sa micro-entreprise de A à Z']};
+const boxes = [...document.querySelectorAll('#choice input')];
+const fmt = n => n.toFixed(2).replace('.', ',').replace(',00','') + ' €';
+const sel = () => boxes.filter(b => b.checked).map(b => b.value);
+function sync(changed){
+  if (changed && changed.value === 'pack' && changed.checked) boxes.forEach(b => { if (b.value !== 'pack') b.checked = false; });
+  if (changed && changed.value !== 'pack' && changed.checked) boxes[0].checked = false;
+  const s = sel(); $('tot').textContent = fmt(s.reduce((t,k) => t + P[k][0], 0));
+}
+boxes.forEach(b => b.addEventListener('change', () => sync(b)));
+document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => { const b = boxes.find(x => x.value === a.dataset.pick); if (b && !b.checked) { b.checked = true; sync(b); } }));
+const lb = $('lb'), lbi = lb.querySelector('img');
+document.querySelectorAll('.peek button').forEach(b => b.addEventListener('click', () => { lbi.src = b.dataset.src; lb.classList.add('on'); }));
+lb.addEventListener('click', () => lb.classList.remove('on'));
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const s = sel();
+  const done = $('done');
+  if (!s.length) { done.hidden = false; done.textContent = 'Choisissez au moins un e-book.'; return; }
+  const total = s.reduce((t,k) => t + P[k][0], 0);
+  const d = {_subject:`Commande e-book : ${s.map(k => P[k][1]).join(', ')}`, Commande: s.map(k => `${P[k][1]} (${fmt(P[k][0])})`).join(' + '), Total: fmt(total), Nom: $('nom').value, email: $('mail').value, _replyto: $('mail').value, 'Rétractation': 'Renonciation acceptée'};
+  done.hidden = false; done.textContent = `Merci ${$('nom').value.split(' ')[0]}, votre commande est bien envoyée ! Vous recevez le lien de paiement par e-mail sous quelques heures.`;
+  $('go').disabled = true; $('go').textContent = 'Commande envoyée ✓'; $('go').classList.add('sent');
+  let ok = false;
+  try { const ac = new AbortController(); setTimeout(() => ac.abort(), 20000); const r = await fetch(MP.formEndpoint, {method:'POST', keepalive:true, signal:ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); const j = await r.json().catch(() => ({})); ok = r.ok && j.ok !== false; } catch (_) {}
+  if (!ok) { $('go').classList.remove('sent'); $('go').disabled = false; $('go').textContent = 'Envoyer ma commande'; done.innerHTML = 'L’envoi n’a pas fonctionné. <a href="'+MPwa(`Bonjour Margaux, je souhaite commander : ${d.Commande} (total ${d.Total}). Mon e-mail : ${d.email}`)+'">Envoyez votre commande par WhatsApp</a>, elle est déjà rédigée.'; }
+});
+}
+</script>
+</body>
+</html>

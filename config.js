@@ -1,6 +1,6 @@
 // Réglages du site Margaux Payen : c'est le seul fichier à modifier pour les dates, les liens et les tarifs.
 window.MP = {
-  instagram: "cils_impact60",
+  instagram: "mp_cilstudio",
   whatsapp: "33782116835",          // numéro au format international, sans le 0 ni espaces
   email: "bonjour@mpstudiobeaute.fr",
   formEndpoint: "https://formspree.io/f/moewwowr",
