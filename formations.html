@@ -6,7 +6,7 @@
 <title>Formations extension de cils – MP Studio</title>
 <meta name="description" content="Formation extension de cils débutante, individuelle, en présentiel à Margny-lès-Compiègne ou en ligne : programme, tarifs, dates des sessions et inscription.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body data-page="formations">
 
@@ -38,14 +38,60 @@
     </article>
     <article class="offre">
       <span class="tag">Débutante · 100 % en ligne</span>
-      <h2>En ligne</h2>
+      <h2>En ligne <em class="soon" id="soon">Bientôt disponible</em></h2>
       <div class="prix"><div><b>490 €</b><span>sans kit</span></div><div><b>690 €</b><span>avec kit</span></div></div>
       <p style="font-size:14px">Paiement en 1, 2 ou 3 fois sans frais.</p>
       <ul><li>Des vidéos à regarder en ligne ou à télécharger</li><li>Le programme de la formation débutante, à votre rythme</li><li>Livret de formation</li></ul>
-      <a class="btn" href="#inscription" data-f="enligne">S'inscrire</a>
+      <a class="btn" href="#inscription" data-f="enligne" id="btnEnligne">S'inscrire</a>
     </article>
   </div>
 </div></section>
+
+<style>
+.soon{display:none;font:400 11px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-style:normal;vertical-align:middle;margin-left:10px;padding:7px 10px;border:1px solid var(--ink)}
+.soon.on{display:inline-block}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding:28px 0}
+@media(max-width:820px){.lv{grid-template-columns:1fr;gap:30px}}
+.fan{position:relative;height:420px;border:0;background:none;padding:0;cursor:zoom-in;display:block;width:100%;color:var(--ink)}
+.fan img{position:absolute;width:48%;top:50%;left:50%;box-shadow:0 14px 34px rgb(0 0 0/.35);transition:transform .35s}
+.fan img:nth-child(1){transform:translate(-18%,-50%) rotate(8deg)}
+.fan img:nth-child(2){transform:translate(-50%,-52%) rotate(3deg)}
+.fan img:nth-child(3){transform:translate(-82%,-50%) rotate(-4deg)}
+.fan:hover img:nth-child(1){transform:translate(-8%,-50%) rotate(11deg)}
+.fan:hover img:nth-child(3){transform:translate(-92%,-50%) rotate(-7deg)}
+.look{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font:400 12px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;border:1px solid currentColor;background:var(--sand);white-space:nowrap;z-index:3}
+@media(max-width:520px){.fan{height:330px}.fan img{width:56%}}
+.chk{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
+.chk li{position:relative;padding-left:28px}
+.chk li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg)}
+.lb{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.86);display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lb img{max-width:min(92vw,640px);max-height:88vh;box-shadow:0 10px 40px rgb(0 0 0/.5)}
+.lb button{position:absolute;top:14px;right:14px;z-index:1;width:46px;height:46px;background:none;border:1px solid #fff5;color:#fff;font-size:22px;cursor:pointer}
+.lb .nav{top:50%;transform:translateY(-50%)}.lb .prev{left:14px;right:auto}
+.lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;letter-spacing:.1em}
+.wait{padding:14px 16px;border:1px solid var(--line);background:var(--card);font-size:14px}
+</style>
+<section class="band" id="livret"><div class="wrap lv">
+  <button class="fan" data-gal="img/formation/livret-cover.jpg|img/formation/livret-1.jpg|img/formation/livret-2.jpg|img/formation/livret-3.jpg" aria-label="Feuilleter le livret de formation">
+    <img src="img/formation/livret-2.jpg" alt="" loading="lazy"><img src="img/formation/livret-1.jpg" alt="" loading="lazy"><img src="img/formation/livret-cover.jpg" alt="Couverture du livret : Apprendre l'extension de cils" loading="lazy">
+    <span class="look">Feuilleter un extrait</span>
+  </button>
+  <div>
+    <span class="kicker">Inclus dans la formation</span>
+    <h2 style="margin-top:10px">Le livret de formation</h2>
+    <p class="soft" style="margin:12px 0 20px">35 pages pour garder toute la théorie sous la main, pendant la formation et bien après.</p>
+    <ul class="chk">
+      <li>L'hygiène, le matériel et la fiche cliente</li>
+      <li>Le mapping et l'isolation, étape par étape</li>
+      <li>Le cil à cil et le volume russe fait main</li>
+      <li>Les erreurs fréquentes et leurs solutions</li>
+      <li>Un plan d'entraînement pour progresser après</li>
+    </ul>
+  </div>
+</div></section>
+
+<div class="lb" id="lb"><button class="x" aria-label="Fermer">×</button><button class="nav prev" aria-label="Page précédente">‹</button><img alt="Aperçu agrandi"><button class="nav nxt" aria-label="Page suivante">›</button><span class="cnt"></span></div>
 
 <style>
 .prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
@@ -86,7 +132,8 @@
   </div>
   <form id="f">
     <div class="seg" role="group" aria-label="Formation"><button type="button" data-v="presentiel" aria-pressed="true">Présentiel</button><button type="button" data-v="enligne" aria-pressed="false">En ligne</button></div>
-    <label>Formule<select id="kit"></select></label>
+    <p class="wait" id="wait" hidden>La formation en ligne ouvre très bientôt : je termine le tournage des vidéos. Laissez vos coordonnées pour être prévenue en priorité de l'ouverture. Ce n'est pas une inscription, et rien n'est à payer.</p>
+    <label id="kitBox">Formule<select id="kit"></select></label>
     <label id="foisBox">Paiement<select id="fois"></select></label>
     <div id="dateBox"><p style="font-size:14px;margin-bottom:6px">Date de la session</p><div class="dates" id="dates"></div></div>
     <div class="two"><label>Prénom<input id="prenom" required autocomplete="given-name"></label><label>Nom<input id="nom" required autocomplete="family-name"></label></div>
@@ -98,11 +145,13 @@
   </form>
 </div></section>
 
-<script src="config.js?v=12"></script>
-<script src="layout.js?v=12"></script>
+<script src="config.js?v=13"></script>
+<script src="layout.js?v=13"></script>
 <script>
 {
 const F = MP.formations;
+const ferme = () => F.enligne.ouvert === false;
+if (ferme()) { document.getElementById('soon').classList.add('on'); document.getElementById('btnEnligne').textContent = "Être prévenue de l'ouverture"; }
 const prog = [["Analyse du visage","et mapping"],["Isolation","la base d'une pose qui tient"],["Cil à cil","la technique classique"],["Mixte","cil à cil et volume"],["Volume russe","bouquets faits main"],["Évaluation","sur 2 modèles"]];
 document.getElementById('prog').innerHTML = prog.map(([a,b],i) => `<div><i>Étape ${i+1}</i><b>${a}</b><span>${b}</span></div>`).join('');
 let f = 'presentiel', date = null;
@@ -129,6 +178,9 @@ function render() {
   $('e3').textContent = on ? `Je vous recontacte pour confirmer votre inscription et le règlement (en 1, 2 ou 3 fois sans frais).` : `Je vous recontacte pour confirmer votre place et l'acompte de ${MP.acompte} % (${a} €).`;
   $('go').textContent = "Envoyer ma demande d'inscription";
   $('info').textContent = '';
+  const w = on && ferme();
+  $('wait').hidden = !w; $('kitBox').style.display = w ? 'none' : ''; $('foisBox').style.display = (w || !on) ? 'none' : '';
+  if (w) { $('go').textContent = "Être prévenue de l'ouverture"; $('e3').textContent = "Je vous préviens dès que la formation en ligne est ouverte."; }
 }
 document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { f = b.dataset.v; date = null; render(); } });
 $('kit').addEventListener('change', render);
@@ -139,6 +191,15 @@ $('f').addEventListener('submit', async e => {
   e.preventDefault();
   const ss = F.presentiel.sessions||[];
   if (f==='presentiel' && ss.length && date===null) { $('info').textContent = 'Choisissez une date de session.'; return; }
+  if (f==='enligne' && ferme()) {
+    const d = {_subject: "Liste d'attente – formation en ligne", Demande: "Être prévenue de l'ouverture de la formation en ligne", Prénom: $('prenom').value, Nom: $('nom').value, Email: $('mail').value, _replyto: $('mail').value, Téléphone: $('tel').value, Message: $('msg').value};
+    const done = $('done'); done.hidden = false; done.textContent = `Merci ${d.Prénom}, c'est noté ! Vous serez prévenue en priorité dès l'ouverture de la formation en ligne.`;
+    $('go').disabled = true; $('go').textContent = 'C’est noté ✓'; $('go').classList.add('sent');
+    let ok = false;
+    try { const ac = new AbortController(); setTimeout(() => ac.abort(), 20000); const r = await fetch(MP.formEndpoint, {method:'POST', keepalive:true, signal:ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); const j = await r.json().catch(() => ({})); ok = r.ok && j.ok !== false; } catch (_) {}
+    if (!ok) { $('go').classList.remove('sent'); $('go').disabled = false; const wa = MPwa(`Bonjour Margaux, je souhaite être prévenue de l'ouverture de la formation en ligne. ${d.Prénom} ${d.Nom}, ${d.Email}, ${d.Téléphone}`); done.innerHTML = 'L’envoi n’a pas fonctionné. <a href="'+wa+'">Prévenez-moi par WhatsApp</a> en un clic.'; render(); }
+    return;
+  }
   const d = {
     _subject: `Inscription ${F[f].nom}`, Formation: F[f].nom, Formule: $('kit').value, Paiement: f==='enligne' ? $('fois').selectedOptions[0].textContent : 'Acompte ' + acp(F[f].prix[$('kit').value]) + ' €',
     Session: f==='presentiel' ? (date!==null ? fmt(ss[date].date) : 'à proposer') : '—',
@@ -161,6 +222,11 @@ $('f').addEventListener('submit', async e => {
   }
 });
 render();
+const lb = $('lb'), lbi = lb.querySelector('img'), cnt = lb.querySelector('.cnt'); let G = [], gi = 0;
+const show = () => { lbi.src = G[gi]; cnt.textContent = (gi+1) + ' / ' + G.length; };
+document.querySelectorAll('.fan').forEach(b => b.addEventListener('click', () => { G = b.dataset.gal.split('|'); gi = 0; show(); lb.classList.add('on'); }));
+lb.addEventListener('click', e => { if (e.target.closest('.prev')) { gi = (gi+G.length-1)%G.length; show(); } else if (e.target.closest('.nxt')) { gi = (gi+1)%G.length; show(); } else lb.classList.remove('on'); });
+document.addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key==='Escape') lb.classList.remove('on'); if (e.key==='ArrowRight') { gi=(gi+1)%G.length; show(); } if (e.key==='ArrowLeft') { gi=(gi+G.length-1)%G.length; show(); } });
 }
 </script>
 </body>
