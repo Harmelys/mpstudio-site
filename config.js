@@ -8,6 +8,15 @@ window.MP = {
   formMode: "email",
   adresse: ["302 avenue Simone Veil", "60280 Margny-lès-Compiègne"],
 
+  // Pages de paiement des e-books (Systeme.io) : paiement par carte ou PayPal, PDF téléchargé tout de suite
+  ebooks: {
+    pack: "https://1729-bonjour.systeme.io/pack-ebooks",
+    mapping: "https://1729-bonjour.systeme.io/ebook-mapping",
+    clientes: "https://1729-bonjour.systeme.io/ebook-premieres-clientes",
+    fidelite: "https://1729-bonjour.systeme.io/ebook-fidelisation",
+    micro: "https://1729-bonjour.systeme.io/ebook-micro-entreprise"
+  },
+
   // Agenda en ligne Cal.com : nom d'utilisateur une fois le compte créé (ex. "margaux-payen").
   // Tant que c'est vide, les boutons de réservation ouvrent WhatsApp avec un message pré-rempli.
   cal: "margauxpayen",

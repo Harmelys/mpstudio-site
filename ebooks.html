@@ -6,7 +6,7 @@
 <title>E-books extension de cils – MP Studio</title>
 <meta name="description" content="Les e-books de Margaux Payen (MP Studio) pour les prothésistes ciliaires : guide du mapping, premières clientes, fidélisation et création de micro-entreprise. Offre de lancement.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body data-page="ebooks">
 
@@ -51,12 +51,14 @@
 .order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
 @media(max-width:860px){.order{grid-template-columns:1fr}}
 .choice{display:grid;gap:10px}
-.choice label{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
-.choice label:has(input:checked){border-color:var(--ink)}
+.choice a{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);background:var(--card);font-size:15px;color:inherit;text-decoration:none;transition:border-color .2s}
+.choice a:hover,.choice a.best{border-color:var(--ink)}
+.choice i{font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid currentColor;white-space:nowrap}
 .choice input{width:20px;height:20px;min-height:0;accent-color:#f2ece6;flex:none}
 .choice span{flex:1}
 .choice em{font-style:normal;white-space:nowrap}
 .choice em s{color:var(--soft);margin-right:6px;font-size:13px}
+@media(max-width:520px){.choice a{flex-wrap:wrap;row-gap:6px}.choice span{flex:1 1 100%}.choice i{margin-left:auto}}
 .total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);font-size:15px}
 .total b{font:400 34px/1 "Cormorant Garamond",serif}
 .legal{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--soft)}
@@ -191,27 +193,23 @@
   <div>
     <span class="kicker">Commander</span>
     <h2 style="margin-top:12px">Recevoir mes e-books</h2>
-    <p class="soft" style="margin-top:14px">Choisissez vos e-books, indiquez votre e-mail, et je vous envoie le lien de paiement. Dès le paiement reçu, vos PDF arrivent dans votre boîte mail.</p>
+    <p class="soft" style="margin-top:14px">Choisissez votre e-book : vous payez en ligne sur une page sécurisée, puis vous téléchargez votre PDF tout de suite.</p>
     <div class="steps">
-      <p>Vous choisissez vos e-books et envoyez votre commande.</p>
-      <p>Vous recevez le lien de paiement par e-mail, sous quelques heures.</p>
-      <p>Une fois le paiement reçu, je vous envoie vos e-books en PDF.</p>
+      <p>Vous cliquez sur l'e-book ou le pack de votre choix.</p>
+      <p>Vous payez par carte bancaire ou PayPal, sur une page de paiement sécurisée.</p>
+      <p>Vous téléchargez votre PDF juste après le paiement, et vous le recevez aussi par e-mail.</p>
     </div>
   </div>
-  <form id="f">
+  <div>
     <div class="choice" id="choice">
-      <label><input type="checkbox" value="pack"><span>Le pack des 4 e-books</span><em><s>119,60 €</s>59 €</em></label>
-      <label><input type="checkbox" value="mapping"><span>Le guide du mapping</span><em><s>39,90 €</s>29,90 €</em></label>
-      <label><input type="checkbox" value="clientes"><span>De zéro à mes premières clientes</span><em><s>29,90 €</s>19,90 €</em></label>
-      <label><input type="checkbox" value="fidelite"><span>Des clientes qui reviennent</span><em><s>24,90 €</s>19,90 €</em></label>
-      <label><input type="checkbox" value="micro"><span>Créer sa micro-entreprise de A à Z</span><em><s>24,90 €</s>19,90 €</em></label>
+      <a class="best" data-pick="pack" href="#commande"><span>Le pack des 4 e-books</span><em><s>119,60 €</s>59 €</em><i>Commander</i></a>
+      <a data-pick="mapping" href="#commande"><span>Le guide du mapping</span><em><s>39,90 €</s>29,90 €</em><i>Commander</i></a>
+      <a data-pick="clientes" href="#commande"><span>De zéro à mes premières clientes</span><em><s>29,90 €</s>19,90 €</em><i>Commander</i></a>
+      <a data-pick="fidelite" href="#commande"><span>Des clientes qui reviennent</span><em><s>24,90 €</s>19,90 €</em><i>Commander</i></a>
+      <a data-pick="micro" href="#commande"><span>Créer sa micro-entreprise de A à Z</span><em><s>24,90 €</s>19,90 €</em><i>Commander</i></a>
     </div>
-    <div class="total"><span>Total</span><b id="tot">0 €</b></div>
-    <div class="two"><label>Prénom et nom<input id="nom" required autocomplete="name"></label><label>E-mail (pour recevoir vos e-books)<input id="mail" type="email" required autocomplete="email"></label></div>
-    <label class="legal"><input type="checkbox" id="cgv" required><span>J'ai compris que les e-books sont des contenus numériques envoyés dès le paiement, et que je renonce au droit de rétractation une fois le fichier reçu. Les e-books sont réservés à un usage personnel et ne peuvent pas être partagés ni revendus.</span></label>
-    <button class="btn" type="submit" id="go">Envoyer ma commande</button>
-    <div id="done" class="ok" hidden></div>
-  </form>
+    <p class="legal" style="margin-top:16px">Paiement sécurisé par carte bancaire ou PayPal. Les e-books sont des contenus numériques livrés immédiatement : une fois le paiement validé, le droit de rétractation ne s'applique plus. Ils sont réservés à un usage personnel et ne peuvent pas être partagés ni revendus.</p>
+  </div>
 </div></section>
 
 <section class="whyb"><div class="wrap">
@@ -225,7 +223,8 @@
 <section class="band"><div class="wrap faq" style="max-width:820px">
   <div class="head"><h2>Questions fréquentes</h2></div>
   <details><summary>Sous quel format sont les e-books ?</summary><p class="soft">En PDF. Ils se lisent sur téléphone, tablette ou ordinateur, et peuvent s'imprimer pour les garder près de votre poste de travail.</p></details>
-  <details><summary>Comment je les reçois ?</summary><p class="soft">Par e-mail, dès que le paiement est reçu. Pensez à vérifier vos spams si vous ne voyez rien arriver.</p></details>
+  <details><summary>Comment je les reçois ?</summary><p class="soft">Tout de suite : juste après le paiement, vous téléchargez vos PDF sur la page de confirmation, et vous les recevez aussi par e-mail. Pensez à vérifier vos spams si vous ne voyez rien arriver.</p></details>
+  <details><summary>Comment payer ?</summary><p class="soft">Par carte bancaire ou PayPal, sur une page de paiement sécurisée. Vous n'avez pas besoin de créer de compte.</p></details>
   <details><summary>À qui s'adressent-ils ?</summary><p class="soft">Aux prothésistes ciliaires débutantes ou en formation, et à celles qui veulent progresser. Le guide du mapping sert aussi aux poseuses déjà installées.</p></details>
   <details><summary>Le guide de la micro-entreprise est-il à jour ?</summary><p class="soft">Oui : il est à jour des règles de 2026 et il est mis à jour à chaque réforme de l'État. Si vous l'avez acheté, la nouvelle version vous est envoyée gratuitement.</p></details>
   <details><summary>Les e-books remplacent-ils une formation ?</summary><p class="soft">Non : ils complètent une formation. Pour apprendre les gestes avec un suivi, découvrez <a href="formations.html">mes formations</a>.</p></details>
@@ -234,40 +233,18 @@
 
 <div class="lb" id="lb"><button class="x" aria-label="Fermer">×</button><button class="nav prev" aria-label="Page précédente">‹</button><img alt="Aperçu agrandi"><button class="nav nxt" aria-label="Page suivante">›</button><span class="cnt"></span></div>
 
-<script src="config.js?v=13"></script>
-<script src="layout.js?v=13"></script>
+<script src="config.js?v=14"></script>
+<script src="layout.js?v=14"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
-const P = {pack:[59,'Le pack des 4 e-books'], mapping:[29.9,'Le guide du mapping'], clientes:[19.9,'De zéro à mes premières clientes'], fidelite:[19.9,'Des clientes qui reviennent'], micro:[19.9,'Créer sa micro-entreprise de A à Z']};
-const boxes = [...document.querySelectorAll('#choice input')];
-const fmt = n => n.toFixed(2).replace('.', ',').replace(',00','') + ' €';
-const sel = () => boxes.filter(b => b.checked).map(b => b.value);
-function sync(changed){
-  if (changed && changed.value === 'pack' && changed.checked) boxes.forEach(b => { if (b.value !== 'pack') b.checked = false; });
-  if (changed && changed.value !== 'pack' && changed.checked) boxes[0].checked = false;
-  const s = sel(); $('tot').textContent = fmt(s.reduce((t,k) => t + P[k][0], 0));
-}
-boxes.forEach(b => b.addEventListener('change', () => sync(b)));
-document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => { const b = boxes.find(x => x.value === a.dataset.pick); if (b && !b.checked) { b.checked = true; sync(b); } }));
+// Chaque bouton « Je le veux » / « Commander » mène à la page de paiement Systeme.io de l'e-book (liens dans config.js)
+document.querySelectorAll('[data-pick]').forEach(a => { const u = (MP.ebooks || {})[a.dataset.pick]; if (u) a.href = u; });
 const lb = $('lb'), lbi = lb.querySelector('img'), cnt = lb.querySelector('.cnt'); let G = [], gi = 0;
 const show = () => { lbi.src = G[gi]; cnt.textContent = (gi+1) + ' / ' + G.length; };
 document.querySelectorAll('.fan').forEach(b => b.addEventListener('click', () => { G = [b.dataset.gal.split('|')[0].replace(/-1\.jpg$/,'-cover.jpg'), ...b.dataset.gal.split('|')]; gi = 0; show(); lb.classList.add('on'); }));
 lb.addEventListener('click', e => { if (e.target.closest('.prev')) { gi = (gi+G.length-1)%G.length; show(); } else if (e.target.closest('.nxt')) { gi = (gi+1)%G.length; show(); } else lb.classList.remove('on'); });
 document.addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key==='Escape') lb.classList.remove('on'); if (e.key==='ArrowRight') { gi=(gi+1)%G.length; show(); } if (e.key==='ArrowLeft') { gi=(gi+G.length-1)%G.length; show(); } });
-$('f').addEventListener('submit', async e => {
-  e.preventDefault();
-  const s = sel();
-  const done = $('done');
-  if (!s.length) { done.hidden = false; done.textContent = 'Choisissez au moins un e-book.'; return; }
-  const total = s.reduce((t,k) => t + P[k][0], 0);
-  const d = {_subject:`Commande e-book : ${s.map(k => P[k][1]).join(', ')}`, Commande: s.map(k => `${P[k][1]} (${fmt(P[k][0])})`).join(' + '), Total: fmt(total), Nom: $('nom').value, email: $('mail').value, _replyto: $('mail').value, 'Rétractation': 'Renonciation acceptée'};
-  done.hidden = false; done.textContent = `Merci ${$('nom').value.split(' ')[0]}, votre commande est bien envoyée ! Vous recevez le lien de paiement par e-mail sous quelques heures.`;
-  $('go').disabled = true; $('go').textContent = 'Commande envoyée ✓'; $('go').classList.add('sent');
-  let ok = false;
-  try { const ac = new AbortController(); setTimeout(() => ac.abort(), 20000); const r = await fetch(MP.formEndpoint, {method:'POST', keepalive:true, signal:ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); const j = await r.json().catch(() => ({})); ok = r.ok && j.ok !== false; } catch (_) {}
-  if (!ok) { $('go').classList.remove('sent'); $('go').disabled = false; $('go').textContent = 'Envoyer ma commande'; done.innerHTML = 'L’envoi n’a pas fonctionné. <a href="'+MPwa(`Bonjour Margaux, je souhaite commander : ${d.Commande} (total ${d.Total}). Mon e-mail : ${d.email}`)+'">Envoyez votre commande par WhatsApp</a>, elle est déjà rédigée.'; }
-});
 }
 </script>
 </body>
