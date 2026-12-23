@@ -33,7 +33,7 @@ nav a{text-decoration:none;color:var(--soft)}nav a:hover,nav a[aria-current]{col
 /* pied */
 footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-footer nav{display:flex;position:static;flex-direction:row;background:none;border:0;gap:18px}footer nav a{padding:0;border:0}
+footer nav{display:flex;flex-wrap:wrap;position:static;flex-direction:row;background:none;border:0;gap:18px}footer nav a{padding:0;border:0}
 /* boutons contact flottants */
 .float{position:fixed;right:16px;bottom:16px;z-index:8;display:flex;flex-direction:column;gap:10px}
 .float a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);box-shadow:0 6px 18px rgb(0 0 0/.18)}
