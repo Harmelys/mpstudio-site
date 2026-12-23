@@ -6,7 +6,7 @@
 <title>Prestations et tarifs – MP Studio</title>
 <meta name="description" content="Tarifs à Margny-lès-Compiègne : extensions de cils, sourcils (henna brow, browlift), micropigmentation (candylips, shading ombré) et blanchiment dentaire.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body data-page="prestations">
 
@@ -29,9 +29,8 @@
 .cat{max-width:860px;margin:0 auto 18px;font-size:34px}
 .soin{margin-top:56px}
 .tarif.s2 .th,.tarif.s2 .row{grid-template-columns:minmax(0,1fr) 92px 140px}
-@media(max-width:640px){.tarif.s2 .row{grid-template-columns:1fr auto}.tarif.s2 .btn{grid-column:1/-1}}
 .notes{max-width:860px;margin:26px auto 0;display:grid;gap:10px;font-size:14px}
-@media(max-width:640px){.tarif .th{display:none}.tarif .row{grid-template-columns:1fr 1fr;row-gap:10px}.tarif .row>div:first-child{grid-column:1/-1}.tarif .row b{text-align:left}.tarif .row b::before{content:attr(data-l);display:block;font:400 12px/1.6 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}.tarif .btn{grid-column:1/-1;justify-self:stretch}}
+@media(max-width:640px){.tarif{padding:6px 18px}.tarif .th{display:none}.tarif .row{grid-template-columns:auto auto 1fr;column-gap:22px;row-gap:8px;padding:16px 0}.tarif .row:last-child{border-bottom:0}.tarif .row>div:first-child{grid-column:1/-1}.tarif h3{font-size:23px}.tarif .row b{text-align:left;font-size:24px}.tarif .row b::before{content:attr(data-l);display:block;font:400 11px/1.6 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}.tarif .btn{justify-self:end;align-self:end;background:transparent;color:var(--ink);border-color:var(--soft);min-height:38px;padding:6px 14px;font-size:11px}.tarif.s2 .row{grid-template-columns:auto 1fr;align-items:center}.tarif.s2 .btn{align-self:center}.cat{font-size:30px}.soin{margin-top:44px}}
 </style>
 <section><div class="wrap">
   <h2 class="cat">Extensions de cils</h2>
@@ -47,8 +46,8 @@
   <div id="soins"></div>
 </div></section>
 
-<script src="config.js?v=16"></script>
-<script src="layout.js?v=16"></script>
+<script src="config.js?v=17"></script>
+<script src="layout.js?v=17"></script>
 <script>
 {
 document.getElementById('rows').innerHTML = MP.prestations.map(([n,s,d,p,r,id]) =>
