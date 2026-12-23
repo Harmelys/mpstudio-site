@@ -33,18 +33,18 @@
 </section>
 
 <style>
-.choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.choix a{display:flex;flex-direction:column;gap:12px;padding:30px 28px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:border-color .2s}
-.choix a:hover{border-color:var(--ink)}
-.choix span{margin-top:auto;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.go{display:grid;grid-template-columns:1fr;column-gap:48px}
+.go a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .2s}
+.go a:first-child{border-top:1px solid var(--line)}
+.go a:hover{padding-left:8px}
+.go b{font:400 28px/1.1 "Cormorant Garamond",serif}
+.go small{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.go i{font-style:normal;font-size:22px}
+@media(min-width:820px){.go{grid-template-columns:1fr 1fr}.go a:nth-child(2){border-top:1px solid var(--line)}}
 </style>
 <section><div class="wrap">
   <div class="head"><h2>Que souhaitez-vous ?</h2></div>
-  <div class="choix">
-    <a href="prestations.html"><h3>Découvrir les prestations</h3><p class="soft">Cil à cil, mixte, volume russe, effet mascara, fox eyes : choisissez l'effet qui vous ressemble.</p><span>Voir les prestations →</span></a>
-    <a href="rendez-vous.html"><h3>Demander un rendez-vous</h3><p class="soft">Choisissez votre prestation, indiquez vos disponibilités, je vous recontacte sous quelques heures.</p><span>Prendre rendez-vous →</span></a>
-    <a href="formations.html"><h3>Se former au métier</h3><p class="soft">Formation débutante individuelle, en présentiel ou en ligne, avec ou sans kit.</p><span>Voir les formations →</span></a>
-  </div>
+  <div class="go"><a href="prestations.html"><span><b>Prestations et tarifs</b><small>Cils, sourcils, micropigmentation</small></span><i aria-hidden="true">→</i></a><a href="rendez-vous.html"><span><b>Prendre rendez-vous</b><small>Je vous recontacte sous quelques heures</small></span><i aria-hidden="true">→</i></a><a href="formations.html"><span><b>Formations</b><small>Apprendre l'extension de cils</small></span><i aria-hidden="true">→</i></a><a href="ebooks.html"><span><b>E-books</b><small>Mes 4 guides en PDF</small></span><i aria-hidden="true">→</i></a></div>
 </div></section>
 
 <style>
