@@ -61,6 +61,7 @@ window.MP = {
   formations: {
     presentiel: {
       nom: "Formation débutante en présentiel",
+      duree: "2 jours, samedi et dimanche",
       prix: { "sans kit": 790, "avec kit": 990 },
       paiement: { "sans kit": "", "avec kit": "" },
       sessions: [
@@ -77,6 +78,25 @@ window.MP = {
       // pas d'acompte : paiement complet en 1, 2 ou 3 fois sans frais (liens par formule et par nombre de fois)
       fois: [1, 2, 3],
       paiement: { "sans kit": { 1: "", 2: "", 3: "" }, "avec kit": { 1: "", 2: "", 3: "" } }
+    },
+    // Perfectionnement wispy, wet effect et effet liner : un effet par journée (ou par module en ligne)
+    perfPresentiel: {
+      nom: "Perfectionnement en présentiel (wispy, wet effect, effet liner)",
+      duree: "1 journée par effet",
+      prix: { "à la journée · sans kit": 390, "à la journée · avec kit": 450, "pack 3 journées · sans kit": 1090, "pack 3 journées · avec kit": 1250 },
+      journees: ["Wispy", "Wet effect", "Effet liner"],
+      paiement: {},
+      // dates à ajouter ici, comme pour la débutante : { date: "2027-04-17", places: 1 }
+      sessions: []
+    },
+    perfEnligne: {
+      nom: "Perfectionnement en ligne (wispy, wet effect, effet liner)",
+      // false = inscriptions fermées (liste d'attente). Passer à true quand les vidéos sont en ligne.
+      ouvert: false,
+      prix: { "un module · sans kit": 149, "un module · avec kit": 199, "pack 3 modules · sans kit": 390, "pack 3 modules · avec kit": 540 },
+      journees: ["Wispy", "Wet effect", "Effet liner"],
+      fois: [1, 2, 3],
+      paiement: {}
     }
   }
 };

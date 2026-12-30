@@ -6,14 +6,14 @@
 <title>Formations extension de cils – MP Studio</title>
 <meta name="description" content="Formation extension de cils débutante, individuelle, en présentiel à Margny-lès-Compiègne ou en ligne : programme, tarifs, dates des sessions et inscription.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body data-page="formations">
 
 <section class="pagehead"><div class="wrap">
   <span class="kicker">Formations · Margny-lès-Compiègne</span>
   <h1 style="margin-top:12px">Apprendre l'extension de cils</h1>
-  <p class="soft">Une formation débutante individuelle : une seule élève à la fois, pour apprendre la méthode que j'utilise chaque jour avec mes clientes. En présentiel à Margny-lès-Compiègne ou en ligne.</p>
+  <p class="soft">Des formations individuelles : une seule élève à la fois, pour apprendre la méthode que j'utilise chaque jour avec mes clientes. La formation débutante pour bien commencer, puis le <a href="#perfectionnement">perfectionnement wispy, wet effect et effet liner</a>. En présentiel à Margny-lès-Compiègne ou en ligne.</p>
 </div></section>
 
 <style>
@@ -111,6 +111,40 @@
 </div></section>
 
 <style>
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:20px}
+.fx div{background:var(--bg);padding:22px 18px}
+.fx i{font:normal 400 15px/1 Montserrat,sans-serif;color:var(--soft)}
+.fx b{display:block;font:400 24px/1.15 "Cormorant Garamond",serif;margin:8px 0 4px}
+.fx span{font-size:14px;color:var(--soft)}
+.prix.duo b{font-size:34px}
+</style>
+<section id="perfectionnement"><div class="wrap">
+  <div class="head"><div><span class="kicker">Perfectionnement</span><h2 style="margin-top:10px">Wispy, wet effect et effet liner</h2></div><p class="soft">Pour celles qui posent déjà en volume russe : les trois effets les plus demandés du moment. Un effet par journée, avec une pose sur modèle, à la carte ou en pack.</p></div>
+  <div class="fx">
+    <div><i>Jour 1</i><b>Wispy</b><span>Une base en volume et des spikes plus longs, pour un effet texturé</span></div>
+    <div><i>Jour 2</i><b>Wet effect</b><span>Des bouquets fermés pour des cils « mouillés », en pointes nettes</span></div>
+    <div><i>Jour 3</i><b>Effet liner</b><span>Une racine très foncée, comme un trait d'eye-liner</span></div>
+  </div>
+  <div class="offres">
+    <article class="offre">
+      <span class="tag">Perfectionnement · 7 h par journée · individuelle</span>
+      <h2>En présentiel</h2>
+      <div class="prix duo"><div><b>390 €</b><span>la journée · 450 € avec kit</span></div><div><b>1 090 €</b><span>les 3 journées · 1 250 € avec kit</span></div></div>
+      <ul><li>À Margny-lès-Compiègne, avec moi</li><li>Un effet par journée, une pose sur modèle évaluée</li><li>Livret de formation et attestation</li><li>Prérequis : savoir poser en volume russe</li></ul>
+      <a class="btn" href="#inscription" data-f="perfPresentiel">S'inscrire</a>
+    </article>
+    <article class="offre">
+      <span class="tag">Perfectionnement · 100 % en ligne</span>
+      <h2>En ligne <em class="soon" id="soonPerf">Bientôt disponible</em></h2>
+      <div class="prix duo"><div><b>149 €</b><span>le module · 199 € avec kit</span></div><div><b>390 €</b><span>les 3 modules · 540 € avec kit</span></div></div>
+      <p style="font-size:14px">Paiement en 1, 2 ou 3 fois sans frais.</p>
+      <ul><li>Des vidéos en gros plan, à votre rythme</li><li>Corrections de vos photos et validation de chaque module</li><li>Livret de formation et attestation</li></ul>
+      <a class="btn" href="#inscription" data-f="perfEnligne" id="btnPerfEnligne">S'inscrire</a>
+    </article>
+  </div>
+</div></section>
+
+<style>
 .ins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:start}
 @media(max-width:860px){.ins{grid-template-columns:1fr}}
 .seg{display:flex;border:1px solid var(--ink);width:max-content;max-width:100%}
@@ -136,9 +170,11 @@
     </ol>
   </div>
   <form id="f">
-    <div class="seg" role="group" aria-label="Formation"><button type="button" data-v="presentiel" aria-pressed="true">Présentiel</button><button type="button" data-v="enligne" aria-pressed="false">En ligne</button></div>
-    <p class="wait" id="wait" hidden>La formation en ligne ouvre très bientôt : je termine le tournage des vidéos. Laissez vos coordonnées pour être prévenue en priorité de l'ouverture. Ce n'est pas une inscription, et rien n'est à payer.</p>
+    <div class="seg" id="segNiv" role="group" aria-label="Formation"><button type="button" data-n="deb" aria-pressed="true">Débutante</button><button type="button" data-n="perf" aria-pressed="false">Perfectionnement</button></div>
+    <div class="seg" id="segMode" role="group" aria-label="Format"><button type="button" data-v="presentiel" aria-pressed="true">Présentiel</button><button type="button" data-v="enligne" aria-pressed="false">En ligne</button></div>
+    <p class="wait" id="wait" hidden></p>
     <label id="kitBox">Formule<select id="kit"></select></label>
+    <label id="effBox" style="display:none">Effet<select id="eff"></select></label>
     <label id="foisBox">Paiement<select id="fois"></select></label>
     <div id="dateBox"><p style="font-size:14px;margin-bottom:6px">Date de la session</p><div class="dates" id="dates"></div></div>
     <div class="two"><label>Prénom<input id="prenom" required autocomplete="given-name"></label><label>Nom<input id="nom" required autocomplete="family-name"></label></div>
@@ -150,64 +186,85 @@
   </form>
 </div></section>
 
-<script src="config.js?v=19"></script>
-<script src="layout.js?v=19"></script>
+<script src="config.js?v=20"></script>
+<script src="layout.js?v=20"></script>
 <script>
 {
 const F = MP.formations;
-const ferme = () => F.enligne.ouvert === false;
-if (ferme()) { document.getElementById('soon').classList.add('on'); document.getElementById('btnEnligne').textContent = "Être prévenue de l'ouverture"; }
+const $ = id => document.getElementById(id);
+const ferme = k => F[k] && F[k].ouvert === false;
+if (ferme('enligne')) { $('soon').classList.add('on'); $('btnEnligne').textContent = "Être prévenue de l'ouverture"; }
+if (ferme('perfEnligne')) { $('soonPerf').classList.add('on'); $('btnPerfEnligne').textContent = "Être prévenue de l'ouverture"; }
 const prog = [["Analyse du visage","et mapping"],["Isolation","la base d'une pose qui tient"],["Cil à cil","la technique classique"],["Mixte","cil à cil et volume"],["Volume russe","bouquets faits main"],["Évaluation","sur 2 modèles"]];
-document.getElementById('prog').innerHTML = prog.map(([a,b],i) => `<div><i>Étape ${i+1}</i><b>${a}</b><span>${b}</span></div>`).join('');
-let f = 'presentiel', date = null;
+$('prog').innerHTML = prog.map(([a,b],i) => `<div><i>Étape ${i+1}</i><b>${a}</b><span>${b}</span></div>`).join('');
+let niv = 'deb', mode = 'presentiel', date = null;
+const key = () => niv === 'deb' ? mode : (mode === 'presentiel' ? 'perfPresentiel' : 'perfEnligne');
+const KEYS = { presentiel: ['deb','presentiel'], enligne: ['deb','enligne'], perfPresentiel: ['perf','presentiel'], perfEnligne: ['perf','enligne'] };
 const acp = p => Math.round(p * MP.acompte) / 100;
 const eur = x => (Math.round(x*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €';
-const payLink = () => f==='enligne' ? (F.enligne.paiement[$('kit').value]||{})[$('fois').value] : F.presentiel.paiement[$('kit').value];
-const $ = id => document.getElementById(id);
+const cap = t => t[0].toUpperCase() + t.slice(1);
 const fmt = d => new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const unEffet = () => { const k = key(), v = $('kit').value || ''; return (k === 'perfPresentiel' && v.startsWith('à la journée')) || (k === 'perfEnligne' && v.startsWith('un module')); };
+const payLink = () => { const pl = F[key()].paiement || {}; return mode === 'enligne' ? (pl[$('kit').value] || {})[$('fois').value] : pl[$('kit').value]; };
+const nomComplet = () => F[key()].nom + (unEffet() ? ' · ' + $('eff').value : '');
+const enAttente = () => mode === 'enligne' && ferme(key());
 function render() {
-  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v===f));
-  const k = $('kit').value || 'sans kit';
-  const on = f==='enligne';
-  $('kit').innerHTML = Object.entries(F[f].prix).map(([n,p]) => `<option value="${n}"${n===k?' selected':''}>${n[0].toUpperCase()+n.slice(1)} · ${p} €${on?'':' (acompte '+acp(p)+' €)'}</option>`).join('');
-  $('foisBox').hidden = !on;
-  const fv = $('fois').value || '1', pk = F[f].prix[$('kit').value];
-  if (on) $('fois').innerHTML = F.enligne.fois.map(n => `<option value="${n}"${String(n)===fv?' selected':''}>${n===1?'En 1 fois · '+pk+' €':'En '+n+' fois sans frais · '+n+' × '+eur(pk/n)}</option>`).join('');
-  const ss = f==='presentiel' ? (F.presentiel.sessions||[]) : null;
+  const k = key(), on = mode === 'enligne', fk = F[k];
+  document.querySelectorAll('#segNiv button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === niv));
+  document.querySelectorAll('#segMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === mode));
+  const prev = $('kit').value;
+  const noms = Object.keys(fk.prix);
+  const sel = noms.includes(prev) ? prev : noms[0];
+  $('kit').innerHTML = Object.entries(fk.prix).map(([n,p]) => `<option value="${n}"${n===sel?' selected':''}>${cap(n)} · ${eur(p)}${on?'':' (acompte '+eur(acp(p))+')'}</option>`).join('');
+  const effs = fk.journees || [], ev = $('eff').value;
+  $('eff').innerHTML = effs.map(e => `<option${e===ev?' selected':''}>${e}</option>`).join('');
+  const fv = $('fois').value || '1', pk = fk.prix[$('kit').value];
+  if (on) $('fois').innerHTML = (fk.fois || [1]).map(n => `<option value="${n}"${String(n)===fv?' selected':''}>${n===1?'En 1 fois · '+eur(pk):'En '+n+' fois sans frais · '+n+' × '+eur(pk/n)}</option>`).join('');
+  const ss = on ? null : (fk.sessions || []);
   $('dateBox').hidden = !ss;
   if (ss) {
-    $('dates').innerHTML = ss.length ? ss.map((s,i) => `<button type="button" data-i="${i}" aria-pressed="${date===i}" ${s.places>0?'':'disabled'}><span>${fmt(s.date)} <small>· 2 jours, samedi et dimanche</small></span><small>${s.places>0?s.places+' place'+(s.places>1?'s':''):'Complet'}</small></button>`).join('')
+    $('dates').innerHTML = ss.length ? ss.map((s,i) => `<button type="button" data-i="${i}" aria-pressed="${date===i}" ${s.places>0?'':'disabled'}><span>${fmt(s.date)} <small>· ${fk.duree || ''}</small></span><small>${s.places>0?s.places+' place'+(s.places>1?'s':''):'Complet'}</small></button>`).join('')
       : `<p class="soft" style="font-size:14px">Les prochaines dates arrivent très bientôt. Envoyez votre inscription : je vous propose les dates en priorité.</p>`;
   }
-  const p = F[f].prix[$('kit').value], a = acp(p), link = payLink();
-  $('e3').textContent = on ? `Je vous recontacte pour confirmer votre inscription et le règlement (en 1, 2 ou 3 fois sans frais).` : `Je vous recontacte pour confirmer votre place et l'acompte de ${MP.acompte} % (${a} €).`;
+  $('e3').textContent = on ? `Je vous recontacte pour confirmer votre inscription et le règlement (en 1, 2 ou 3 fois sans frais).` : `Je vous recontacte pour confirmer votre place et l'acompte de ${MP.acompte} % (${eur(acp(pk))}).`;
+  $('msg').placeholder = niv === 'deb' ? 'Débutante complète, reconversion, déjà esthéticienne…' : 'Depuis combien de temps vous posez, les techniques que vous maîtrisez…';
   $('go').textContent = "Envoyer ma demande d'inscription";
   $('info').textContent = '';
-  const w = on && ferme();
-  $('wait').hidden = !w; $('kitBox').style.display = w ? 'none' : ''; $('foisBox').style.display = (w || !on) ? 'none' : '';
-  if (w) { $('go').textContent = "Être prévenue de l'ouverture"; $('e3').textContent = "Je vous préviens dès que la formation en ligne est ouverte."; }
+  const w = enAttente();
+  $('wait').hidden = !w;
+  $('wait').textContent = niv === 'deb'
+    ? "La formation en ligne ouvre très bientôt : je termine le tournage des vidéos. Laissez vos coordonnées pour être prévenue en priorité de l'ouverture. Ce n'est pas une inscription, et rien n'est à payer."
+    : "Le perfectionnement en ligne ouvre bientôt : je prépare les vidéos. Laissez vos coordonnées pour être prévenue en priorité de l'ouverture. Ce n'est pas une inscription, et rien n'est à payer.";
+  $('kitBox').style.display = w ? 'none' : '';
+  $('foisBox').hidden = !on; $('foisBox').style.display = (w || !on) ? 'none' : '';
+  $('effBox').style.display = (w || !unEffet()) ? 'none' : '';
+  if (w) { $('go').textContent = "Être prévenue de l'ouverture"; $('e3').textContent = niv === 'deb' ? "Je vous préviens dès que la formation en ligne est ouverte." : "Je vous préviens dès que le perfectionnement en ligne est ouvert."; }
 }
-document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { f = b.dataset.v; date = null; render(); } });
+$('segNiv').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { niv = b.dataset.n; date = null; render(); } });
+$('segMode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { mode = b.dataset.v; date = null; render(); } });
 $('kit').addEventListener('change', render);
+$('eff').addEventListener('change', render);
 $('fois').addEventListener('change', render);
 $('dates').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { date = +b.dataset.i; render(); } });
-document.querySelectorAll('[data-f]').forEach(a => a.addEventListener('click', () => { f = a.dataset.f; date = null; render(); }));
+document.querySelectorAll('[data-f]').forEach(a => a.addEventListener('click', () => { const v = KEYS[a.dataset.f]; if (v) { [niv, mode] = v; date = null; render(); } }));
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
-  const ss = F.presentiel.sessions||[];
-  if (f==='presentiel' && ss.length && date===null) { $('info').textContent = 'Choisissez une date de session.'; return; }
-  if (f==='enligne' && ferme()) {
-    const d = {_subject: "Liste d'attente – formation en ligne", Demande: "Être prévenue de l'ouverture de la formation en ligne", Prénom: $('prenom').value, Nom: $('nom').value, Email: $('mail').value, _replyto: $('mail').value, Téléphone: $('tel').value, Message: $('msg').value};
-    const done = $('done'); done.hidden = false; done.textContent = `Merci ${d.Prénom}, c'est noté ! Vous serez prévenue en priorité dès l'ouverture de la formation en ligne.`;
+  const k = key(), fk = F[k];
+  const ss = mode === 'presentiel' ? (fk.sessions || []) : [];
+  if (mode === 'presentiel' && ss.length && date === null) { $('info').textContent = 'Choisissez une date de session.'; return; }
+  if (enAttente()) {
+    const quoi = niv === 'deb' ? 'la formation en ligne' : 'du perfectionnement en ligne';
+    const d = {_subject: "Liste d'attente – " + fk.nom, Demande: "Être prévenue de l'ouverture : " + fk.nom, Prénom: $('prenom').value, Nom: $('nom').value, Email: $('mail').value, _replyto: $('mail').value, Téléphone: $('tel').value, Message: $('msg').value};
+    const done = $('done'); done.hidden = false; done.textContent = `Merci ${d.Prénom}, c'est noté ! Vous serez prévenue en priorité dès l'ouverture ${niv === 'deb' ? 'de ' : ''}${quoi}.`;
     $('go').disabled = true; $('go').textContent = 'C’est noté ✓'; $('go').classList.add('sent');
     let ok = false;
     try { const ac = new AbortController(); setTimeout(() => ac.abort(), 20000); const r = await fetch(MP.formEndpoint, {method:'POST', keepalive:true, signal:ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); const j = await r.json().catch(() => ({})); ok = r.ok && j.ok !== false; } catch (_) {}
-    if (!ok) { $('go').classList.remove('sent'); $('go').disabled = false; const wa = MPwa(`Bonjour Margaux, je souhaite être prévenue de l'ouverture de la formation en ligne. ${d.Prénom} ${d.Nom}, ${d.Email}, ${d.Téléphone}`); done.innerHTML = 'L’envoi n’a pas fonctionné. <a href="'+wa+'">Prévenez-moi par WhatsApp</a> en un clic.'; render(); }
+    if (!ok) { $('go').classList.remove('sent'); $('go').disabled = false; const wa = MPwa(`Bonjour Margaux, je souhaite être prévenue de l'ouverture : ${fk.nom}. ${d.Prénom} ${d.Nom}, ${d.Email}, ${d.Téléphone}`); done.innerHTML = 'L’envoi n’a pas fonctionné. <a href="'+wa+'">Prévenez-moi par WhatsApp</a> en un clic.'; render(); }
     return;
   }
   const d = {
-    _subject: `Inscription ${F[f].nom}`, Formation: F[f].nom, Formule: $('kit').value, Paiement: f==='enligne' ? $('fois').selectedOptions[0].textContent : 'Acompte ' + acp(F[f].prix[$('kit').value]) + ' €',
-    Session: f==='presentiel' ? (date!==null ? fmt(ss[date].date) : 'à proposer') : '—',
+    _subject: `Inscription ${nomComplet()}`, Formation: nomComplet(), Formule: $('kit').value, Paiement: mode === 'enligne' ? $('fois').selectedOptions[0].textContent : 'Acompte ' + eur(acp(fk.prix[$('kit').value])),
+    Session: mode === 'presentiel' ? (date !== null ? fmt(ss[date].date) : 'à proposer') : '—',
     Prénom: $('prenom').value, Nom: $('nom').value, Email: $('mail').value, Téléphone: $('tel').value, Message: $('msg').value
   };
   if (d.Email) d._replyto = d.Email;
@@ -216,10 +273,8 @@ $('f').addEventListener('submit', async e => {
   let ok = false;
   if (MP.formMode !== 'whatsapp') { try { const ac = new AbortController(); setTimeout(() => ac.abort(), 20000); const r = await fetch(MP.formEndpoint, {method:'POST', keepalive: true, signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); const j = await r.json().catch(() => ({})); ok = r.ok && j.ok !== false; } catch (_) {} }
   if (MP.formMode === 'whatsapp') { const w = MPwa(`Bonjour Margaux, je souhaite m'inscrire : ${d.Formation} (${d.Formule}), session : ${d.Session}. ${d.Prénom} ${d.Nom}, ${d.Email}, ${d.Téléphone}. ${d.Message}`); const dn = $('done'); dn.hidden = false; dn.innerHTML = 'Votre inscription est prête. WhatsApp s’ouvre : appuyez sur <b>Envoyer</b>. Rien ne s’ouvre ? <a href="'+w+'">Ouvrir WhatsApp</a>.'; $('go').disabled = false; render(); location.href = w; return; }
-  const pay = payLink();
   const done = $('done'); done.hidden = false;
-  if (ok) { }
-  else {
+  if (!ok) {
     $('go').classList.remove('sent');
     const wa = MPwa(`Bonjour Margaux, je souhaite m'inscrire : ${d.Formation} (${d.Formule}), session : ${d.Session}. ${d.Prénom} ${d.Nom}, ${d.Email}, ${d.Téléphone}. ${d.Message}`);
     done.innerHTML = 'L’envoi n’a pas fonctionné. <a href="'+wa+'">Envoyez votre inscription par WhatsApp</a> en un clic.';
