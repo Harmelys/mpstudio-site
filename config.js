@@ -74,7 +74,7 @@ window.MP = {
       nom: "Formation débutante en ligne",
       // false = inscriptions fermées (liste d'attente). Passer à true quand les vidéos sont en ligne.
       ouvert: false,
-      prix: { "sans kit": 490, "avec kit": 690 },
+      prix: { "sans kit": 490, "avec kit": 650 },
       // pas d'acompte : paiement complet en 1, 2 ou 3 fois sans frais (liens par formule et par nombre de fois)
       fois: [1, 2, 3],
       paiement: { "sans kit": { 1: "", 2: "", 3: "" }, "avec kit": { 1: "", 2: "", 3: "" } }
