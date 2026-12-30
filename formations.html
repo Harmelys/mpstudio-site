@@ -128,37 +128,37 @@
     <article>
       <i>Journée ou module</i><h3>Wispy</h3>
       <p>Une base en volume et des spikes plus longs, pour un effet texturé et aérien.</p>
-      <div class="tarif"><b>390 €</b>la journée en présentiel · 450 € avec kit<br><span style="color:var(--soft)">En ligne : 199 € le module · 249 € avec kit (bientôt disponible)</span></div>
+      <div class="tarif"><b>390 €</b>la journée en présentiel<br><span style="color:var(--soft)">En ligne : 199 € le module (bientôt disponible)</span></div>
       <a class="btn small" href="#inscription" data-eff="Wispy">Choisir le wispy</a>
     </article>
     <article>
       <i>Journée ou module</i><h3>Wet effect</h3>
       <p>Des bouquets fermés pour des cils « mouillés », en pointes nettes.</p>
-      <div class="tarif"><b>390 €</b>la journée en présentiel · 450 € avec kit<br><span style="color:var(--soft)">En ligne : 199 € le module · 249 € avec kit (bientôt disponible)</span></div>
+      <div class="tarif"><b>390 €</b>la journée en présentiel<br><span style="color:var(--soft)">En ligne : 199 € le module (bientôt disponible)</span></div>
       <a class="btn small" href="#inscription" data-eff="Wet effect">Choisir le wet effect</a>
     </article>
     <article>
       <i>Journée ou module</i><h3>Effet liner</h3>
       <p>Une racine très foncée, comme un trait d'eye-liner, avec ou sans aile.</p>
-      <div class="tarif"><b>390 €</b>la journée en présentiel · 450 € avec kit<br><span style="color:var(--soft)">En ligne : 199 € le module · 249 € avec kit (bientôt disponible)</span></div>
+      <div class="tarif"><b>390 €</b>la journée en présentiel<br><span style="color:var(--soft)">En ligne : 199 € le module (bientôt disponible)</span></div>
       <a class="btn small" href="#inscription" data-eff="Effet liner">Choisir l'effet liner</a>
     </article>
   </div>
-  <p class="soft" style="font-size:14px;margin:-4px 0 18px">Chaque journée se suit seule, dans l'ordre que vous voulez. Pour les trois effets, le pack est plus avantageux.</p>
+  <p class="soft" style="font-size:14px;margin:-4px 0 18px">Chaque journée se suit seule, dans l'ordre que vous voulez. Pour les trois effets, le pack est plus avantageux. Le kit est proposé uniquement avec le pack des 3 journées en présentiel : pour toutes les autres formules, je vous donne absolument toutes mes références (extensions, colles, pinces et produits).</p>
   <div class="offres">
     <article class="offre">
       <span class="tag">Perfectionnement · 7 h par journée · individuelle</span>
       <h2>En présentiel</h2>
-      <div class="prix duo"><div><b>390 €</b><span>la journée · 450 € avec kit</span></div><div><b>1 090 €</b><span>les 3 journées · 1 250 € avec kit</span></div></div>
-      <ul><li>À Margny-lès-Compiègne, avec moi</li><li>Un effet par journée, une pose sur modèle évaluée</li><li>Livret de formation et attestation</li><li>Prérequis : savoir poser en volume russe</li></ul>
+      <div class="prix duo"><div><b>390 €</b><span>la journée</span></div><div><b>1 090 €</b><span>les 3 journées · 1 250 € avec kit</span></div></div>
+      <ul><li>À Margny-lès-Compiègne, avec moi</li><li>Un effet par journée, une pose sur modèle évaluée</li><li>Toutes mes références matériel</li><li>Livret de formation et attestation</li><li>Prérequis : savoir poser en volume russe</li></ul>
       <a class="btn" href="#inscription" data-f="perfPresentiel">S'inscrire</a>
     </article>
     <article class="offre">
       <span class="tag">Perfectionnement · 100 % en ligne</span>
       <h2>En ligne <em class="soon" id="soonPerf">Bientôt disponible</em></h2>
-      <div class="prix duo"><div><b>199 €</b><span>le module · 249 € avec kit</span></div><div><b>549 €</b><span>les 3 modules · 699 € avec kit</span></div></div>
+      <div class="prix duo"><div><b>199 €</b><span>le module</span></div><div><b>549 €</b><span>les 3 modules</span></div></div>
       <p style="font-size:14px">Paiement en 1, 2 ou 3 fois sans frais.</p>
-      <ul><li>Des vidéos en gros plan, à votre rythme</li><li>Corrections de vos photos et validation de chaque module</li><li>Livret de formation et attestation</li></ul>
+      <ul><li>Des vidéos en gros plan, à votre rythme</li><li>Corrections de vos photos et validation de chaque module</li><li>Toutes mes références matériel</li><li>Livret de formation et attestation</li></ul>
       <a class="btn" href="#inscription" data-f="perfEnligne" id="btnPerfEnligne">S'inscrire</a>
     </article>
   </div>
@@ -269,7 +269,7 @@ $('dates').addEventListener('click', e => { const b = e.target.closest('button')
 document.querySelectorAll('[data-f]').forEach(a => a.addEventListener('click', () => { const v = KEYS[a.dataset.f]; if (v) { [niv, mode] = v; date = null; render(); } }));
 document.querySelectorAll('[data-eff]').forEach(a => a.addEventListener('click', () => {
   niv = 'perf'; mode = 'presentiel'; date = null; render();
-  $('kit').value = 'à la journée · sans kit'; render();
+  $('kit').value = 'à la journée'; render();
   $('eff').value = a.dataset.eff; render();
 }));
 $('f').addEventListener('submit', async e => {
