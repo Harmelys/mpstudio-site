@@ -10,13 +10,24 @@
 </head>
 <body data-page="formations">
 
-<section class="pagehead"><div class="wrap">
-  <span class="kicker">Formations · Margny-lès-Compiègne</span>
-  <h1 style="margin-top:12px">Apprendre l'extension de cils</h1>
-  <p class="soft">Des formations individuelles : une seule élève à la fois, pour apprendre la méthode que j'utilise chaque jour avec mes clientes. La formation débutante pour bien commencer, puis la <a href="#masterclass">masterclass wispy, wet effect et effet liner</a>. En présentiel à Margny-lès-Compiègne ou en ligne.</p>
-</div></section>
-
 <style>
+html{scroll-padding-top:118px}
+.choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px;max-width:780px}
+.choix a{position:relative;display:grid;gap:6px;padding:20px 54px 20px 22px;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .2s}
+.choix a:hover{border-color:var(--ink)}
+.choix .kicker{font-size:11px;color:var(--soft)}
+.choix b{font:400 30px/1.1 "Cormorant Garamond",serif}
+.choix small{font-size:14px;color:var(--soft)}
+.choix i{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-style:normal;font-size:22px;transition:transform .2s}
+.choix a:hover i{transform:translate(4px,-50%)}
+@media(max-width:560px){.choix{grid-template-columns:1fr;gap:10px;margin-top:24px}.choix a{padding:16px 46px 16px 18px}.choix b{font-size:26px}}
+.snav{position:fixed;top:65px;left:0;right:0;z-index:8;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s}
+.snav.show{transform:none;opacity:1;pointer-events:auto}
+.snav .wrap{display:flex;justify-content:center;gap:6px}
+.snav a{padding:14px 16px 12px;font:400 12px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);text-decoration:none;border-bottom:2px solid transparent}
+.snav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+@media(max-width:520px){.snav .wrap{justify-content:space-around;gap:0;padding:0 6px}.snav a{padding:14px 8px 12px;letter-spacing:.07em;font-size:11.5px}}
+.sub{font:400 13px/1.4 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin:0 0 12px}
 .offres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
 .offre{background:var(--card);border:1px solid var(--line);padding:30px 28px;display:flex;flex-direction:column;gap:16px}
 .offre .tag{font-size:13px;color:var(--soft)}
@@ -24,16 +35,56 @@
 .prix div{display:grid}
 .prix b{font:500 38px/1 "Cormorant Garamond",serif}
 .prix span{font-size:13px;color:var(--soft)}
+.prix.duo b{font-size:34px}
 .offre ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.offre ul a{color:var(--ink)}
 .offre .btn{margin-top:auto;align-self:start}
+.soon{display:none;font:400 11px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-style:normal;vertical-align:middle;margin-left:10px;padding:7px 10px;border:1px solid var(--ink)}
+.soon.on{display:inline-block}
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:28px}
+.prog div{background:var(--bg);padding:20px 18px}
+.prog i{font:normal 400 14px/1 Montserrat,sans-serif;color:var(--soft)}
+.prog b{display:block;font:400 24px/1.15 "Cormorant Garamond",serif;margin:8px 0 4px}
+.prog span{font-size:14px;color:var(--soft)}
+@media(max-width:560px){.prog{grid-template-columns:1fr 1fr}.prog div{padding:16px 14px}.prog b{font-size:21px}.prog span{font-size:13px}}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ph figure{margin:0}
+.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.ph figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+@media(max-width:620px){.ph{gap:10px}.ph figcaption{font-size:13px}}
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-bottom:20px}
+.fx article{background:var(--card);border:1px solid var(--line);padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+.fx h3{font:400 30px/1.1 "Cormorant Garamond",serif;margin:0}
+.fx p{font-size:14px;color:var(--soft);margin:0 0 6px}
+.fx .btn{align-self:start;margin-top:auto}
+.note{font-size:14px;margin:20px 0 0;max-width:46em}
+.wait{padding:14px 16px;border:1px solid var(--line);background:var(--card);font-size:14px}
 </style>
-<section><div class="wrap">
+
+<section class="pagehead"><div class="wrap">
+  <span class="kicker">Formations · Margny-lès-Compiègne</span>
+  <h1 style="margin-top:12px">Apprendre l'extension de cils</h1>
+  <p class="soft">Des formations individuelles : une seule élève à la fois, pour apprendre la méthode que j'utilise chaque jour avec mes clientes. En présentiel à Margny-lès-Compiègne ou en ligne.</p>
+  <div class="choix">
+    <a href="#debutante"><span class="kicker">Je débute</span><b>Formation débutante</b><small>Du mapping au volume russe fait main</small><i aria-hidden="true">→</i></a>
+    <a href="#masterclass"><span class="kicker">Je pose déjà</span><b>Masterclass</b><small>Wispy, wet effect ou effet liner, à la journée</small><i aria-hidden="true">→</i></a>
+  </div>
+</div></section>
+
+<div class="snav" id="snav" role="navigation" aria-label="Sur cette page"><div class="wrap">
+  <a href="#debutante">Débutante</a><a href="#masterclass">Masterclass</a><a href="#inscription">S'inscrire</a>
+</div></div>
+
+<section id="debutante"><div class="wrap">
+  <div class="head"><div><span class="kicker">Formation débutante</span><h2 style="margin-top:10px">Bien commencer</h2></div><p class="soft">Toute la méthode, étape par étape : en 2 jours avec moi à Margny-lès-Compiègne, ou à votre rythme en ligne. Pour débuter de zéro, en reconversion ou déjà esthéticienne.</p></div>
+  <p class="sub">Le programme</p>
+  <div class="prog" id="prog"></div>
   <div class="offres">
     <article class="offre">
       <span class="tag">Débutante · 2 jours · individuelle</span>
       <h2>En présentiel</h2>
       <div class="prix"><div><b>790 €</b><span>sans kit</span></div><div><b>990 €</b><span>avec kit</span></div></div>
-      <ul><li>À Margny-lès-Compiègne, avec moi</li><li>Théorie et pratique</li><li>Évaluation finale sur 2 modèles</li><li>Livret de formation</li></ul>
+      <ul><li>À Margny-lès-Compiègne, avec moi</li><li>Théorie et pratique</li><li>Évaluation finale sur 2 modèles</li><li>Livret de formation · <a href="#livrets">feuilleter un extrait</a></li></ul>
       <a class="btn" href="#inscription" data-f="presentiel">Voir les dates et s'inscrire</a>
     </article>
     <article class="offre">
@@ -41,127 +92,42 @@
       <h2>En ligne <em class="soon" id="soon">Bientôt disponible</em></h2>
       <div class="prix"><div><b>490 €</b><span>sans kit</span></div><div><b>650 €</b><span>avec kit</span></div></div>
       <p style="font-size:14px">Paiement en 1, 2 ou 3 fois sans frais.</p>
-      <ul><li>Des vidéos à regarder en ligne ou à télécharger</li><li>Le programme de la formation débutante, à votre rythme</li><li>Livret de formation</li></ul>
+      <ul><li>Des vidéos à regarder en ligne ou à télécharger</li><li>Le même programme, à votre rythme</li><li>Livret de formation · <a href="#livrets">feuilleter un extrait</a></li></ul>
       <a class="btn" href="#inscription" data-f="enligne" id="btnEnligne">S'inscrire</a>
     </article>
   </div>
 </div></section>
 
-<style>
-.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.ph figure{margin:0}
-.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-.ph figcaption{font-size:14px;color:var(--soft);margin-top:10px}
-@media(max-width:620px){.ph{gap:10px}.ph figcaption{font-size:13px}}
-</style>
 <section style="padding-top:0"><div class="wrap ph">
   <figure><img src="img/regard-yeux-fermes.jpg" alt="Pose d'extensions de cils, yeux fermés, vue de profil" loading="lazy" style="object-position:56% 44%"><figcaption>Une méthode précise, du mapping à l'isolation de chaque cil.</figcaption></figure>
   <figure><img src="img/materiel-pro.jpg" alt="Coffret d'extensions de cils professionnel" loading="lazy" style="object-position:55% 50%"><figcaption>Du matériel professionnel, présenté et utilisé pendant la formation.</figcaption></figure>
 </div></section>
 
-<style>
-.soon{display:none;font:400 11px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-style:normal;vertical-align:middle;margin-left:10px;padding:7px 10px;border:1px solid var(--ink)}
-.soon.on{display:inline-block}
-.lv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:28px;padding-bottom:28px}
-@media(max-width:820px){.lv{grid-template-columns:1fr;gap:30px}}
-.fan{position:relative;height:420px;border:0;background:none;padding:0;cursor:zoom-in;display:block;width:100%;color:var(--ink)}
-.fan img{position:absolute;width:48%;top:50%;left:50%;box-shadow:0 14px 34px rgb(0 0 0/.35);transition:transform .35s}
-.fan img:nth-child(1){transform:translate(-18%,-50%) rotate(8deg)}
-.fan img:nth-child(2){transform:translate(-50%,-52%) rotate(3deg)}
-.fan img:nth-child(3){transform:translate(-82%,-50%) rotate(-4deg)}
-.fan:hover img:nth-child(1){transform:translate(-8%,-50%) rotate(11deg)}
-.fan:hover img:nth-child(3){transform:translate(-92%,-50%) rotate(-7deg)}
-.look{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font:400 12px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;border:1px solid currentColor;background:var(--sand);white-space:nowrap;z-index:3}
-@media(max-width:520px){.fan{height:320px}.fan img{width:50%}.fan img:nth-child(1){transform:translate(-14%,-50%) rotate(7deg)}.fan img:nth-child(3){transform:translate(-86%,-50%) rotate(-4deg)}}
-.chk{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
-.chk li{position:relative;padding-left:28px}
-.chk li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg)}
-.wait{padding:14px 16px;border:1px solid var(--line);background:var(--card);font-size:14px}
-</style>
-<section class="band" id="livret"><div class="wrap lv">
-  <button class="fan" data-gal="img/formation/livret-cover.jpg|img/formation/livret-1.jpg|img/formation/livret-2.jpg|img/formation/livret-3.jpg" aria-label="Feuilleter le livret de formation">
-    <img src="img/formation/livret-2.jpg" alt="" loading="lazy"><img src="img/formation/livret-1.jpg" alt="" loading="lazy"><img src="img/formation/livret-cover.jpg" alt="Couverture du livret : Apprendre l'extension de cils" loading="lazy">
-    <span class="look">Feuilleter un extrait</span>
-  </button>
-  <div>
-    <span class="kicker">Inclus dans la formation</span>
-    <h2 style="margin-top:10px">Le livret de formation</h2>
-    <p class="soft" style="margin:12px 0 20px">35 pages pour garder toute la théorie sous la main, pendant la formation et bien après.</p>
-    <ul class="chk">
-      <li>L'hygiène, le matériel et la fiche cliente</li>
-      <li>Le mapping et l'isolation, étape par étape</li>
-      <li>Le cil à cil et le volume russe fait main</li>
-      <li>Les erreurs fréquentes et leurs solutions</li>
-      <li>Un plan d'entraînement pour progresser après</li>
-    </ul>
-  </div>
-</div></section>
-
-
-<style>
-.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.prog div{background:var(--bg);padding:22px 18px}
-.prog i{font:normal 400 15px/1 Montserrat,sans-serif;color:var(--soft)}
-.prog b{display:block;font:400 24px/1.15 "Cormorant Garamond",serif;margin:8px 0 4px}
-.prog span{font-size:14px;color:var(--soft)}
-</style>
-<section class="band"><div class="wrap">
-  <div class="head"><h2>Le programme</h2><p class="soft">Le même programme en présentiel et en ligne, pour poser des bases solides.</p></div>
-  <div class="prog" id="prog"></div>
-</div></section>
-
-<style>
-.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-bottom:20px}
-.fx article{background:var(--card);border:1px solid var(--line);padding:24px 22px;display:flex;flex-direction:column;gap:10px}
-.fx i{font:normal 400 12px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-.fx h3{font:400 28px/1.1 "Cormorant Garamond",serif;margin:0}
-.fx p{font-size:14px;color:var(--soft);margin:0}
-.fx .tarif{font-size:14px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
-.fx .tarif b{font:500 26px/1 "Cormorant Garamond",serif;margin-right:6px}
-.fx .btn{align-self:start}
-.offres.packs .offre{gap:12px}
-.lvh{margin:44px 0 18px;display:grid;gap:8px}
-.lvh h3{font:400 30px/1.15 "Cormorant Garamond",serif;margin:0}
-.lvs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.lvs figure{margin:0}
-.lvs .fan{height:300px}
-.lvs .fan img{width:52%}
-.lvs .look{font-size:11px;padding:8px 12px}
-.lvs figcaption{text-align:center;font:400 22px/1.2 "Cormorant Garamond",serif;margin-top:14px}
-.lvs figcaption small{display:block;font:300 13px/1.4 Montserrat,sans-serif;color:var(--soft);margin-top:2px}
-@media(max-width:900px){.lvs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.lvs{gap:12px}.lvs .fan{height:200px}.lvs .fan img{width:56%}.lvs figcaption{font-size:19px}}
-.prix.duo b{font-size:34px}
-</style>
-<section id="masterclass"><div class="wrap">
-  <div class="head"><div><span class="kicker">Masterclass</span><h2 style="margin-top:10px">Wispy, wet effect et effet liner</h2></div><p class="soft">Pour celles qui posent déjà en volume russe : les trois effets les plus demandés du moment. Choisissez l'effet sur lequel vous voulez vous perfectionner, ou prenez les trois en pack. Chaque journée se termine par une pose sur modèle.</p></div>
+<section class="band" id="masterclass"><div class="wrap">
+  <div class="head"><div><span class="kicker">Masterclass · vous posez déjà</span><h2 style="margin-top:10px">Wispy, wet effect et effet liner</h2></div><p class="soft">Pour celles qui posent déjà en volume russe. Un effet par journée : choisissez celui qui vous intéresse, ou prenez les trois en pack. Chaque journée se termine par une pose sur modèle.</p></div>
   <div class="fx">
     <article>
-      <i>Journée ou module</i><h3>Wispy</h3>
+      <h3>Wispy</h3>
       <p>Une base en volume et des spikes plus longs, pour un effet texturé et aérien.</p>
-      <div class="tarif"><b>390 €</b>la journée en présentiel · 450 € avec kit<br><span style="color:var(--soft)">En ligne : 199 € le module · 249 € avec kit (bientôt disponible)</span></div>
       <a class="btn small" href="#inscription" data-eff="Wispy">Choisir le wispy</a>
     </article>
     <article>
-      <i>Journée ou module</i><h3>Wet effect</h3>
+      <h3>Wet effect</h3>
       <p>Des bouquets fermés pour des cils « mouillés », en pointes nettes.</p>
-      <div class="tarif"><b>390 €</b>la journée en présentiel · 450 € avec kit<br><span style="color:var(--soft)">En ligne : 199 € le module · 249 € avec kit (bientôt disponible)</span></div>
       <a class="btn small" href="#inscription" data-eff="Wet effect">Choisir le wet effect</a>
     </article>
     <article>
-      <i>Journée ou module</i><h3>Effet liner</h3>
+      <h3>Effet liner</h3>
       <p>Une racine très foncée, comme un trait d'eye-liner, avec ou sans aile.</p>
-      <div class="tarif"><b>390 €</b>la journée en présentiel · 450 € avec kit<br><span style="color:var(--soft)">En ligne : 199 € le module · 249 € avec kit (bientôt disponible)</span></div>
       <a class="btn small" href="#inscription" data-eff="Effet liner">Choisir l'effet liner</a>
     </article>
   </div>
-  <p class="soft" style="font-size:14px;margin:-4px 0 18px">Chaque journée se suit seule, dans l'ordre que vous voulez. Pour les trois effets, le pack est plus avantageux. Avec ou sans kit, je vous donne absolument toutes mes références (extensions, colles, pinces et produits).</p>
   <div class="offres">
     <article class="offre">
       <span class="tag">Masterclass · 7 h par journée · individuelle</span>
       <h2>En présentiel</h2>
       <div class="prix duo"><div><b>390 €</b><span>la journée · 450 € avec kit</span></div><div><b>1 090 €</b><span>les 3 journées · 1 250 € avec kit</span></div></div>
-      <ul><li>À Margny-lès-Compiègne, avec moi</li><li>Un effet par journée, une pose sur modèle évaluée</li><li>Toutes mes références matériel</li><li>Livret de formation et attestation</li><li>Prérequis : savoir poser en volume russe</li></ul>
+      <ul><li>À Margny-lès-Compiègne, avec moi</li><li>Un effet par journée, une pose sur modèle évaluée</li><li>Toutes mes références matériel</li><li>Livret de formation et attestation · <a href="#livrets">feuilleter</a></li><li>Prérequis : savoir poser en volume russe</li></ul>
       <a class="btn" href="#inscription" data-f="perfPresentiel">S'inscrire</a>
     </article>
     <article class="offre">
@@ -169,19 +135,12 @@
       <h2>En ligne <em class="soon" id="soonPerf">Bientôt disponible</em></h2>
       <div class="prix duo"><div><b>199 €</b><span>le module · 249 € avec kit</span></div><div><b>549 €</b><span>les 3 modules · 699 € avec kit</span></div></div>
       <p style="font-size:14px">Paiement en 1, 2 ou 3 fois sans frais.</p>
-      <ul><li>Des vidéos en gros plan, à votre rythme</li><li>Corrections de vos photos et validation de chaque module</li><li>Toutes mes références matériel</li><li>Livret de formation et attestation</li></ul>
+      <ul><li>Des vidéos en gros plan, à votre rythme</li><li>Corrections de vos photos et validation de chaque module</li><li>Toutes mes références matériel</li><li>Livret de formation et attestation · <a href="#livrets">feuilleter</a></li></ul>
       <a class="btn" href="#inscription" data-f="perfEnligne" id="btnPerfEnligne">S'inscrire</a>
     </article>
   </div>
-  <div class="lvh"><h3>Les livrets de la masterclass</h3><p class="soft">Chaque élève reçoit le livret de sa masterclass, en présentiel comme en ligne : la théorie, les schémas, le pas à pas, les erreurs fréquentes et les fiches mapping à remplir. Feuilletez un extrait.</p></div>
-  <div class="lvs">
-    <figure><button class="fan" data-gal="img/masterclass/wispy-cover.jpg|img/masterclass/wispy-1.jpg|img/masterclass/wispy-2.jpg|img/masterclass/wispy-3.jpg" aria-label="Feuilleter le livret de la masterclass wispy"><img src="img/masterclass/wispy-2.jpg" alt="" loading="lazy"><img src="img/masterclass/wispy-1.jpg" alt="" loading="lazy"><img src="img/masterclass/wispy-cover.jpg" alt="Couverture du livret de la masterclass wispy" loading="lazy"><span class="look">Feuilleter</span></button><figcaption>Wispy<small>1 journée ou 1 module</small></figcaption></figure>
-    <figure><button class="fan" data-gal="img/masterclass/wet-cover.jpg|img/masterclass/wet-1.jpg|img/masterclass/wet-2.jpg|img/masterclass/wet-3.jpg" aria-label="Feuilleter le livret de la masterclass wet effect"><img src="img/masterclass/wet-2.jpg" alt="" loading="lazy"><img src="img/masterclass/wet-1.jpg" alt="" loading="lazy"><img src="img/masterclass/wet-cover.jpg" alt="Couverture du livret de la masterclass wet effect" loading="lazy"><span class="look">Feuilleter</span></button><figcaption>Wet effect<small>1 journée ou 1 module</small></figcaption></figure>
-    <figure><button class="fan" data-gal="img/masterclass/liner-cover.jpg|img/masterclass/liner-1.jpg|img/masterclass/liner-2.jpg|img/masterclass/liner-3.jpg" aria-label="Feuilleter le livret de la masterclass effet liner"><img src="img/masterclass/liner-2.jpg" alt="" loading="lazy"><img src="img/masterclass/liner-1.jpg" alt="" loading="lazy"><img src="img/masterclass/liner-cover.jpg" alt="Couverture du livret de la masterclass effet liner" loading="lazy"><span class="look">Feuilleter</span></button><figcaption>Effet liner<small>1 journée ou 1 module</small></figcaption></figure>
-    <figure><button class="fan" data-gal="img/masterclass/pack-cover.jpg|img/masterclass/pack-1.jpg|img/masterclass/pack-2.jpg|img/masterclass/pack-3.jpg" aria-label="Feuilleter le livret de la masterclass wispy, wet effect et effet liner"><img src="img/masterclass/pack-2.jpg" alt="" loading="lazy"><img src="img/masterclass/pack-1.jpg" alt="" loading="lazy"><img src="img/masterclass/pack-cover.jpg" alt="Couverture du livret de la masterclass wispy, wet effect et effet liner" loading="lazy"><span class="look">Feuilleter</span></button><figcaption>Les 3 effets<small>Pack 3 journées ou 3 modules</small></figcaption></figure>
-  </div>
+  <p class="soft note">Chaque journée se suit seule, dans l'ordre que vous voulez ; pour les trois effets, le pack est plus avantageux. Avec ou sans kit, je vous donne absolument toutes mes références : extensions, colles, pinces et produits.</p>
 </div></section>
-
 <style>
 .ins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:start}
 @media(max-width:860px){.ins{grid-template-columns:1fr}}
@@ -224,6 +183,32 @@
   </form>
 </div></section>
 
+<style>
+.fan{position:relative;height:300px;border:0;background:none;padding:0;cursor:zoom-in;display:block;width:100%;color:var(--ink)}
+.fan img{position:absolute;width:54%;top:50%;left:50%;box-shadow:0 14px 34px rgb(0 0 0/.35);transition:transform .35s}
+.fan img:nth-child(1){transform:translate(-18%,-50%) rotate(8deg)}
+.fan img:nth-child(2){transform:translate(-50%,-52%) rotate(3deg)}
+.fan img:nth-child(3){transform:translate(-82%,-50%) rotate(-4deg)}
+.fan:hover img:nth-child(1){transform:translate(-8%,-50%) rotate(11deg)}
+.fan:hover img:nth-child(3){transform:translate(-92%,-50%) rotate(-7deg)}
+.look{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font:400 11px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border:1px solid currentColor;background:var(--sand);white-space:nowrap;z-index:3}
+.lvs{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 20px}
+.lvs figure{margin:0;flex:0 0 calc((100% - 80px)/5)}
+.lvs figcaption{text-align:center;font:400 22px/1.2 "Cormorant Garamond",serif;margin-top:14px}
+.lvs figcaption small{display:block;font:300 13px/1.4 Montserrat,sans-serif;color:var(--soft);margin-top:2px}
+@media(max-width:960px){.lvs figure{flex-basis:calc((100% - 40px)/3)}}
+@media(max-width:560px){.lvs{gap:24px 12px}.lvs figure{flex-basis:calc((100% - 12px)/2)}.fan{height:210px}.fan img{width:56%}.lvs figcaption{font-size:19px}}
+</style>
+<section class="band" id="livrets"><div class="wrap">
+  <div class="head"><div><span class="kicker">Inclus dans chaque formation</span><h2 style="margin-top:10px">Les livrets de formation</h2></div><p class="soft">Chaque élève reçoit le livret de sa formation, en présentiel comme en ligne : la théorie, les schémas, le pas à pas et les erreurs fréquentes, pour tout garder sous la main bien après. Feuilletez un extrait.</p></div>
+  <div class="lvs">
+    <figure><button class="fan" data-gal="img/formation/livret-cover.jpg|img/formation/livret-1.jpg|img/formation/livret-2.jpg|img/formation/livret-3.jpg" aria-label="Feuilleter le livret de la formation débutante"><img src="img/formation/livret-2.jpg" alt="" loading="lazy"><img src="img/formation/livret-1.jpg" alt="" loading="lazy"><img src="img/formation/livret-cover.jpg" alt="Couverture du livret : Apprendre l'extension de cils" loading="lazy"><span class="look">Feuilleter</span></button><figcaption>Débutante<small>35 pages</small></figcaption></figure>
+    <figure><button class="fan" data-gal="img/masterclass/wispy-cover.jpg|img/masterclass/wispy-1.jpg|img/masterclass/wispy-2.jpg|img/masterclass/wispy-3.jpg" aria-label="Feuilleter le livret de la masterclass wispy"><img src="img/masterclass/wispy-2.jpg" alt="" loading="lazy"><img src="img/masterclass/wispy-1.jpg" alt="" loading="lazy"><img src="img/masterclass/wispy-cover.jpg" alt="Couverture du livret de la masterclass wispy" loading="lazy"><span class="look">Feuilleter</span></button><figcaption>Wispy<small>Masterclass · 1 effet</small></figcaption></figure>
+    <figure><button class="fan" data-gal="img/masterclass/wet-cover.jpg|img/masterclass/wet-1.jpg|img/masterclass/wet-2.jpg|img/masterclass/wet-3.jpg" aria-label="Feuilleter le livret de la masterclass wet effect"><img src="img/masterclass/wet-2.jpg" alt="" loading="lazy"><img src="img/masterclass/wet-1.jpg" alt="" loading="lazy"><img src="img/masterclass/wet-cover.jpg" alt="Couverture du livret de la masterclass wet effect" loading="lazy"><span class="look">Feuilleter</span></button><figcaption>Wet effect<small>Masterclass · 1 effet</small></figcaption></figure>
+    <figure><button class="fan" data-gal="img/masterclass/liner-cover.jpg|img/masterclass/liner-1.jpg|img/masterclass/liner-2.jpg|img/masterclass/liner-3.jpg" aria-label="Feuilleter le livret de la masterclass effet liner"><img src="img/masterclass/liner-2.jpg" alt="" loading="lazy"><img src="img/masterclass/liner-1.jpg" alt="" loading="lazy"><img src="img/masterclass/liner-cover.jpg" alt="Couverture du livret de la masterclass effet liner" loading="lazy"><span class="look">Feuilleter</span></button><figcaption>Effet liner<small>Masterclass · 1 effet</small></figcaption></figure>
+    <figure><button class="fan" data-gal="img/masterclass/pack-cover.jpg|img/masterclass/pack-1.jpg|img/masterclass/pack-2.jpg|img/masterclass/pack-3.jpg" aria-label="Feuilleter le livret de la masterclass wispy, wet effect et effet liner"><img src="img/masterclass/pack-2.jpg" alt="" loading="lazy"><img src="img/masterclass/pack-1.jpg" alt="" loading="lazy"><img src="img/masterclass/pack-cover.jpg" alt="Couverture du livret de la masterclass wispy, wet effect et effet liner" loading="lazy"><span class="look">Feuilleter</span></button><figcaption>Les 3 effets<small>Masterclass · pack</small></figcaption></figure>
+  </div>
+</div></section>
 <script src="config.js?v=20"></script>
 <script src="layout.js?v=20"></script>
 <script>
@@ -325,6 +310,13 @@ $('f').addEventListener('submit', async e => {
   }
 });
 render();
+}
+// barre « Sur cette page » : visible après le haut de page, rubrique en cours soulignée
+{
+const sn = document.getElementById('snav'), liens = [...sn.querySelectorAll('a')];
+new IntersectionObserver(([e]) => sn.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0), {rootMargin:'-66px 0px 0px 0px'}).observe(document.querySelector('.choix'));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) liens.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin:'-40% 0px -55% 0px'});
+['debutante','masterclass','inscription','livrets'].forEach(id => io.observe(document.getElementById(id)));
 }
 </script>
 </body>
