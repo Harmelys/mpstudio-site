@@ -111,20 +111,40 @@
 </div></section>
 
 <style>
-.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:20px}
-.fx div{background:var(--bg);padding:22px 18px}
-.fx i{font:normal 400 15px/1 Montserrat,sans-serif;color:var(--soft)}
-.fx b{display:block;font:400 24px/1.15 "Cormorant Garamond",serif;margin:8px 0 4px}
-.fx span{font-size:14px;color:var(--soft)}
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-bottom:20px}
+.fx article{background:var(--card);border:1px solid var(--line);padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+.fx i{font:normal 400 12px/1 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.fx h3{font:400 28px/1.1 "Cormorant Garamond",serif;margin:0}
+.fx p{font-size:14px;color:var(--soft);margin:0}
+.fx .tarif{font-size:14px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.fx .tarif b{font:500 26px/1 "Cormorant Garamond",serif;margin-right:6px}
+.fx .btn{align-self:start}
+.offres.packs .offre{gap:12px}
 .prix.duo b{font-size:34px}
 </style>
 <section id="perfectionnement"><div class="wrap">
-  <div class="head"><div><span class="kicker">Perfectionnement</span><h2 style="margin-top:10px">Wispy, wet effect et effet liner</h2></div><p class="soft">Pour celles qui posent déjà en volume russe : les trois effets les plus demandés du moment. Un effet par journée, avec une pose sur modèle, à la carte ou en pack.</p></div>
+  <div class="head"><div><span class="kicker">Perfectionnement</span><h2 style="margin-top:10px">Wispy, wet effect et effet liner</h2></div><p class="soft">Pour celles qui posent déjà en volume russe : les trois effets les plus demandés du moment. Choisissez l'effet sur lequel vous voulez vous perfectionner, ou prenez les trois en pack. Chaque journée se termine par une pose sur modèle.</p></div>
   <div class="fx">
-    <div><i>Jour 1</i><b>Wispy</b><span>Une base en volume et des spikes plus longs, pour un effet texturé</span></div>
-    <div><i>Jour 2</i><b>Wet effect</b><span>Des bouquets fermés pour des cils « mouillés », en pointes nettes</span></div>
-    <div><i>Jour 3</i><b>Effet liner</b><span>Une racine très foncée, comme un trait d'eye-liner</span></div>
+    <article>
+      <i>Journée ou module</i><h3>Wispy</h3>
+      <p>Une base en volume et des spikes plus longs, pour un effet texturé et aérien.</p>
+      <div class="tarif"><b>390 €</b>la journée en présentiel · 450 € avec kit</div>
+      <a class="btn small" href="#inscription" data-eff="Wispy">Choisir le wispy</a>
+    </article>
+    <article>
+      <i>Journée ou module</i><h3>Wet effect</h3>
+      <p>Des bouquets fermés pour des cils « mouillés », en pointes nettes.</p>
+      <div class="tarif"><b>390 €</b>la journée en présentiel · 450 € avec kit</div>
+      <a class="btn small" href="#inscription" data-eff="Wet effect">Choisir le wet effect</a>
+    </article>
+    <article>
+      <i>Journée ou module</i><h3>Effet liner</h3>
+      <p>Une racine très foncée, comme un trait d'eye-liner, avec ou sans aile.</p>
+      <div class="tarif"><b>390 €</b>la journée en présentiel · 450 € avec kit</div>
+      <a class="btn small" href="#inscription" data-eff="Effet liner">Choisir l'effet liner</a>
+    </article>
   </div>
+  <p class="soft" style="font-size:14px;margin:-4px 0 18px">Chaque journée se suit seule, dans l'ordre que vous voulez. Pour les trois effets, le pack est plus avantageux.</p>
   <div class="offres">
     <article class="offre">
       <span class="tag">Perfectionnement · 7 h par journée · individuelle</span>
@@ -174,7 +194,7 @@
     <div class="seg" id="segMode" role="group" aria-label="Format"><button type="button" data-v="presentiel" aria-pressed="true">Présentiel</button><button type="button" data-v="enligne" aria-pressed="false">En ligne</button></div>
     <p class="wait" id="wait" hidden></p>
     <label id="kitBox">Formule<select id="kit"></select></label>
-    <label id="effBox" style="display:none">Effet<select id="eff"></select></label>
+    <label id="effBox" style="display:none">Effet choisi<select id="eff"></select></label>
     <label id="foisBox">Paiement<select id="fois"></select></label>
     <div id="dateBox"><p style="font-size:14px;margin-bottom:6px">Date de la session</p><div class="dates" id="dates"></div></div>
     <div class="two"><label>Prénom<input id="prenom" required autocomplete="given-name"></label><label>Nom<input id="nom" required autocomplete="family-name"></label></div>
@@ -247,6 +267,11 @@ $('eff').addEventListener('change', render);
 $('fois').addEventListener('change', render);
 $('dates').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { date = +b.dataset.i; render(); } });
 document.querySelectorAll('[data-f]').forEach(a => a.addEventListener('click', () => { const v = KEYS[a.dataset.f]; if (v) { [niv, mode] = v; date = null; render(); } }));
+document.querySelectorAll('[data-eff]').forEach(a => a.addEventListener('click', () => {
+  niv = 'perf'; mode = 'presentiel'; date = null; render();
+  $('kit').value = 'à la journée · sans kit'; render();
+  $('eff').value = a.dataset.eff; render();
+}));
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
   const k = key(), fk = F[k];
