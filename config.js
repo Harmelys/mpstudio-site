@@ -93,7 +93,7 @@ window.MP = {
       nom: "Perfectionnement en ligne (wispy, wet effect, effet liner)",
       // false = inscriptions fermées (liste d'attente). Passer à true quand les vidéos sont en ligne.
       ouvert: false,
-      prix: { "un module · sans kit": 149, "un module · avec kit": 199, "pack 3 modules · sans kit": 390, "pack 3 modules · avec kit": 540 },
+      prix: { "un module · sans kit": 199, "un module · avec kit": 249, "pack 3 modules · sans kit": 549, "pack 3 modules · avec kit": 699 },
       journees: ["Wispy", "Wet effect", "Effet liner"],
       fois: [1, 2, 3],
       paiement: {}
