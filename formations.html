@@ -4,70 +4,121 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formations extension de cils – MP Studio</title>
-<meta name="description" content="Formation extension de cils débutante, individuelle, en présentiel à Margny-lès-Compiègne ou en ligne : programme, tarifs, dates des sessions et inscription.">
+<meta name="description" content="Formation extension de cils débutante et masterclass wispy, wet effect et effet liner, en individuel à Margny-lès-Compiègne ou en ligne : programme, tarifs, dates et inscription.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20">
-</head>
-<body data-page="formations">
-
 <style>
 html{scroll-padding-top:118px}
+/* onglets du haut : Je débute / Je pose déjà */
 .choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px;max-width:780px}
-.choix a{position:relative;display:grid;gap:6px;padding:20px 54px 20px 22px;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .2s}
-.choix a:hover{border-color:var(--ink)}
+.choix button{position:relative;display:grid;gap:6px;text-align:left;padding:20px 54px 20px 22px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.choix button:hover{border-color:var(--ink)}
 .choix .kicker{font-size:11px;color:var(--soft)}
 .choix b{font:400 30px/1.1 "Cormorant Garamond",serif}
 .choix small{font-size:14px;color:var(--soft)}
-.choix i{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-style:normal;font-size:22px;transition:transform .2s}
-.choix a:hover i{transform:translate(4px,-50%)}
-@media(max-width:560px){.choix{grid-template-columns:1fr;gap:10px;margin-top:24px}.choix a{padding:16px 46px 16px 18px}.choix b{font-size:26px}}
+.choix i{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-style:normal;font-size:20px}
+.choix i::after{content:"↓"}
+.choix button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.choix button[aria-selected=true] .kicker,.choix button[aria-selected=true] small{color:#6f645c}
+.choix button[aria-selected=true] i::after{content:"✓"}
+@media(max-width:560px){.choix{grid-template-columns:1fr;gap:10px;margin-top:24px}.choix button{padding:16px 46px 16px 18px}.choix b{font-size:26px}}
+/* barre « Sur cette page » */
 .snav{position:fixed;top:65px;left:0;right:0;z-index:8;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s}
 .snav.show{transform:none;opacity:1;pointer-events:auto}
 .snav .wrap{display:flex;justify-content:center;gap:6px}
 .snav a{padding:14px 16px 12px;font:400 12px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);text-decoration:none;border-bottom:2px solid transparent}
 .snav a.on{color:var(--ink);border-bottom-color:var(--ink)}
 @media(max-width:520px){.snav .wrap{justify-content:space-around;gap:0;padding:0 6px}.snav a{padding:14px 8px 12px;letter-spacing:.07em;font-size:11.5px}}
-.sub{font:400 13px/1.4 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin:0 0 12px}
-.offres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
-.offre{background:var(--card);border:1px solid var(--line);padding:30px 28px;display:flex;flex-direction:column;gap:16px}
-.offre .tag{font-size:13px;color:var(--soft)}
-.prix{display:flex;gap:28px;flex-wrap:wrap}
-.prix div{display:grid}
-.prix b{font:500 38px/1 "Cormorant Garamond",serif}
-.prix span{font-size:13px;color:var(--soft)}
-.prix.duo b{font-size:34px}
-.offre ul{margin:0;padding-left:18px;display:grid;gap:4px}
-.offre ul a{color:var(--ink)}
-.offre .btn{margin-top:auto;align-self:start}
-.soon{display:none;font:400 11px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-style:normal;vertical-align:middle;margin-left:10px;padding:7px 10px;border:1px solid var(--ink)}
-.soon.on{display:inline-block}
-.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:28px}
+/* contenu des onglets */
+.intro{font-size:17px;max-width:42em;margin:0 0 34px}
+.st{font:400 32px/1.15 "Cormorant Garamond",serif;margin:52px 0 8px}
+.st:first-child{margin-top:0}
+.st + .soft{font-size:15px;margin:0 0 20px;max-width:42em}
+.prog{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .prog div{background:var(--bg);padding:20px 18px}
 .prog i{font:normal 400 14px/1 Montserrat,sans-serif;color:var(--soft)}
 .prog b{display:block;font:400 24px/1.15 "Cormorant Garamond",serif;margin:8px 0 4px}
 .prog span{font-size:14px;color:var(--soft)}
+@media(max-width:1000px){.prog{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.prog{grid-template-columns:1fr 1fr}.prog div{padding:16px 14px}.prog b{font-size:21px}.prog span{font-size:13px}}
-.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.ph figure{margin:0}
-.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-.ph figcaption{font-size:14px;color:var(--soft);margin-top:10px}
-@media(max-width:620px){.ph{gap:10px}.ph figcaption{font-size:13px}}
-.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-bottom:20px}
-.fx article{background:var(--card);border:1px solid var(--line);padding:24px 22px;display:flex;flex-direction:column;gap:10px}
-.fx h3{font:400 30px/1.1 "Cormorant Garamond",serif;margin:0}
-.fx p{font-size:14px;color:var(--soft);margin:0 0 6px}
+.offres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
+.offre{background:var(--card);border:1px solid var(--line);padding:30px 28px;display:flex;flex-direction:column;gap:16px}
+.offre .tag{font-size:13px;color:var(--soft)}
+.offre h3{font:400 34px/1.1 "Cormorant Garamond",serif;margin:0}
+.prix{display:flex;gap:28px;flex-wrap:wrap}
+.prix div{display:grid}
+.prix b{font:500 38px/1 "Cormorant Garamond",serif}
+.prix span{font-size:13px;color:var(--soft)}
+.tarifs{display:grid;border-top:1px solid var(--line)}
+.tarifs>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tarifs span{font-size:14px;color:var(--soft)}
+.tarifs span b{display:block;font-weight:500;font-size:15px;color:var(--ink);margin-bottom:2px}
+.tarifs span{flex:1 1 auto;min-width:0}
+.tarifs strong{flex:none;font:500 32px/1 "Cormorant Garamond",serif;white-space:nowrap;text-align:right}
+.tarifs strong small{display:block;font:300 12px/1.45 Montserrat,sans-serif;color:var(--soft);margin-top:5px;white-space:nowrap}
+.offre ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.offre ul a{color:var(--ink)}
+.offre .acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.soon{display:none;font:400 11px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-style:normal;vertical-align:middle;margin-left:10px;padding:7px 10px;border:1px solid var(--ink)}
+.soon.on{display:inline-block}
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.fx{grid-template-columns:minmax(0,1fr)}}
+.fx article{background:var(--card);border:1px solid var(--line);padding:24px 22px;display:flex;flex-direction:column;gap:12px}
+.fx h4{font:400 30px/1.1 "Cormorant Garamond",serif;margin:0}
+.fx .rendu{font-size:15px;margin:0}
+.fx dl{margin:0 0 4px;display:grid;gap:8px;font-size:14px}
+.fx dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.fx dd{margin:2px 0 0}
 .fx .btn{align-self:start;margin-top:auto}
 .note{font-size:14px;margin:20px 0 0;max-width:46em}
-.wait{padding:14px 16px;border:1px solid var(--line);background:var(--card);font-size:14px}
+/* inscription */
+.ins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"a f" "p f";gap:36px 56px;align-items:start}
+.ins-a{grid-area:a}.ins-f{grid-area:f}.ins-p{grid-area:p}
+@media(max-width:860px){.ins{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "f" "p"}}
+.etapes{counter-reset:e;display:grid;gap:12px;margin:18px 0 0;padding:0;list-style:none}
+.etapes li{counter-increment:e;display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:15px}
+.etapes li::before{content:counter(e);display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--ink);font:500 16px/1 "Cormorant Garamond",serif}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ph figure{margin:0}
+.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.ph figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+#f{gap:26px}
+.q{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
+.q legend{display:flex;align-items:center;gap:10px;padding:0;margin-bottom:12px;font:400 24px/1.2 "Cormorant Garamond",serif}
+.q legend .n{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--ink);font:500 15px/1 "Cormorant Garamond",serif;flex:none}
+.lab{font-size:13px;color:var(--soft);margin:4px 0 -2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.opts button,.chips button{display:grid;align-content:center;gap:3px;text-align:left;padding:12px 14px;min-height:56px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer}
+.chips button{flex:1 1 0;min-width:110px}
+.opts button b,.chips button b{font-weight:500;font-size:14.5px;line-height:1.25}
+.opts button b span{font-weight:300}
+.opts button small,.chips button small{font-size:12.5px;color:var(--soft)}
+.opts button[aria-checked=true],.chips button[aria-checked=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opts button[aria-checked=true] b::before,.chips button[aria-checked=true] b::before{content:"✓ "}
+.dates{display:grid;gap:8px}
+.dates button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:14px 16px;min-height:56px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:300 15px/1.3 Montserrat,sans-serif;cursor:pointer}
+.dates button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
+.dates button:disabled{opacity:.5;cursor:not-allowed}
+.dates small{color:var(--soft);font-size:12px}
+.wait{padding:14px 16px;border:1px solid var(--line);background:var(--card);font-size:14px;margin:0}
+.recap{padding:14px 16px;background:var(--card);border-left:3px solid var(--ink);font-size:14px;display:grid;gap:4px}
+.recap p{margin:0;display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.recap b{font-weight:500}
+.recap strong{font:500 26px/1 "Cormorant Garamond",serif;white-space:nowrap}
+.recap small{color:var(--soft);font-size:13px}
+@media(max-width:400px){.opts button,.chips button{padding:11px 12px}.opts button b,.chips button b{font-size:13.5px}}
 </style>
+</head>
+<body data-page="formations">
 
 <section class="pagehead"><div class="wrap">
   <span class="kicker">Formations · Margny-lès-Compiègne</span>
   <h1 style="margin-top:12px">Apprendre l'extension de cils</h1>
   <p class="soft">Des formations individuelles : une seule élève à la fois, pour apprendre la méthode que j'utilise chaque jour avec mes clientes. En présentiel à Margny-lès-Compiègne ou en ligne.</p>
-  <div class="choix">
-    <a href="#debutante"><span class="kicker">Je débute</span><b>Formation débutante</b><small>Du mapping au volume russe fait main</small><i aria-hidden="true">→</i></a>
-    <a href="#masterclass"><span class="kicker">Je pose déjà</span><b>Masterclass</b><small>Wispy, wet effect ou effet liner, à la journée</small><i aria-hidden="true">→</i></a>
+  <div class="choix" role="tablist" aria-label="Choisir une formation">
+    <button type="button" role="tab" id="tab-debutante" data-tab="debutante" aria-controls="debutante" aria-selected="true"><span class="kicker">Je débute</span><b>Formation débutante</b><small>Du mapping au volume russe fait main</small><i aria-hidden="true"></i></button>
+    <button type="button" role="tab" id="tab-masterclass" data-tab="masterclass" aria-controls="masterclass" aria-selected="false"><span class="kicker">Je pose déjà</span><b>Masterclass</b><small>Wispy, wet effect ou effet liner, à la journée</small><i aria-hidden="true"></i></button>
   </div>
 </div></section>
 
@@ -75,114 +126,124 @@ html{scroll-padding-top:118px}
   <a href="#debutante">Débutante</a><a href="#masterclass">Masterclass</a><a href="#inscription">S'inscrire</a>
 </div></div>
 
-<section id="debutante"><div class="wrap">
-  <div class="head"><div><span class="kicker">Formation débutante</span><h2 style="margin-top:10px">Bien commencer</h2></div><p class="soft">Toute la méthode, étape par étape : en 2 jours avec moi à Margny-lès-Compiègne, ou à votre rythme en ligne. Pour débuter de zéro, en reconversion ou déjà esthéticienne.</p></div>
-  <p class="sub">Le programme</p>
+<section class="panel" id="debutante" role="tabpanel" aria-labelledby="tab-debutante"><div class="wrap">
+  <h2 class="st">La formation débutante</h2>
+  <p class="soft">Toute la méthode, étape par étape, pour débuter de zéro, en reconversion ou déjà esthéticienne. Le même programme en présentiel et en ligne.</p>
   <div class="prog" id="prog"></div>
+  <h2 class="st">Les tarifs</h2>
+  <p class="soft">En présentiel, 2 jours avec moi, le samedi et le dimanche. En ligne, à votre rythme.</p>
   <div class="offres">
     <article class="offre">
       <span class="tag">Débutante · 2 jours · individuelle</span>
-      <h2>En présentiel</h2>
+      <h3>En présentiel</h3>
       <div class="prix"><div><b>790 €</b><span>sans kit</span></div><div><b>990 €</b><span>avec kit</span></div></div>
       <ul><li>À Margny-lès-Compiègne, avec moi</li><li>Théorie et pratique</li><li>Évaluation finale sur 2 modèles</li><li>Livret de formation · <a href="#livrets">feuilleter un extrait</a></li></ul>
-      <a class="btn" href="#inscription" data-f="presentiel">Voir les dates et s'inscrire</a>
+      <div class="acts"><a class="btn" href="#inscription" data-f="presentiel">Voir les dates et s'inscrire</a></div>
     </article>
     <article class="offre">
       <span class="tag">Débutante · 100 % en ligne</span>
-      <h2>En ligne <em class="soon" id="soon">Bientôt disponible</em></h2>
+      <h3>En ligne <em class="soon" id="soon">Bientôt disponible</em></h3>
       <div class="prix"><div><b>490 €</b><span>sans kit</span></div><div><b>650 €</b><span>avec kit</span></div></div>
-      <p style="font-size:14px">Paiement en 1, 2 ou 3 fois sans frais.</p>
+      <p style="font-size:14px;margin:0">Paiement en 1, 2 ou 3 fois sans frais.</p>
       <ul><li>Des vidéos à regarder en ligne ou à télécharger</li><li>Le même programme, à votre rythme</li><li>Livret de formation · <a href="#livrets">feuilleter un extrait</a></li></ul>
-      <a class="btn" href="#inscription" data-f="enligne" id="btnEnligne">S'inscrire</a>
+      <div class="acts"><a class="btn" href="#inscription" data-f="enligne" id="btnEnligne">S'inscrire</a></div>
     </article>
   </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap ph">
-  <figure><img src="img/regard-yeux-fermes.jpg" alt="Pose d'extensions de cils, yeux fermés, vue de profil" loading="lazy" style="object-position:56% 44%"><figcaption>Une méthode précise, du mapping à l'isolation de chaque cil.</figcaption></figure>
-  <figure><img src="img/materiel-pro.jpg" alt="Coffret d'extensions de cils professionnel" loading="lazy" style="object-position:55% 50%"><figcaption>Du matériel professionnel, présenté et utilisé pendant la formation.</figcaption></figure>
-</div></section>
-
-<section class="band" id="masterclass"><div class="wrap">
-  <div class="head"><div><span class="kicker">Masterclass · vous posez déjà</span><h2 style="margin-top:10px">Wispy, wet effect et effet liner</h2></div><p class="soft">Pour celles qui posent déjà en volume russe. Un effet par journée : choisissez celui qui vous intéresse, ou prenez les trois en pack. Chaque journée se termine par une pose sur modèle.</p></div>
+<section class="panel" id="masterclass" role="tabpanel" aria-labelledby="tab-masterclass"><div class="wrap">
+  <h2 class="st">La masterclass</h2>
+  <p class="soft">Pour celles qui posent déjà : il faut maîtriser le cil à cil et le volume russe, et fabriquer ses bouquets à la main. Chaque journée est consacrée à un effet et se termine par une pose complète sur modèle. Vous choisissez un effet, deux, ou les trois.</p>
   <div class="fx">
     <article>
-      <h3>Wispy</h3>
-      <p>Une base en volume et des spikes plus longs, pour un effet texturé et aérien.</p>
+      <h4>Wispy</h4>
+      <p class="rendu">Texturé et aérien, comme une bande de faux cils.</p>
+      <dl><div><dt>Théorie</dt><dd>Les couches de cils, les spikes, la règle du poids et le mapping wispy.</dd></div><div><dt>Pratique</dt><dd>Spikes sur ruban puis sur tête, puis une pose wispy complète sur modèle.</dd></div></dl>
       <a class="btn small" href="#inscription" data-eff="Wispy">Choisir le wispy</a>
     </article>
     <article>
-      <h3>Wet effect</h3>
-      <p>Des bouquets fermés pour des cils « mouillés », en pointes nettes.</p>
+      <h4>Wet effect</h4>
+      <p class="rendu">Des cils « mouillés », en pointes nettes.</p>
+      <dl><div><dt>Théorie</dt><dd>Les bouquets fermés, les variantes du wet et le mapping.</dd></div><div><dt>Pratique</dt><dd>Bouquets fermés sur ruban puis sur tête, puis une pose wet effect complète sur modèle.</dd></div></dl>
       <a class="btn small" href="#inscription" data-eff="Wet effect">Choisir le wet effect</a>
     </article>
     <article>
-      <h3>Effet liner</h3>
-      <p>Une racine très foncée, comme un trait d'eye-liner, avec ou sans aile.</p>
+      <h4>Effet liner</h4>
+      <p class="rendu">Une racine très foncée, comme un trait d'eye-liner, avec ou sans aile.</p>
+      <dl><div><dt>Théorie</dt><dd>Le rang du bas, la technique du scotch et l'aile de l'eye-liner.</dd></div><div><dt>Pratique</dt><dd>Rang du bas et volume léger sur tête, puis une pose effet liner complète sur modèle.</dd></div></dl>
       <a class="btn small" href="#inscription" data-eff="Effet liner">Choisir l'effet liner</a>
     </article>
   </div>
+  <p class="soft note">Vous découvrez les poses texturées ? Commencez par le wispy : c'est là qu'on apprend les spikes, qui servent ensuite au wet effect.</p>
+  <h2 class="st">Comment se passe une journée</h2>
+  <p class="soft">7 heures, de 9h30 à 17h30, en individuel. Les bases utiles à tous les effets sont reprises au début de chaque journée.</p>
+  <div class="prog" id="jour"></div>
+  <h2 class="st">Les tarifs</h2>
+  <p class="soft">Une journée par effet. Les journées peuvent se suivre ou être réparties sur plusieurs semaines, dans l'ordre que vous voulez.</p>
   <div class="offres">
     <article class="offre">
-      <span class="tag">Masterclass · 7 h par journée · individuelle</span>
-      <h2>En présentiel</h2>
-      <div class="prix duo"><div><b>390 €</b><span>la journée · 450 € avec kit</span></div><div><b>1 090 €</b><span>les 3 journées · 1 250 € avec kit</span></div></div>
-      <ul><li>À Margny-lès-Compiègne, avec moi</li><li>Un effet par journée, une pose sur modèle évaluée</li><li>Toutes mes références matériel</li><li>Livret de formation et attestation · <a href="#livrets">feuilleter</a></li><li>Prérequis : savoir poser en volume russe</li></ul>
-      <a class="btn" href="#inscription" data-f="perfPresentiel">S'inscrire</a>
+      <span class="tag">Masterclass · en présentiel · individuelle</span>
+      <h3>En présentiel</h3>
+      <div class="tarifs">
+        <div><span><b>1 journée</b>Un effet au choix</span><strong>390 €<small>450 € avec kit</small></strong></div>
+        <div><span><b>Les 3 journées</b>Wispy, wet effect et effet liner</span><strong>1 090 €<small>au lieu de 1 170 €<br>1 250 € avec kit</small></strong></div>
+      </div>
+      <ul><li>À Margny-lès-Compiègne, avec moi</li><li>Une pose complète sur modèle, évaluée, chaque journée</li><li>Toutes mes références matériel, avec ou sans kit</li><li>Livret de formation et attestation · <a href="#livrets">feuilleter</a></li></ul>
+      <div class="acts"><a class="btn" href="#inscription" data-f="perfPresentiel" data-pre="à la journée">Réserver 1 journée</a><a class="btn ghost" href="#inscription" data-f="perfPresentiel" data-pre="pack 3 journées">Les 3 journées</a></div>
     </article>
     <article class="offre">
       <span class="tag">Masterclass · 100 % en ligne</span>
-      <h2>En ligne <em class="soon" id="soonPerf">Bientôt disponible</em></h2>
-      <div class="prix duo"><div><b>199 €</b><span>le module · 249 € avec kit</span></div><div><b>549 €</b><span>les 3 modules · 699 € avec kit</span></div></div>
-      <p style="font-size:14px">Paiement en 1, 2 ou 3 fois sans frais.</p>
-      <ul><li>Des vidéos en gros plan, à votre rythme</li><li>Corrections de vos photos et validation de chaque module</li><li>Toutes mes références matériel</li><li>Livret de formation et attestation · <a href="#livrets">feuilleter</a></li></ul>
-      <a class="btn" href="#inscription" data-f="perfEnligne" id="btnPerfEnligne">S'inscrire</a>
+      <h3>En ligne <em class="soon" id="soonPerf">Bientôt disponible</em></h3>
+      <div class="tarifs">
+        <div><span><b>1 module</b>Un effet au choix</span><strong>199 €<small>249 € avec kit</small></strong></div>
+        <div><span><b>Les 3 modules</b>Wispy, wet effect et effet liner</span><strong>549 €<small>au lieu de 597 €<br>699 € avec kit</small></strong></div>
+      </div>
+      <ul><li>Des vidéos en gros plan, à votre rythme</li><li>Corrections de vos photos et validation de chaque module</li><li>Paiement en 1, 2 ou 3 fois sans frais</li><li>Livret de formation et attestation · <a href="#livrets">feuilleter</a></li></ul>
+      <div class="acts"><a class="btn" href="#inscription" data-f="perfEnligne" id="btnPerfEnligne">S'inscrire</a></div>
     </article>
   </div>
-  <p class="soft note">Chaque journée se suit seule, dans l'ordre que vous voulez ; pour les trois effets, le pack est plus avantageux. Avec ou sans kit, je vous donne absolument toutes mes références : extensions, colles, pinces et produits.</p>
+  <p class="soft note">Avec ou sans kit, je vous donne absolument toutes mes références : extensions, colles, pinces et produits.</p>
 </div></section>
-<style>
-.ins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:start}
-@media(max-width:860px){.ins{grid-template-columns:1fr}}
-.seg{display:flex;border:1px solid var(--ink);width:max-content;max-width:100%}
-.seg button{font:400 13px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:0 18px;min-height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.dates{display:grid;gap:8px}
-.dates button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:14px 16px;min-height:56px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:300 15px/1.3 Montserrat,sans-serif;cursor:pointer}
-.dates button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
-.dates button:disabled{opacity:.5;cursor:not-allowed}
-.dates small{color:var(--soft);font-size:12px}
-.etapes{counter-reset:e;display:grid;gap:12px;margin:18px 0 0;padding:0;list-style:none}
-.etapes li{counter-increment:e;display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:15px}
-.etapes li::before{content:counter(e);display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--ink);font:500 16px/1 "Cormorant Garamond",serif}
-</style>
-<section id="inscription"><div class="wrap ins">
-  <div>
+
+<section class="band" id="inscription"><div class="wrap ins">
+  <div class="ins-a">
     <h2>Inscription</h2>
     <ol class="etapes">
       <li>Choisissez votre formation, votre formule et votre date.</li>
-      <li>Remplissez vos coordonnées et envoyez votre demande d'inscription.</li>
-      <li id="e3">Je vous recontacte pour confirmer votre place et vous expliquer le règlement.</li>
+      <li>Envoyez votre demande d'inscription.</li>
+      <li>Je vous recontacte pour confirmer votre place.</li>
       <li>Vous recevez toutes les informations pratiques.</li>
     </ol>
   </div>
-  <form id="f">
-    <div class="seg" id="segNiv" role="group" aria-label="Formation"><button type="button" data-n="deb" aria-pressed="true">Débutante</button><button type="button" data-n="perf" aria-pressed="false">Masterclass</button></div>
-    <div class="seg" id="segMode" role="group" aria-label="Format"><button type="button" data-v="presentiel" aria-pressed="true">Présentiel</button><button type="button" data-v="enligne" aria-pressed="false">En ligne</button></div>
+  <form id="f" class="ins-f">
+    <fieldset class="q" id="qF"><legend><span class="n">1</span>Votre formation</legend>
+      <div class="opts" id="optF" role="radiogroup" aria-label="Formation"></div>
+    </fieldset>
     <p class="wait" id="wait" hidden></p>
-    <label id="kitBox">Formule<select id="kit"></select></label>
-    <label id="effBox" style="display:none">Effet choisi<select id="eff"></select></label>
-    <label id="foisBox">Paiement<select id="fois"></select></label>
-    <div id="dateBox"><p style="font-size:14px;margin-bottom:6px">Date de la session</p><div class="dates" id="dates"></div></div>
-    <div class="two"><label>Prénom<input id="prenom" required autocomplete="given-name"></label><label>Nom<input id="nom" required autocomplete="family-name"></label></div>
-    <div class="two"><label>E-mail<input id="mail" type="email" required autocomplete="email"></label><label>Téléphone<input id="tel" type="tel" required autocomplete="tel"></label></div>
-    <label>Un mot sur votre projet (facultatif)<textarea id="msg" placeholder="Débutante complète, reconversion, déjà esthéticienne…"></textarea></label>
+    <fieldset class="q" id="qFormule"><legend><span class="n">2</span>Votre formule</legend>
+      <div id="rowPre"><p class="lab">Durée</p><div class="chips" id="optPre" role="radiogroup" aria-label="Durée"></div></div>
+      <div id="rowEff"><p class="lab">Effet</p><div class="chips" id="optEff" role="radiogroup" aria-label="Effet"></div></div>
+      <div><p class="lab">Kit</p><div class="chips" id="optKit" role="radiogroup" aria-label="Kit"></div></div>
+      <div id="rowFois"><p class="lab">Paiement</p><div class="chips" id="optFois" role="radiogroup" aria-label="Paiement"></div></div>
+    </fieldset>
+    <fieldset class="q" id="qDate"><legend><span class="n">3</span>Votre date</legend>
+      <div class="dates" id="dates"></div>
+    </fieldset>
+    <fieldset class="q" id="qCoord"><legend><span class="n">4</span>Vos coordonnées</legend>
+      <div class="two"><label>Prénom<input id="prenom" required autocomplete="given-name"></label><label>Nom<input id="nom" required autocomplete="family-name"></label></div>
+      <div class="two"><label>E-mail<input id="mail" type="email" required autocomplete="email"></label><label>Téléphone<input id="tel" type="tel" required autocomplete="tel"></label></div>
+      <label>Un mot sur votre projet (facultatif)<textarea id="msg"></textarea></label>
+    </fieldset>
+    <div class="recap" id="recap" aria-live="polite"></div>
     <button class="btn" type="submit" id="go">Envoyer ma demande d'inscription</button>
-    <p class="soft" id="info" style="font-size:13px"></p>
+    <p class="soft" id="info" style="font-size:13px;margin:-12px 0 0"></p>
     <div id="done" class="ok" hidden></div>
   </form>
+  <div class="ph ins-p">
+    <figure><img src="img/regard-yeux-fermes.jpg" alt="Pose d'extensions de cils, yeux fermés, vue de profil" loading="lazy" style="object-position:56% 44%"><figcaption>Une méthode précise, du mapping à l'isolation de chaque cil.</figcaption></figure>
+    <figure><img src="img/materiel-pro.jpg" alt="Coffret d'extensions de cils professionnel" loading="lazy" style="object-position:55% 50%"><figcaption>Du matériel professionnel, présenté et utilisé pendant la formation.</figcaption></figure>
+  </div>
 </div></section>
-
 <style>
 .fan{position:relative;height:300px;border:0;background:none;padding:0;cursor:zoom-in;display:block;width:100%;color:var(--ink)}
 .fan img{position:absolute;width:54%;top:50%;left:50%;box-shadow:0 14px 34px rgb(0 0 0/.35);transition:transform .35s}
@@ -191,7 +252,7 @@ html{scroll-padding-top:118px}
 .fan img:nth-child(3){transform:translate(-82%,-50%) rotate(-4deg)}
 .fan:hover img:nth-child(1){transform:translate(-8%,-50%) rotate(11deg)}
 .fan:hover img:nth-child(3){transform:translate(-92%,-50%) rotate(-7deg)}
-.look{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font:400 11px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border:1px solid currentColor;background:var(--sand);white-space:nowrap;z-index:3}
+.look{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font:400 11px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border:1px solid currentColor;background:var(--bg);white-space:nowrap;z-index:3}
 .lvs{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 20px}
 .lvs figure{margin:0;flex:0 0 calc((100% - 80px)/5)}
 .lvs figcaption{text-align:center;font:400 22px/1.2 "Cormorant Garamond",serif;margin-top:14px}
@@ -199,7 +260,7 @@ html{scroll-padding-top:118px}
 @media(max-width:960px){.lvs figure{flex-basis:calc((100% - 40px)/3)}}
 @media(max-width:560px){.lvs{gap:24px 12px}.lvs figure{flex-basis:calc((100% - 12px)/2)}.fan{height:210px}.fan img{width:56%}.lvs figcaption{font-size:19px}}
 </style>
-<section class="band" id="livrets"><div class="wrap">
+<section id="livrets"><div class="wrap">
   <div class="head"><div><span class="kicker">Inclus dans chaque formation</span><h2 style="margin-top:10px">Les livrets de formation</h2></div><p class="soft">Chaque élève reçoit le livret de sa formation, en présentiel comme en ligne : la théorie, les schémas, le pas à pas et les erreurs fréquentes, pour tout garder sous la main bien après. Feuilletez un extrait.</p></div>
   <div class="lvs">
     <figure><button class="fan" data-gal="img/formation/livret-cover.jpg|img/formation/livret-1.jpg|img/formation/livret-2.jpg|img/formation/livret-3.jpg" aria-label="Feuilleter le livret de la formation débutante"><img src="img/formation/livret-2.jpg" alt="" loading="lazy"><img src="img/formation/livret-1.jpg" alt="" loading="lazy"><img src="img/formation/livret-cover.jpg" alt="Couverture du livret : Apprendre l'extension de cils" loading="lazy"><span class="look">Feuilleter</span></button><figcaption>Débutante<small>35 pages</small></figcaption></figure>
@@ -209,90 +270,136 @@ html{scroll-padding-top:118px}
     <figure><button class="fan" data-gal="img/masterclass/pack-cover.jpg|img/masterclass/pack-1.jpg|img/masterclass/pack-2.jpg|img/masterclass/pack-3.jpg" aria-label="Feuilleter le livret de la masterclass wispy, wet effect et effet liner"><img src="img/masterclass/pack-2.jpg" alt="" loading="lazy"><img src="img/masterclass/pack-1.jpg" alt="" loading="lazy"><img src="img/masterclass/pack-cover.jpg" alt="Couverture du livret de la masterclass wispy, wet effect et effet liner" loading="lazy"><span class="look">Feuilleter</span></button><figcaption>Les 3 effets<small>Masterclass · pack</small></figcaption></figure>
   </div>
 </div></section>
+
 <script src="config.js?v=20"></script>
 <script src="layout.js?v=20"></script>
 <script>
 {
 const F = MP.formations;
 const $ = id => document.getElementById(id);
-const ferme = k => F[k] && F[k].ouvert === false;
+const ferme = x => F[x] && F[x].ouvert === false;
 if (ferme('enligne')) { $('soon').classList.add('on'); $('btnEnligne').textContent = "Être prévenue de l'ouverture"; }
 if (ferme('perfEnligne')) { $('soonPerf').classList.add('on'); $('btnPerfEnligne').textContent = "Être prévenue de l'ouverture"; }
-const prog = [["Analyse du visage","et mapping"],["Isolation","la base d'une pose qui tient"],["Cil à cil","la technique classique"],["Mixte","cil à cil et volume"],["Volume russe","bouquets faits main"],["Évaluation","sur 2 modèles"]];
-$('prog').innerHTML = prog.map(([a,b],i) => `<div><i>Étape ${i+1}</i><b>${a}</b><span>${b}</span></div>`).join('');
-let niv = 'deb', mode = 'presentiel', date = null;
-const key = () => niv === 'deb' ? mode : (mode === 'presentiel' ? 'perfPresentiel' : 'perfEnligne');
-const KEYS = { presentiel: ['deb','presentiel'], enligne: ['deb','enligne'], perfPresentiel: ['perf','presentiel'], perfEnligne: ['perf','enligne'] };
-const acp = p => Math.round(p * MP.acompte) / 100;
-const eur = x => (Math.round(x*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+' €';
-const cap = t => t[0].toUpperCase() + t.slice(1);
-const fmt = d => new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const unEffet = () => { const k = key(), v = $('kit').value || ''; return (k === 'perfPresentiel' && v.startsWith('à la journée')) || (k === 'perfEnligne' && v.startsWith('un module')); };
-const payLink = () => { const pl = F[key()].paiement || {}; return mode === 'enligne' ? (pl[$('kit').value] || {})[$('fois').value] : pl[$('kit').value]; };
-const nomComplet = () => F[key()].nom + (unEffet() ? ' · ' + $('eff').value : '');
-const enAttente = () => mode === 'enligne' && ferme(key());
-function render() {
-  const k = key(), on = mode === 'enligne', fk = F[k];
-  document.querySelectorAll('#segNiv button').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === niv));
-  document.querySelectorAll('#segMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === mode));
-  const prev = $('kit').value;
-  const noms = Object.keys(fk.prix);
-  const sel = noms.includes(prev) ? prev : noms[0];
-  $('kit').innerHTML = Object.entries(fk.prix).map(([n,p]) => `<option value="${n}"${n===sel?' selected':''}>${cap(n)} · ${eur(p)}${on?'':' (acompte '+eur(acp(p))+')'}</option>`).join('');
-  const effs = fk.journees || [], ev = $('eff').value;
-  $('eff').innerHTML = effs.map(e => `<option${e===ev?' selected':''}>${e}</option>`).join('');
-  const fv = $('fois').value || '1', pk = fk.prix[$('kit').value];
-  if (on) $('fois').innerHTML = (fk.fois || [1]).map(n => `<option value="${n}"${String(n)===fv?' selected':''}>${n===1?'En 1 fois · '+eur(pk):'En '+n+' fois sans frais · '+n+' × '+eur(pk/n)}</option>`).join('');
-  const ss = on ? null : (fk.sessions || []);
-  $('dateBox').hidden = !ss;
-  if (ss) {
-    $('dates').innerHTML = ss.length ? ss.map((s,i) => `<button type="button" data-i="${i}" aria-pressed="${date===i}" ${s.places>0?'':'disabled'}><span>${fmt(s.date)} <small>· ${fk.duree || ''}</small></span><small>${s.places>0?s.places+' place'+(s.places>1?'s':''):'Complet'}</small></button>`).join('')
-      : `<p class="soft" style="font-size:14px">Les prochaines dates arrivent très bientôt. Envoyez votre inscription : je vous propose les dates en priorité.</p>`;
-  }
-  $('e3').textContent = on ? `Je vous recontacte pour confirmer votre inscription et le règlement (en 1, 2 ou 3 fois sans frais).` : `Je vous recontacte pour confirmer votre place et l'acompte de ${MP.acompte} % (${eur(acp(pk))}).`;
-  $('msg').placeholder = niv === 'deb' ? 'Débutante complète, reconversion, déjà esthéticienne…' : 'Depuis combien de temps vous posez, les techniques que vous maîtrisez…';
-  $('go').textContent = "Envoyer ma demande d'inscription";
-  $('info').textContent = '';
-  const w = enAttente();
-  $('wait').hidden = !w;
-  $('wait').textContent = niv === 'deb'
-    ? "La formation en ligne ouvre très bientôt : je termine le tournage des vidéos. Laissez vos coordonnées pour être prévenue en priorité de l'ouverture. Ce n'est pas une inscription, et rien n'est à payer."
-    : "La masterclass en ligne ouvre bientôt : je prépare les vidéos. Laissez vos coordonnées pour être prévenue en priorité de l'ouverture. Ce n'est pas une inscription, et rien n'est à payer.";
-  $('kitBox').style.display = w ? 'none' : '';
-  $('foisBox').hidden = !on; $('foisBox').style.display = (w || !on) ? 'none' : '';
-  $('effBox').style.display = (w || !unEffet()) ? 'none' : '';
-  if (w) { $('go').textContent = "Être prévenue de l'ouverture"; $('e3').textContent = niv === 'deb' ? "Je vous préviens dès que la formation en ligne est ouverte." : "Je vous préviens dès que la masterclass en ligne est ouverte."; }
+const grille = (el, rows) => { $(el).innerHTML = rows.map(([i,b,c]) => `<div><i>${i}</i><b>${b}</b><span>${c}</span></div>`).join(''); };
+grille('prog', [["Analyse du visage","et mapping"],["Isolation","la base d'une pose qui tient"],["Cil à cil","la technique classique"],["Mixte","cil à cil et volume"],["Volume russe","bouquets faits main"],["Évaluation","sur 2 modèles"]].map(([b,c],n) => ['Étape ' + (n+1), b, c]));
+grille('jour', [["9h30","Accueil","vos attentes, rappels d'hygiène et des bases"],["10h","Théorie","l'effet du jour et son mapping"],["11h","Démonstration","en gros plan"],["11h45","Entraînement","sur ruban ou sur tête"],["13h30","Pose complète","sur modèle, évaluée"],["17h","Bilan","correction et photos"]]);
+
+/* ---------- onglets ---------- */
+const tabs = [...document.querySelectorAll('.choix [role=tab]')];
+let tab = 'debutante', touched = false, zone = 'formation';
+const liens = [...$('snav').querySelectorAll('a')];
+const majBarre = () => { const cur = zone === 'inscription' ? 'inscription' : zone === 'livrets' ? '' : tab; liens.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur)); };
+const versLe = el => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 112, behavior: 'smooth' });
+function montrer(id, defiler) {
+  tab = id;
+  tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
+  ['debutante','masterclass'].forEach(p => { $(p).hidden = p !== id; });
+  if (!touched) { k = id === 'masterclass' ? 'perfPresentiel' : 'presentiel'; date = null; render(); }
+  majBarre();
+  if (defiler) versLe($(id));
 }
-$('segNiv').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { niv = b.dataset.n; date = null; render(); } });
-$('segMode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { mode = b.dataset.v; date = null; render(); } });
-$('kit').addEventListener('change', render);
-$('eff').addEventListener('change', render);
-$('fois').addEventListener('change', render);
-$('dates').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { date = +b.dataset.i; render(); } });
-document.querySelectorAll('[data-f]').forEach(a => a.addEventListener('click', () => { const v = KEYS[a.dataset.f]; if (v) { [niv, mode] = v; date = null; render(); } }));
-document.querySelectorAll('[data-eff]').forEach(a => a.addEventListener('click', () => {
-  niv = 'perf'; mode = 'presentiel'; date = null; render();
-  $('kit').value = 'à la journée · sans kit'; render();
-  $('eff').value = a.dataset.eff; render();
-}));
+tabs.forEach(b => b.addEventListener('click', () => montrer(b.dataset.tab, true)));
+document.querySelectorAll('a[href="#debutante"],a[href="#masterclass"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); montrer(a.getAttribute('href').slice(1), true); }));
+new IntersectionObserver(([e]) => $('snav').classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: '-66px 0px 0px 0px' }).observe(document.querySelector('.choix'));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { zone = e.target.dataset.zone; majBarre(); } }), { rootMargin: '-40% 0px -55% 0px' });
+[['debutante','formation'],['masterclass','formation'],['inscription','inscription'],['livrets','livrets']].forEach(([id, z]) => { $(id).dataset.zone = z; io.observe($(id)); });
+
+/* ---------- inscription ---------- */
+const LBL = { presentiel: ['Débutante', 'en présentiel'], enligne: ['Débutante', 'en ligne'], perfPresentiel: ['Masterclass', 'en présentiel'], perfEnligne: ['Masterclass', 'en ligne'] };
+const DUREE = { 'à la journée': ['1 journée', 'un effet'], 'pack 3 journées': ['Les 3 journées', 'les 3 effets'], 'un module': ['1 module', 'un effet'], 'pack 3 modules': ['Les 3 modules', 'les 3 effets'] };
+let k = 'presentiel', pre = null, kit = 'sans kit', eff = null, fois = 1, date = null;
+const acp = p => Math.round(p * MP.acompte) / 100;
+const eur = x => (Math.round(x*100)/100).toLocaleString('fr-FR', { minimumFractionDigits: x % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
+const cap = t => t[0].toUpperCase() + t.slice(1);
+const fmt = d => new Date(d + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const parts = fk => { const ks = Object.keys(fk.prix); return { pres: [...new Set(ks.filter(x => x.includes(' · ')).map(x => x.split(' · ')[0]))], kits: [...new Set(ks.map(x => x.includes(' · ') ? x.split(' · ')[1] : x))] }; };
+const pkey = () => pre ? pre + ' · ' + kit : kit;
+const prixDe = (p, t) => F[k].prix[p ? p + ' · ' + t : t];
+const unEffet = () => !!pre && /^(à la journée|un module)/.test(pre);
+const enLigne = () => k === 'enligne' || k === 'perfEnligne';
+const enAttente = () => ferme(k);
+const nomComplet = () => F[k].nom + (unEffet() ? ' · ' + eff : '');
+const chip = (attr, val, on, label, sub) => `<button type="button" role="radio" aria-checked="${on}" data-${attr}="${val}"><b>${label}</b>${sub ? `<small>${sub}</small>` : ''}</button>`;
+function render() {
+  const fk = F[k], { pres, kits } = parts(fk), w = enAttente(), on = enLigne();
+  if (!pres.length) pre = null; else if (!pres.includes(pre)) pre = pres[0];
+  if (!kits.includes(kit)) kit = kits[0];
+  const effs = fk.journees || []; if (!effs.includes(eff)) eff = effs[0] || null;
+  const fs = fk.fois || [1]; if (!fs.includes(fois)) fois = fs[0];
+  $('optF').innerHTML = Object.keys(LBL).filter(x => F[x]).map(x => {
+    const min = Math.min(...Object.values(F[x].prix));
+    const sub = ferme(x) ? 'Bientôt disponible' : x === 'perfPresentiel' ? eur(min) + ' la journée' : x === 'perfEnligne' ? eur(min) + ' le module' : 'dès ' + eur(min);
+    return chip('k', x, x === k, `${LBL[x][0]} <span>${LBL[x][1]}</span>`, sub);
+  }).join('');
+  $('wait').hidden = !w;
+  $('wait').textContent = k === 'enligne'
+    ? "La formation débutante en ligne ouvre très bientôt : je termine le tournage des vidéos. Laissez vos coordonnées pour être prévenue en priorité. Ce n'est pas une inscription, et rien n'est à payer."
+    : "La masterclass en ligne ouvre bientôt : je prépare les vidéos. Laissez vos coordonnées pour être prévenue en priorité. Ce n'est pas une inscription, et rien n'est à payer.";
+  $('qFormule').hidden = w;
+  $('rowPre').hidden = !pres.length;
+  $('optPre').innerHTML = pres.map(p => chip('pre', p, p === pre, (DUREE[p] || [cap(p)])[0], eur(prixDe(p, kit)))).join('');
+  $('rowEff').hidden = !unEffet();
+  $('optEff').innerHTML = effs.map(e => chip('eff', e, e === eff, e)).join('');
+  $('optKit').innerHTML = kits.map(t => chip('kit', t, t === kit, cap(t), eur(prixDe(pre, t)))).join('');
+  const pk = fk.prix[pkey()];
+  $('rowFois').hidden = !on;
+  $('optFois').innerHTML = on ? fs.map(n => chip('fois', n, n === fois, n === 1 ? 'En 1 fois' : `En ${n} fois`, n === 1 ? eur(pk) : `${n} × ${eur(pk / n)}`)).join('') : '';
+  const ss = (!on && !w) ? (fk.sessions || []) : null;
+  $('qDate').hidden = !ss;
+  if (ss) $('dates').innerHTML = ss.length
+    ? ss.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="${date === i}" ${s.places > 0 ? '' : 'disabled'}><span>${cap(fmt(s.date))} <small>· ${fk.duree || ''}</small></span><small>${s.places > 0 ? s.places + ' place' + (s.places > 1 ? 's' : '') : 'Complet'}</small></button>`).join('')
+    : `<p class="soft" style="font-size:14px;margin:0">Les prochaines dates arrivent très bientôt. Envoyez votre demande : je vous propose les dates en priorité.</p>`;
+  let n = 0; document.querySelectorAll('#f .q').forEach(q => { if (!q.hidden) q.querySelector('.n').textContent = ++n; });
+  $('recap').hidden = w;
+  if (!w) {
+    const bits = [LBL[k].join(' ')];
+    if (pre) bits.push(unEffet() ? `${DUREE[pre][0]} · ${eff}` : `${DUREE[pre][0].toLowerCase()} (${DUREE[pre][1]})`);
+    bits.push(kit);
+    const ligne2 = on
+      ? (fois === 1 ? 'Paiement en 1 fois.' : `Paiement en ${fois} fois sans frais : ${fois} × ${eur(pk / fois)}.`)
+      : `${date !== null && ss && ss[date] ? 'Session du ' + fmt(ss[date].date) + '. ' : ''}Acompte de ${MP.acompte} % (${eur(acp(pk))}) à la confirmation de votre place.`;
+    $('recap').innerHTML = `<p><b>${bits.join(' · ')}</b><strong>${eur(pk)}</strong></p><small>${ligne2}</small>`;
+  }
+  $('msg').placeholder = k.startsWith('perf') ? 'Depuis combien de temps vous posez, les techniques que vous maîtrisez…' : 'Débutante complète, reconversion, déjà esthéticienne…';
+  $('go').textContent = w ? "Être prévenue de l'ouverture" : "Envoyer ma demande d'inscription";
+  $('info').textContent = '';
+}
+$('f').addEventListener('click', e => {
+  const b = e.target.closest('button[role=radio]');
+  if (b) {
+    const d = b.dataset;
+    if (d.k) { k = d.k; date = null; touched = true; }
+    else if (d.pre) pre = d.pre;
+    else if (d.eff) eff = d.eff;
+    else if (d.kit) kit = d.kit;
+    else if (d.fois) fois = +d.fois;
+    render(); return;
+  }
+  const db = e.target.closest('#dates button');
+  if (db && !db.disabled) { date = +db.dataset.i; render(); }
+});
+document.querySelectorAll('[data-f]').forEach(a => a.addEventListener('click', () => { k = a.dataset.f; if (a.dataset.pre) pre = a.dataset.pre; date = null; touched = true; render(); }));
+document.querySelectorAll('[data-eff]').forEach(a => a.addEventListener('click', () => { k = 'perfPresentiel'; pre = 'à la journée'; eff = a.dataset.eff; date = null; touched = true; render(); }));
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
-  const k = key(), fk = F[k];
-  const ss = mode === 'presentiel' ? (fk.sessions || []) : [];
-  if (mode === 'presentiel' && ss.length && date === null) { $('info').textContent = 'Choisissez une date de session.'; return; }
+  const fk = F[k], on = enLigne();
+  const ss = on ? [] : (fk.sessions || []);
   if (enAttente()) {
-    const quoi = niv === 'deb' ? 'la formation en ligne' : 'de la masterclass en ligne';
+    const quoi = k === 'enligne' ? 'de la formation débutante en ligne' : 'de la masterclass en ligne';
     const d = {_subject: "Liste d'attente – " + fk.nom, Demande: "Être prévenue de l'ouverture : " + fk.nom, Prénom: $('prenom').value, Nom: $('nom').value, Email: $('mail').value, _replyto: $('mail').value, Téléphone: $('tel').value, Message: $('msg').value};
-    const done = $('done'); done.hidden = false; done.textContent = `Merci ${d.Prénom}, c'est noté ! Vous serez prévenue en priorité dès l'ouverture ${niv === 'deb' ? 'de ' : ''}${quoi}.`;
+    const done = $('done'); done.hidden = false; done.textContent = `Merci ${d.Prénom}, c'est noté ! Vous serez prévenue en priorité dès l'ouverture ${quoi}.`;
     $('go').disabled = true; $('go').textContent = 'C’est noté ✓'; $('go').classList.add('sent');
     let ok = false;
     try { const ac = new AbortController(); setTimeout(() => ac.abort(), 20000); const r = await fetch(MP.formEndpoint, {method:'POST', keepalive:true, signal:ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); const j = await r.json().catch(() => ({})); ok = r.ok && j.ok !== false; } catch (_) {}
-    if (!ok) { $('go').classList.remove('sent'); $('go').disabled = false; const wa = MPwa(`Bonjour Margaux, je souhaite être prévenue de l'ouverture : ${fk.nom}. ${d.Prénom} ${d.Nom}, ${d.Email}, ${d.Téléphone}`); done.innerHTML = 'L’envoi n’a pas fonctionné. <a href="'+wa+'">Prévenez-moi par WhatsApp</a> en un clic.'; render(); }
+    if (!ok) { $('go').classList.remove('sent'); $('go').disabled = false; const wa = MPwa(`Bonjour Margaux, je souhaite être prévenue de l'ouverture : ${fk.nom}. ${d.Prénom} ${d.Nom}, ${d.Email}, ${d.Téléphone}`); render(); done.innerHTML = 'L’envoi n’a pas fonctionné. <a href="'+wa+'">Prévenez-moi par WhatsApp</a> en un clic.'; }
     return;
   }
+  if (!on && ss.length && date === null) { $('info').textContent = 'Choisissez une date de session.'; versLe($('qDate')); return; }
+  const pk = fk.prix[pkey()];
   const d = {
-    _subject: `Inscription ${nomComplet()}`, Formation: nomComplet(), Formule: $('kit').value, Paiement: mode === 'enligne' ? $('fois').selectedOptions[0].textContent : 'Acompte ' + eur(acp(fk.prix[$('kit').value])),
-    Session: mode === 'presentiel' ? (date !== null ? fmt(ss[date].date) : 'à proposer') : '—',
+    _subject: `Inscription ${nomComplet()}`, Formation: nomComplet(), Formule: pkey(),
+    Paiement: on ? (fois === 1 ? 'En 1 fois · ' + eur(pk) : `En ${fois} fois sans frais · ${fois} × ${eur(pk / fois)}`) : 'Acompte ' + eur(acp(pk)),
+    Session: on ? '—' : (date !== null ? fmt(ss[date].date) : 'à proposer'),
     Prénom: $('prenom').value, Nom: $('nom').value, Email: $('mail').value, Téléphone: $('tel').value, Message: $('msg').value
   };
   if (d.Email) d._replyto = d.Email;
@@ -300,23 +407,18 @@ $('f').addEventListener('submit', async e => {
   if (MP.formMode !== 'whatsapp') { const done = $('done'); done.hidden = false; done.textContent = `Merci ${d.Prénom}, votre demande d'inscription est bien envoyée. Je vous recontacte très vite pour confirmer votre place et vous donner toutes les informations pratiques.`; $('go').disabled = true; $('go').textContent = 'Demande d’inscription envoyée ✓'; $('go').classList.add('sent'); done.scrollIntoView({behavior:'smooth', block:'center'}); }
   let ok = false;
   if (MP.formMode !== 'whatsapp') { try { const ac = new AbortController(); setTimeout(() => ac.abort(), 20000); const r = await fetch(MP.formEndpoint, {method:'POST', keepalive: true, signal: ac.signal, headers:{'Content-Type':'application/json',Accept:'application/json'}, body:JSON.stringify(d)}); const j = await r.json().catch(() => ({})); ok = r.ok && j.ok !== false; } catch (_) {} }
-  if (MP.formMode === 'whatsapp') { const w = MPwa(`Bonjour Margaux, je souhaite m'inscrire : ${d.Formation} (${d.Formule}), session : ${d.Session}. ${d.Prénom} ${d.Nom}, ${d.Email}, ${d.Téléphone}. ${d.Message}`); const dn = $('done'); dn.hidden = false; dn.innerHTML = 'Votre inscription est prête. WhatsApp s’ouvre : appuyez sur <b>Envoyer</b>. Rien ne s’ouvre ? <a href="'+w+'">Ouvrir WhatsApp</a>.'; $('go').disabled = false; render(); location.href = w; return; }
+  if (MP.formMode === 'whatsapp') { const w = MPwa(`Bonjour Margaux, je souhaite m'inscrire : ${d.Formation} (${d.Formule}), session : ${d.Session}. ${d.Prénom} ${d.Nom}, ${d.Email}, ${d.Téléphone}. ${d.Message}`); $('go').disabled = false; render(); const dn = $('done'); dn.hidden = false; dn.innerHTML = 'Votre inscription est prête. WhatsApp s’ouvre : appuyez sur <b>Envoyer</b>. Rien ne s’ouvre ? <a href="'+w+'">Ouvrir WhatsApp</a>.'; location.href = w; return; }
   const done = $('done'); done.hidden = false;
   if (!ok) {
     $('go').classList.remove('sent');
     const wa = MPwa(`Bonjour Margaux, je souhaite m'inscrire : ${d.Formation} (${d.Formule}), session : ${d.Session}. ${d.Prénom} ${d.Nom}, ${d.Email}, ${d.Téléphone}. ${d.Message}`);
-    done.innerHTML = 'L’envoi n’a pas fonctionné. <a href="'+wa+'">Envoyez votre inscription par WhatsApp</a> en un clic.';
     $('go').disabled = false; render();
+    done.innerHTML = 'L’envoi n’a pas fonctionné. <a href="'+wa+'">Envoyez votre inscription par WhatsApp</a> en un clic.';
   }
 });
 render();
-}
-// barre « Sur cette page » : visible après le haut de page, rubrique en cours soulignée
-{
-const sn = document.getElementById('snav'), liens = [...sn.querySelectorAll('a')];
-new IntersectionObserver(([e]) => sn.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0), {rootMargin:'-66px 0px 0px 0px'}).observe(document.querySelector('.choix'));
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) liens.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin:'-40% 0px -55% 0px'});
-['debutante','masterclass','inscription','livrets'].forEach(id => io.observe(document.getElementById(id)));
+montrer(location.hash === '#masterclass' ? 'masterclass' : 'debutante', false);
+if (location.hash === '#masterclass') setTimeout(() => versLe($('masterclass')), 50);
 }
 </script>
 </body>
