@@ -48,6 +48,18 @@
 </div></section>
 
 <style>
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ph figure{margin:0}
+.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.ph figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+@media(max-width:620px){.ph{gap:10px}.ph figcaption{font-size:13px}}
+</style>
+<section style="padding-top:0"><div class="wrap ph">
+  <figure><img src="img/margaux-ordinateur.jpg" alt="Formation en ligne MP Studio, sur ordinateur" loading="lazy" style="object-position:42% 40%"><figcaption>En ligne : des vidéos à regarder chez vous, à votre rythme.</figcaption></figure>
+  <figure><img src="img/materiel-pro.jpg" alt="Coffret d'extensions de cils professionnel" loading="lazy" style="object-position:55% 50%"><figcaption>Du matériel professionnel, présenté et utilisé pendant la formation.</figcaption></figure>
+</div></section>
+
+<style>
 .soon{display:none;font:400 11px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-style:normal;vertical-align:middle;margin-left:10px;padding:7px 10px;border:1px solid var(--ink)}
 .soon.on{display:inline-block}
 .lv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:28px;padding-bottom:28px}
