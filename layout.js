@@ -15,4 +15,29 @@ const b = document.getElementById('menu'), n = document.getElementById('nav');
 b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
 document.querySelectorAll('[data-wa]').forEach(a => a.href = wa(a.dataset.wa));
 document.querySelectorAll('[data-ig]').forEach(a => a.href = ig);
+
+// Visionneuse « Feuilleter » : flèches visibles, toucher la page pour tourner, glisser sur téléphone
+const fans = document.querySelectorAll('[data-gal]');
+if (fans.length) {
+  document.body.insertAdjacentHTML('beforeend', `<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Aperçu des pages"><button class="lb-x" aria-label="Fermer">×</button><div class="lb-stage"><img alt="Page de l'aperçu"></div><div class="lb-bar"><button class="lb-prev" aria-label="Page précédente">‹</button><span class="lb-cnt"></span><button class="lb-next" aria-label="Page suivante">›</button></div><p class="lb-hint">Touchez la page ou faites-la glisser pour la tourner</p></div>`);
+  const lb = document.getElementById('lb'), img = lb.querySelector('img'), cnt = lb.querySelector('.lb-cnt'), stage = lb.querySelector('.lb-stage');
+  let G = [], gi = 0, swiped = 0, x0 = null, y0 = null;
+  const show = () => { img.src = G[gi]; cnt.textContent = (gi + 1) + ' / ' + G.length; };
+  const go = d => { gi = (gi + d + G.length) % G.length; show(); };
+  const open = list => { G = list; gi = 0; show(); lb.classList.add('on'); document.body.classList.add('lb-open'); G.forEach(u => { new Image().src = u; }); };
+  const close = () => { lb.classList.remove('on'); document.body.classList.remove('lb-open'); };
+  fans.forEach(f => f.addEventListener('click', () => open(f.dataset.gal.split('|'))));
+  lb.querySelector('.lb-x').onclick = close;
+  lb.querySelector('.lb-prev').onclick = () => go(-1);
+  lb.querySelector('.lb-next').onclick = () => go(1);
+  img.addEventListener('click', e => { e.stopPropagation(); if (Date.now() - swiped > 400) go(1); });
+  lb.addEventListener('click', e => { if (e.target === lb || e.target === stage) close(); });
+  stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
+  stage.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = Date.now(); go(dx < 0 ? 1 : -1); }
+  }, {passive: true});
+  document.addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+}
 }

@@ -6,7 +6,7 @@
 <title>Formations extension de cils – MP Studio</title>
 <meta name="description" content="Formation extension de cils débutante, individuelle, en présentiel à Margny-lès-Compiègne ou en ligne : programme, tarifs, dates des sessions et inscription.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body data-page="formations">
 
@@ -64,12 +64,6 @@
 .chk{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
 .chk li{position:relative;padding-left:28px}
 .chk li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg)}
-.lb{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.86);display:none;place-items:center;padding:20px}
-.lb.on{display:grid}
-.lb img{max-width:min(92vw,640px);max-height:88vh;box-shadow:0 10px 40px rgb(0 0 0/.5)}
-.lb button{position:absolute;top:14px;right:14px;z-index:1;width:46px;height:46px;background:none;border:1px solid #fff5;color:#fff;font-size:22px;cursor:pointer}
-.lb .nav{top:50%;transform:translateY(-50%)}.lb .prev{left:14px;right:auto}
-.lb .cnt{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;letter-spacing:.1em}
 .wait{padding:14px 16px;border:1px solid var(--line);background:var(--card);font-size:14px}
 </style>
 <section class="band" id="livret"><div class="wrap lv">
@@ -91,7 +85,6 @@
   </div>
 </div></section>
 
-<div class="lb" id="lb"><button class="x" aria-label="Fermer">×</button><button class="nav prev" aria-label="Page précédente">‹</button><img alt="Aperçu agrandi"><button class="nav nxt" aria-label="Page suivante">›</button><span class="cnt"></span></div>
 
 <style>
 .prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
@@ -145,8 +138,8 @@
   </form>
 </div></section>
 
-<script src="config.js?v=18"></script>
-<script src="layout.js?v=18"></script>
+<script src="config.js?v=19"></script>
+<script src="layout.js?v=19"></script>
 <script>
 {
 const F = MP.formations;
@@ -222,11 +215,6 @@ $('f').addEventListener('submit', async e => {
   }
 });
 render();
-const lb = $('lb'), lbi = lb.querySelector('img'), cnt = lb.querySelector('.cnt'); let G = [], gi = 0;
-const show = () => { lbi.src = G[gi]; cnt.textContent = (gi+1) + ' / ' + G.length; };
-document.querySelectorAll('.fan').forEach(b => b.addEventListener('click', () => { G = b.dataset.gal.split('|'); gi = 0; show(); lb.classList.add('on'); }));
-lb.addEventListener('click', e => { if (e.target.closest('.prev')) { gi = (gi+G.length-1)%G.length; show(); } else if (e.target.closest('.nxt')) { gi = (gi+1)%G.length; show(); } else lb.classList.remove('on'); });
-document.addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key==='Escape') lb.classList.remove('on'); if (e.key==='ArrowRight') { gi=(gi+1)%G.length; show(); } if (e.key==='ArrowLeft') { gi=(gi+G.length-1)%G.length; show(); } });
 }
 </script>
 </body>
